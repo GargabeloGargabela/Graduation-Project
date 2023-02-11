@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:my_web_app/constants.dart';
+import 'package:my_web_app/constants/constants.dart';
 import 'bottom_bar_column.dart';
 import 'package:my_web_app/screens/about_us_screen.dart';
 import 'package:my_web_app/screens/contact_us_screen.dart';

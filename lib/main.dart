@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/about_us_screen.dart';
@@ -33,14 +32,15 @@ class WebApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData.light().copyWith(
-        backgroundColor: Colors.brown[100],
+        scaffoldBackgroundColor: Color(0xFFd9e5ff),
+        // backgroundColor: Colors.brown[100],
         textTheme: TextTheme(
           bodyText1:TextStyle(color: Colors.white),
           bodyText2: TextStyle(color: Colors.green[900]),
         ),
       ),
 
-      initialRoute: HomePage.id,
+      initialRoute: PrincipalPage.id,
 
       routes: {
         HomePage.id: (context) => HomePage(),

@@ -3,19 +3,20 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_web_app/screens/show_doctors.dart';
 import 'package:my_web_app/screens/show_guests.dart';
 import 'package:my_web_app/screens/drug_screen.dart';
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:resizable_widget/resizable_widget.dart';
+
 
 class UserName {
   String name1 = '';
-  UserName(String name){
+  UserName(String name) {
     this.name1 = name;
   }
 }
 
 class PrincipalPage extends StatefulWidget {
-
-  static String id = 'principal_screen';
   // final String user;
-
+  static String id = 'principal_screen';
   const PrincipalPage({Key? key}) : super(key: key);
 
   @override
@@ -23,11 +24,18 @@ class PrincipalPage extends StatefulWidget {
 }
 
 class _PrincipalPageState extends State<PrincipalPage> {
-
-
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    double width = MediaQuery
+        .of(context)
+        .size
+        .width;
     return Scaffold(
+
       appBar: AppBar(
         title: Text('Welcome'),
         leading: PopupMenuButton(
@@ -104,6 +112,373 @@ class _PrincipalPageState extends State<PrincipalPage> {
           },
         ),
       ),
-    );
+        body: Center(
+          child: ListView(
+            children: [
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(50),
+                                  )
+                              )),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: width * .3 * .3,
+                                height: height * .35,
+                                child: CircleAvatar(
+                                  backgroundImage: AssetImage('images/p1.jpg'),
+                                  minRadius: 25,
+                                  maxRadius: 57,),
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Container(
+                      //   width: width * .32,
+                      //   height: height * .3,
+                      //   child: ElevatedButton(
+                      //     // style: ElevatedButton.styleFrom(shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(80.0))),
+                      //     onPressed: () {},
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.start,
+                      //       children: [
+                      //         Container(
+                      //             width: width * .3 * .3,
+                      //             height: height * .35,
+                      //             child: CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,)
+                      //           // child: Image.asset(
+                      //           //   'images/p1.jpg',
+                      //           //   fit: BoxFit.fill,
+                      //           // ),
+                      //         ),
+                      //         // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                      //         Column(
+                      //           children: [
+                      //             AutoSizeText(
+                      //               'data',
+                      //               minFontSize: 11,
+                      //               maxFontSize: 30,
+                      //             ),
+                      //             AutoSizeText('data'),
+                      //           ],
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.only(
+                                    topRight: Radius.circular(50),
+                                    // topRight: Radius.elliptical(10, 40)
+                                    //  bottomLeft:, bottom left
+                                    // bottomRight: bottom right
+                                  )
+                              )),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: width * .3 * .3,
+                                  height: height * .35,
+                                  child: CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                        'images/p1.jpg'),
+                                    minRadius: 25,
+                                    maxRadius: 57,)
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.0,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          // style: ElevatedButton.styleFrom(shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(80.0))),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: width * .3 * .3,
+                                height: height * .35,
+                                child: CircleAvatar(
+                                  backgroundImage: AssetImage('images/p1.jpg'),
+                                  minRadius: 25,
+                                  maxRadius: 57,),
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Container(
+                      //   width: width * .32,
+                      //   height: height * .3,
+                      //   child: ElevatedButton(
+                      //     // style: ElevatedButton.styleFrom(shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(80.0))),
+                      //     onPressed: () {},
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.start,
+                      //       children: [
+                      //         Container(
+                      //             width: width * .3 * .3,
+                      //             height: height * .35,
+                      //             child: CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,)
+                      //           // child: Image.asset(
+                      //           //   'images/p1.jpg',
+                      //           //   fit: BoxFit.fill,
+                      //           // ),
+                      //         ),
+                      //         // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                      //         Column(
+                      //           children: [
+                      //             AutoSizeText(
+                      //               'data',
+                      //               minFontSize: 11,
+                      //               maxFontSize: 30,
+                      //             ),
+                      //             AutoSizeText('data'),
+                      //           ],
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          // style: ElevatedButton.styleFrom(shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(80.0))),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: width * .3 * .3,
+                                  height: height * .35,
+                                  child: CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                        'images/p1.jpg'),
+                                    minRadius: 25,
+                                    maxRadius: 57,)
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.0,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(50),
+                                  )
+                              )),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: width * .3 * .3,
+                                height: height * .35,
+                                child: CircleAvatar(
+                                  backgroundImage: AssetImage('images/p1.jpg'),
+                                  minRadius: 25,
+                                  maxRadius: 57,),
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Container(
+                      //   width: width * .32,
+                      //   height: height * .3,
+                      //   child: ElevatedButton(
+                      //     // style: ElevatedButton.styleFrom(shape:RoundedRectangleBorder(borderRadius: BorderRadius.circular(80.0))),
+                      //     onPressed: () {},
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.start,
+                      //       children: [
+                      //         Container(
+                      //             width: width * .3 * .3,
+                      //             height: height * .35,
+                      //             child: CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,)
+                      //           // child: Image.asset(
+                      //           //   'images/p1.jpg',
+                      //           //   fit: BoxFit.fill,
+                      //           // ),
+                      //         ),
+                      //         // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                      //         Column(
+                      //           children: [
+                      //             AutoSizeText(
+                      //               'data',
+                      //               minFontSize: 11,
+                      //               maxFontSize: 30,
+                      //             ),
+                      //             AutoSizeText('data'),
+                      //           ],
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      Container(
+                        width: width * .32,
+                        height: height * .3,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.only(
+                                    bottomRight: Radius.circular(50,),
+                                  )
+                              )),
+                          onPressed: () {},
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: width * .3 * .3,
+                                  height: height * .35,
+                                  child: CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                        'images/p1.jpg'),
+                                    minRadius: 25,
+                                    maxRadius: 57,)
+                                // child: Image.asset(
+                                //   'images/p1.jpg',
+                                //   fit: BoxFit.fill,
+                                // ),
+                              ),
+                              // CircleAvatar(backgroundImage: AssetImage('images/p1.jpg'),minRadius: 25,maxRadius: 57,),
+                              Column(
+                                children: [
+                                  AutoSizeText(
+                                    'data',
+                                    minFontSize: 11,
+                                    maxFontSize: 30,
+                                  ),
+                                  AutoSizeText('data'),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ));
   }
 }

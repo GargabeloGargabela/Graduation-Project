@@ -46,7 +46,7 @@ class MainButton extends StatelessWidget {
                   text,
                   style: TextStyle(
                     fontSize: 16,
-                    color: isOnlight ? Color(0xFF7C8FB5) : Colors.black,
+                    color: isOnlight ? Color(0xFF7C8FB5) : Colors.brown[100],
                     letterSpacing: 1,
                   ),
                 ))

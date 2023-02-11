@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_web_app/constants.dart';
+import 'package:my_web_app/constants/constants.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:my_web_app/screens/principal_screen.dart';
 import 'package:my_web_app/screens/sign_in_screen.dart';
