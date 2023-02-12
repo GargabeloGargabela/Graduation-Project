@@ -6,7 +6,9 @@ import 'package:my_web_app/screens/log_in_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:my_web_app/components_widgets/sign_in_with_google.dart';
-import 'package:my_web_app/components_widgets//main_Button.dart';
+import 'package:my_web_app/used_components/main_Button.dart';
+import 'package:my_web_app/used_components/textField_container.dart';
+import 'package:my_web_app/used_components/signup_button.dart';
 class SignUpPage extends StatefulWidget {
 
   static String id = 'sign_up_screen';
@@ -76,110 +78,32 @@ class _SignUpPageState extends State<SignUpPage> {
                           ),
                           child: Column(
                             children: [
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 5),
-                                decoration: BoxDecoration(
-                                    color: Color(0xFFE1F5FE),
-                                    borderRadius: BorderRadius.all(Radius.circular(20),
-                                    ),
-                                ),
-                                child: TextFormField(
-                                  textAlign: TextAlign.start,
-                                  keyboardType: TextInputType.text,
-                                  onChanged: (value) {
+                              TextFieldContainer(containerColor: Color(0xFFE1F5FE),
+                                  insertedtype: TextInputType.text,
+                                  onChanged:  (value) {
                                     userName = value;
                                   },
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-
-                                    labelText: 'Please Enter Your Username',
-                                    floatingLabelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                    labelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                  ),
-                                ),
-                              ),
+                                  iconColor: Colors.black45,
+                                  insertedHint: 'Please Enter Your Username',
+                                  insertedIcon: Icons.supervised_user_circle),
                               SizedBox(height: 10.0,),
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 5),
-                                decoration: BoxDecoration(
-                                  color: Color(0xFF9FA8DA),
-                                  borderRadius: BorderRadius.all(Radius.circular(20),
-                                  ),
-                                ),
-                                child: TextFormField(
-                                  keyboardType: TextInputType.emailAddress,
-                                  textAlign: TextAlign.start,
-                                  onChanged: (value) {
+                              TextFieldContainer(containerColor: Color(0xFF9FA8DA),
+                                  insertedtype: TextInputType.emailAddress,
+                                  onChanged:  (value) {
                                     email = value;
                                   },
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    labelText: 'Please Enter Your Email',
-                                    floatingLabelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                    labelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                  ),
-                                ),
-                              ),
+                                  iconColor: Colors.black45,
+                                  insertedHint: 'Please Enter Your Email',
+                                  insertedIcon: Icons.email),
                               SizedBox(height: 10.0,),
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 5),
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFE0E0E0),
-                                  borderRadius: BorderRadius.all(Radius.circular(20)),
-                                ),
-                                child: TextFormField(
-                                  textAlign: TextAlign.start,
+                              TextFieldContainer(containerColor: Color(0xFFE0E0E0),
                                   obscureText: true,
-                                  onChanged: (value) {
+                                  onChanged:  (value) {
                                     password = value;
                                   },
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    labelText: 'Please Enter Your Password',
-                                    floatingLabelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                    labelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.black;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                  ),
-                                ),
-                              ),
+                                  iconColor: Colors.black45,
+                                  insertedHint: 'Please Enter Your Password',
+                                  insertedIcon: Icons.password),
                             ],
                           ),
                         ),
@@ -211,68 +135,46 @@ class _SignUpPageState extends State<SignUpPage> {
                     //     }
                     //   },
                     //     ),
-                    ElevatedButton(
-                        style:ElevatedButton.styleFrom(
-                          elevation: 26,
-                          padding: EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 55),
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(color: Colors.blueGrey),
-                            borderRadius:
-                            BorderRadius.all(Radius.circular(20)),
-                          ),
-                          backgroundColor: Color(0xFF9FA8DA),
-                        ),
-                      onPressed: () async {
-                        try{
-                          final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
-                          if(newUser != null){
-                             Navigator.pushNamed(context, PrincipalPage.id);
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
+                    SignUpBotton(
+                        buttonColor: Color(0xFF9FA8DA),
+                        onPressed:  () async {
+                          try{
+                            final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+                            if(newUser != null){
+                              Navigator.pushNamed(context, PrincipalPage.id);
+                              //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
+                            }
+                          } catch (e) {
+                            print(e);
                           }
-                        } catch (e) {
-                          print(e);
-                        }
-                      },
-                        child: Text(
-                          "Sign Up",
+                        },
+                        buttonChild: Text(
+                          'Sign up',
                           style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.blueGrey,
-                              fontWeight: FontWeight.w700),
-                        ),
-                    ),
-                    SizedBox(width: 5,),
-
-                    ElevatedButton(
-                      style:ElevatedButton.styleFrom(
-                        elevation: 26,
-                        padding: EdgeInsets.symmetric(
-                            vertical: 15, horizontal: 55),
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(color: Colors.blueGrey),
-                          borderRadius:
-                          BorderRadius.all(Radius.circular(20)),
-                        ),
-                        backgroundColor:    Color(0xFF9FA8DA),
-
-                      ),
-                      onPressed: () {
-
-                      },
-                      child: Row(
-                        children: [
-                          Text(
-                            "Sign Up With",
-                            style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.blueGrey,
-                                fontWeight: FontWeight.w700),
+                            fontSize: 16,
+                            color: Colors.blueGrey,
+                            fontWeight: FontWeight.w700
                           ),
-                          Image.asset('images/google.png',
-                          height: 20,),
-                        ],
-                      ),
+                        ),),
+                    SizedBox(width: 5,),
+                    SignUpBotton(
+                        buttonColor: Color(0xFF9FA8DA),
+                        onPressed:  () {
+
+                        },
+                        buttonChild: Row(
+                          children: [
+                            Text(
+                              "Sign Up With",
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.blueGrey,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            Image.asset('images/google.png',
+                              height: 20,),
+                          ],
+                        ),
                     ),
                   ],
                 ),
@@ -306,86 +208,3 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 }
-
-
-// class SignUpPage extends StatefulWidget {
-//
-//   static String id = 'sign_up_screen';
-//
-//   const SignUpPage({Key? key}) : super(key: key);
-//
-//   @override
-//   State<SignUpPage> createState() => _SignUpPageState();
-// }
-//
-// class _SignUpPageState extends State<SignUpPage> {
-//   final _auth = FirebaseAuth.instance;
-//
-//   late String email;
-//   late String password;
-//
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text(
-//           'Sign up',
-//           style: TextStyle(
-//             fontSize: 30.0,
-//           ),
-//         ),
-//       ),
-//       body: Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         crossAxisAlignment: CrossAxisAlignment.stretch,
-//         children: [
-//           TextField(
-//               keyboardType: TextInputType.emailAddress,
-//               textAlign: TextAlign.center,
-//               onChanged: (value) {
-//                 email = value;
-//               },
-//               decoration: InputDecoration(hintText: 'Enter your Email')
-//           ),
-//           SizedBox(
-//             height: 8.0,
-//           ),
-//           TextField(
-//             textAlign: TextAlign.center,
-//             obscureText: true,
-//             onChanged: (value) {
-//               password = value;
-//             },
-//             decoration: InputDecoration(hintText: 'Enter your password'),
-//           ),
-//           SizedBox(
-//             height: 24.0,
-//           ),
-//           Material(
-//             elevation: 5.0,
-//             color: Colors.lightBlueAccent,
-//             borderRadius: BorderRadius.circular(30.0),
-//             child: MaterialButton(
-//               minWidth: 200.0,
-//               height: 42.0,
-//               onPressed: () async {
-//                 try{
-//                   final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
-//                   if(newUser != null){
-//                     Navigator.pushNamed(context, PrincipalPage.id);
-//                   }
-//                 } catch (e) {
-//                   print(e);
-//                 }
-//               },
-//               child: Text(
-//                 'Sign Up'
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

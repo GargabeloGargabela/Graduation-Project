@@ -8,7 +8,7 @@ import 'package:my_web_app/screens/sign_in_screen.dart';
 //import 'package:carousel_pro/carousel_pro.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:my_web_app/components_widgets//main_Button.dart';
+import 'package:my_web_app/used_components/main_Button.dart';
 
 // class HomePage extends StatefulWidget {
 //

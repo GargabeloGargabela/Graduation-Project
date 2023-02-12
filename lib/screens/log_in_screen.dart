@@ -3,6 +3,9 @@ import 'package:my_web_app/constants/constants.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:my_web_app/screens/principal_screen.dart';
 import 'package:my_web_app/screens/sign_in_screen.dart';
+import 'package:my_web_app/used_components/textField_container.dart';
+import 'package:my_web_app/used_components/signup_button.dart';
+import 'package:my_web_app/constants.dart';
 
 class LogInPage extends StatefulWidget {
 
@@ -18,7 +21,7 @@ class _LogInPageState extends State<LogInPage> {
 
   final _auth = FirebaseAuth.instance;
 
-  late String email;
+  late String email ;
   late String password;
 
   @override
@@ -74,52 +77,23 @@ class _LogInPageState extends State<LogInPage> {
                           )
                       ),
                       SizedBox(height: 5,),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 2, vertical: 5),
-                        decoration: BoxDecoration(
-                            color: Color(0xfff5f8fd),
-                            borderRadius:
-                            BorderRadius.all(Radius.circular(20)),
-                        ),
-                        child: TextFormField(
-                          keyboardType: TextInputType.emailAddress,
-                          textAlign: TextAlign.center,
+                      TextFieldContainer(containerColor: Color(0xfff5f8fd),
+                          insertedtype: TextInputType.emailAddress,
                           onChanged: (value) {
-                            email = value;
+                        email = value;
                           },
-                          decoration: InputDecoration(
-                            hintText: "Email",
-                            border: InputBorder.none,
-                            prefixIcon: Icon(
-                              Icons.email,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ),
-                      ),
+                          iconColor: Colors.grey,
+                          insertedHint: 'Email',
+                          insertedIcon: Icons.email),
                       SizedBox(height: 15,),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 2, vertical: 5),
-                        decoration: BoxDecoration(
-                            color: Color(0xfff5f8fd),
-                            borderRadius:
-                            BorderRadius.all(Radius.circular(20))),
-                        child: TextFormField(
-                          textAlign: TextAlign.center,
+                      TextFieldContainer(containerColor: Color(0xfff5f8fd),
                           onChanged: (value) {
                             password = value;
                           },
                           obscureText: true,
-                          decoration: InputDecoration(
-                            hintText: "Password",
-                            border: InputBorder.none,
-                            prefixIcon:
-                            Icon(Icons.vpn_key, color: Colors.grey),
-                          ),
-                        ),
-                      ),
+                          iconColor: Colors.grey,
+                          insertedHint: "Password",
+                          insertedIcon: Icons.vpn_key),
                     ],
                   ),
                 ),
@@ -139,28 +113,19 @@ class _LogInPageState extends State<LogInPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        elevation: 3,
-                        padding: EdgeInsets.symmetric(
-                            vertical: 15, horizontal: 50),
-                        backgroundColor: Colors.lightBlue[900],
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(color: Colors.white70),
-                          borderRadius: BorderRadius.all(Radius.circular(30)),
-                        )
-                      ),
-                      onPressed: () async {
-                        try {
-                          final user = await _auth.signInWithEmailAndPassword(email: email, password: password);
-                          if (user != null ) {
-                            Navigator.pushNamed(context, PrincipalPage.id);
+                    SignUpBotton(
+                        buttonColor: Color(0xFF01579B),
+                        onPressed:  () async {
+                          try {
+                            final user = await _auth.signInWithEmailAndPassword(email: email, password: password);
+                            if (user != null ) {
+                              Navigator.pushNamed(context, PrincipalPage.id);
+                            }
+                          } catch (e) {
+                            print(e);
                           }
-                        } catch (e) {
-                          print(e);
-                        }
-                      },
-                        child: Text(
+                        },
+                        buttonChild: Text(
                           "Sign In",
                           style: TextStyle(
                               fontSize: 20,
@@ -170,53 +135,24 @@ class _LogInPageState extends State<LogInPage> {
                         ),
                     ),
                     SizedBox(width: 10),
-                    GestureDetector(
-                      //Signin with google button.
-                      onTap: () {
+                    SignUpBotton(buttonColor: Color(0xfff5f8fd),
+                        onPressed: () {
 
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5
-                        ),
-                        decoration: BoxDecoration(
-                            color: Color(0xfff5f8fd),
-                            borderRadius:
-                            BorderRadius.all(Radius.circular(20)),
-                            boxShadow: [
-                              BoxShadow(
-                                //Created this shadow for looking elevated.
-                                //For creating like a card.
-                                  color: Colors.black12,
-                                  offset: Offset(0.0, 18.0), // This offset is for making the the lenght of the shadow and also the brightness of the black color try seeing it by changing its values.
-                                  blurRadius: 15.0
-                              ),
-                              BoxShadow(
-                                  color: Colors.black12,
-                                  offset: Offset(0.0, -04.0),
-                                  blurRadius: 10.0
-                              ),
-                            ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment
-                              .center, // I had added main axis allignment to be center to make to be at the center.
+                        },
+                        buttonChild:  Row(
                           children: [
                             Text(
-                              "Sign In With",
+                              "Sign Up With",
                               style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.deepPurpleAccent,
+                                  color: Colors.blueGrey,
                                   fontWeight: FontWeight.w700),
                             ),
-                            Image.asset(
-                              'images/google.png',
-                              height: 40,
-                            )
+                            Image.asset('images/google.png',
+                              height: 20,),
                           ],
                         ),
-                      ),
-                    )
+                    ),
                   ],
                 ),
                 SizedBox(height: 30),

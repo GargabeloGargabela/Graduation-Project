@@ -34,3 +34,13 @@ const kSaveButtonTextStyle = TextStyle(
   fontSize: 18.0,
   fontWeight: FontWeight.bold,
 );
+
+const kTextContainerPadding  = EdgeInsets.symmetric(
+    horizontal: 2, vertical: 5);
+
+const kTextContainerDecoration = BoxDecoration(
+  color: Color(0xfff5f8fd),
+  borderRadius:
+  BorderRadius.all(Radius.circular(20)),
+);
+

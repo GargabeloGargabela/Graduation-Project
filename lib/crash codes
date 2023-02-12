@@ -1,3 +1,86 @@
+ // class SignUpPage extends StatefulWidget {
+ //
+ //   static String id = 'sign_up_screen';
+ //
+ //   const SignUpPage({Key? key}) : super(key: key);
+ //
+ //   @override
+ //   State<SignUpPage> createState() => _SignUpPageState();
+ // }
+ //
+ // class _SignUpPageState extends State<SignUpPage> {
+ //   final _auth = FirebaseAuth.instance;
+ //
+ //   late String email;
+ //   late String password;
+ //
+ //
+ //   @override
+ //   Widget build(BuildContext context) {
+ //     return Scaffold(
+ //       appBar: AppBar(
+ //         title: Text(
+ //           'Sign up',
+ //           style: TextStyle(
+ //             fontSize: 30.0,
+ //           ),
+ //         ),
+ //       ),
+ //       body: Column(
+ //         mainAxisAlignment: MainAxisAlignment.center,
+ //         crossAxisAlignment: CrossAxisAlignment.stretch,
+ //         children: [
+ //           TextField(
+ //               keyboardType: TextInputType.emailAddress,
+ //               textAlign: TextAlign.center,
+ //               onChanged: (value) {
+ //                 email = value;
+ //               },
+ //               decoration: InputDecoration(hintText: 'Enter your Email')
+ //           ),
+ //           SizedBox(
+ //             height: 8.0,
+ //           ),
+ //           TextField(
+ //             textAlign: TextAlign.center,
+ //             obscureText: true,
+ //             onChanged: (value) {
+ //               password = value;
+ //             },
+ //             decoration: InputDecoration(hintText: 'Enter your password'),
+ //           ),
+ //           SizedBox(
+ //             height: 24.0,
+ //           ),
+ //           Material(
+ //             elevation: 5.0,
+ //             color: Colors.lightBlueAccent,
+ //             borderRadius: BorderRadius.circular(30.0),
+ //             child: MaterialButton(
+ //               minWidth: 200.0,
+ //               height: 42.0,
+ //               onPressed: () async {
+ //                 try{
+ //                   final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+ //                   if(newUser != null){
+ //                     Navigator.pushNamed(context, PrincipalPage.id);
+ //                   }
+ //                 } catch (e) {
+ //                   print(e);
+ //                 }
+ //               },
+ //               child: Text(
+ //                 'Sign Up'
+ //               ),
+ //             ),
+ //           ),
+ //         ],
+ //       ),
+ //     );
+ //   }
+ // }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
  // IconButton(
               //   icon: Icon(Icons.camera),
               //   onPressed: () async {
@@ -519,3 +602,299 @@ Row(
       //   },
       // ),
       ////////////////////////////////////////////////////////////////////////////////////////////
+// Container(
+                      //   padding: kTextContainerPadding,
+                      //   decoration: kTextContainerDecoration,
+                      //   child: TextFormField(
+                      //     keyboardType: TextInputType.emailAddress,
+                      //     textAlign: TextAlign.center,
+                      //     onChanged: (value) {
+                      //       email = value;
+                      //     },
+                      //     decoration: InputDecoration(
+                      //       hintText: "Email",
+                      //       border: InputBorder.none,
+                      //       prefixIcon: Icon(
+                      //         Icons.email,
+                      //         color: Colors.grey,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
+
+
+                     /////////////////////////////////////////////////////////////////////////
+                      // Container(
+                      //   padding: EdgeInsets.symmetric(
+                      //       horizontal: 2, vertical: 5),
+                      //   decoration: BoxDecoration(
+                      //       color: Color(0xfff5f8fd),
+                      //       borderRadius:
+                      //       BorderRadius.all(Radius.circular(20))),
+                      //   child: TextFormField(
+                      //     textAlign: TextAlign.center,
+                      //     onChanged: (value) {
+                      //       password = value;
+                      //     },
+                      //     obscureText: true,
+                      //     decoration: InputDecoration(
+                      //       hintText: "Password",
+                      //       border: InputBorder.none,
+                      //       prefixIcon:
+                      //       Icon(Icons.vpn_key, color: Colors.grey),
+                      //     ),
+                      //   ),
+                      // ),
+                      ////////////////////////////////////////////////////////////////////////////
+                              // Container(
+                              //   padding: EdgeInsets.symmetric(
+                              //       horizontal: 20, vertical: 5),
+                              //   decoration: BoxDecoration(
+                              //       color: Color(0xFFE1F5FE),
+                              //       borderRadius: BorderRadius.all(Radius.circular(20),
+                              //       ),
+                              //   ),
+                              //   child: TextFormField(
+                              //     textAlign: TextAlign.start,
+                              //     keyboardType: TextInputType.text,
+                              //     onChanged: (value) {
+                              //       userName = value;
+                              //     },
+                              //     decoration: InputDecoration(
+                              //       border: InputBorder.none,
+                              //
+                              //       labelText: 'Please Enter Your Username',
+                              //       floatingLabelStyle:
+                              //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              //         final Color color = states.contains(MaterialState.error)
+                              //             ? Theme.of(context).colorScheme.error
+                              //             : Colors.black;
+                              //         return TextStyle(color: color, letterSpacing: 1.3);
+                              //       }),
+                              //       labelStyle:
+                              //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              //         final Color color = states.contains(MaterialState.error)
+                              //             ? Theme.of(context).colorScheme.error
+                              //             : Colors.black;
+                              //         return TextStyle(color: color, letterSpacing: 1.3);
+                              //       }),
+                              //     ),
+                              //   ),
+                              // ),
+                              //////////////////////////////////////////////////////////////////////
+                              // Container(
+                                                            //   padding: EdgeInsets.symmetric(
+                                                            //       horizontal: 20, vertical: 5),
+                                                            //   decoration: BoxDecoration(
+                                                            //     color: Color(0xFF9FA8DA),
+                                                            //     borderRadius: BorderRadius.all(Radius.circular(20),
+                                                            //     ),
+                                                            //   ),
+                                                            //   child: TextFormField(
+                                                            //     keyboardType: TextInputType.emailAddress,
+                                                            //     textAlign: TextAlign.start,
+                                                            //     onChanged: (value) {
+                                                            //       email = value;
+                                                            //     },
+                                                            //     decoration: InputDecoration(
+                                                            //       border: InputBorder.none,
+                                                            //       labelText: 'Please Enter Your Email',
+                                                            //       floatingLabelStyle:
+                                                            //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                                            //         final Color color = states.contains(MaterialState.error)
+                                                            //             ? Theme.of(context).colorScheme.error
+                                                            //             : Colors.black;
+                                                            //         return TextStyle(color: color, letterSpacing: 1.3);
+                                                            //       }),
+                                                            //       labelStyle:
+                                                            //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                                            //         final Color color = states.contains(MaterialState.error)
+                                                            //             ? Theme.of(context).colorScheme.error
+                                                            //             : Colors.black;
+                                                            //         return TextStyle(color: color, letterSpacing: 1.3);
+                                                            //       }),
+                                                            //     ),
+                                                            //   ),
+                                                            // ),
+                                                            ///////////////////////////////////////////////////////////////////////////////////////////
+// Container(
+                              //   padding: EdgeInsets.symmetric(
+                              //       horizontal: 20, vertical: 5),
+                              //   decoration: BoxDecoration(
+                              //     color: Color(0xFFE0E0E0),
+                              //     borderRadius: BorderRadius.all(Radius.circular(20)),
+                              //   ),
+                              //   child: TextFormField(
+                              //     textAlign: TextAlign.start,
+                              //     obscureText: true,
+                              //     onChanged: (value) {
+                              //       password = value;
+                              //     },
+                              //     decoration: InputDecoration(
+                              //       border: InputBorder.none,
+                              //       labelText: 'Please Enter Your Password',
+                              //       floatingLabelStyle:
+                              //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              //         final Color color = states.contains(MaterialState.error)
+                              //             ? Theme.of(context).colorScheme.error
+                              //             : Colors.black;
+                              //         return TextStyle(color: color, letterSpacing: 1.3);
+                              //       }),
+                              //       labelStyle:
+                              //       MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              //         final Color color = states.contains(MaterialState.error)
+                              //             ? Theme.of(context).colorScheme.error
+                              //             : Colors.black;
+                              //         return TextStyle(color: color, letterSpacing: 1.3);
+                              //       }),
+                              //     ),
+                              //   ),
+                              // ),
+                              ///////////////////////////////////////////////////////////////////////
+// ElevatedButton(
+                    //     style:ElevatedButton.styleFrom(
+                    //       elevation: 26,
+                    //       padding: EdgeInsets.symmetric(
+                    //           vertical: 15, horizontal: 55),
+                    //       shape: RoundedRectangleBorder(
+                    //         side: BorderSide(color: Colors.blueGrey),
+                    //         borderRadius:
+                    //         BorderRadius.all(Radius.circular(20)),
+                    //       ),
+                    //       backgroundColor: Color(0xFF9FA8DA),
+                    //     ),
+                    //   onPressed: () async {
+                    //     try{
+                    //       final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+                    //       if(newUser != null){
+                    //          Navigator.pushNamed(context, PrincipalPage.id);
+                    //         //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
+                    //       }
+                    //     } catch (e) {
+                    //       print(e);
+                    //     }
+                    //   },
+                    //     child: Text(
+                    //       "Sign Up",
+                    //       style: TextStyle(
+                    //           fontSize: 16,
+                    //           color: Colors.blueGrey,
+                    //           fontWeight: FontWeight.w700),
+                    //     ),
+                    // ),
+
+ //////////////////////////////////////////////////////////////////////////////////////////////////
+// ElevatedButton(
+                    //   style:ElevatedButton.styleFrom(
+                    //     elevation: 26,
+                    //     padding: EdgeInsets.symmetric(
+                    //         vertical: 15, horizontal: 55),
+                    //     shape: RoundedRectangleBorder(
+                    //       side: BorderSide(color: Colors.blueGrey),
+                    //       borderRadius:
+                    //       BorderRadius.all(Radius.circular(20)),
+                    //     ),
+                    //     backgroundColor:    Color(0xFF9FA8DA),
+                    //
+                    //   ),
+                    //   onPressed: () {
+                    //
+                    //   },
+                    //   child: Row(
+                    //     children: [
+                    //       Text(
+                    //         "Sign Up With",
+                    //         style: TextStyle(
+                    //             fontSize: 16,
+                    //             color: Colors.blueGrey,
+                    //             fontWeight: FontWeight.w700),
+                    //       ),
+                    //       Image.asset('images/google.png',
+                    //       height: 20,),
+                    //     ],
+                    //   ),
+                    // ),
+
+                    ////////////////////////////////////////////////////////////////////////////
+
+// ElevatedButton(
+                    //   style: ElevatedButton.styleFrom(
+                    //       elevation: 3,
+                    //       padding: EdgeInsets.symmetric(
+                    //           vertical: 15, horizontal: 50),
+                    //       backgroundColor: Colors.lightBlue[900],
+                    //       shape: RoundedRectangleBorder(
+                    //         side: BorderSide(color: Colors.white70),
+                    //         borderRadius: BorderRadius.all(Radius.circular(30)),
+                    //       )
+                    //   ),
+                    //   onPressed: () async {
+                    //     try {
+                    //       final user = await _auth.signInWithEmailAndPassword(email: email, password: password);
+                    //       if (user != null ) {
+                    //         Navigator.pushNamed(context, PrincipalPage.id);
+                    //       }
+                    //     } catch (e) {
+                    //       print(e);
+                    //     }
+                    //   },
+                    //   child: Text(
+                    //     "Sign In",
+                    //     style: TextStyle(
+                    //         fontSize: 20,
+                    //         color: Colors.white,
+                    //         fontWeight: FontWeight.w700
+                    //     ),
+                    //   ),
+                    // ),
+
+                   //////////////////////////////////////////////////////////////////////////////
+// GestureDetector(
+                    //   //Signin with google button.
+                    //   onTap: () {
+                    //
+                    //   },
+                    //   child: Container(
+                    //     padding: EdgeInsets.symmetric(
+                    //         horizontal: 10, vertical: 5
+                    //     ),
+                    //     decoration: BoxDecoration(
+                    //         color: Color(0xfff5f8fd),
+                    //         borderRadius:
+                    //         BorderRadius.all(Radius.circular(20)),
+                    //         boxShadow: [
+                    //           BoxShadow(
+                    //             //Created this shadow for looking elevated.
+                    //             //For creating like a card.
+                    //               color: Colors.black12,
+                    //               offset: Offset(0.0, 18.0), // This offset is for making the the lenght of the shadow and also the brightness of the black color try seeing it by changing its values.
+                    //               blurRadius: 15.0
+                    //           ),
+                    //           BoxShadow(
+                    //               color: Colors.black12,
+                    //               offset: Offset(0.0, -04.0),
+                    //               blurRadius: 10.0
+                    //           ),
+                    //         ],
+                    //     ),
+                    //     child: Row(
+                    //       mainAxisAlignment: MainAxisAlignment
+                    //           .center, // I had added main axis allignment to be center to make to be at the center.
+                    //       children: [
+                    //         Text(
+                    //           "Sign In With",
+                    //           style: TextStyle(
+                    //               fontSize: 16,
+                    //               color: Colors.deepPurpleAccent,
+                    //               fontWeight: FontWeight.w700),
+                    //         ),
+                    //         Image.asset(
+                    //           'images/google.png',
+                    //           height: 40,
+                    //         )
+                    //       ],
+                    //     ),
+                    //   ),
+                    // )
+
+                    //////////////////////////////////////////////////////////////////////////////

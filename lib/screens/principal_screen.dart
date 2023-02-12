@@ -5,6 +5,9 @@ import 'package:my_web_app/screens/show_guests.dart';
 import 'package:my_web_app/screens/drug_screen.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:resizable_widget/resizable_widget.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:my_web_app/screens/home_screen.dart';
+
 
 
 class UserName {
@@ -24,6 +27,14 @@ class PrincipalPage extends StatefulWidget {
 }
 
 class _PrincipalPageState extends State<PrincipalPage> {
+
+  final _auth = FirebaseAuth.instance;
+
+  signOut() async {
+    await _auth.signOut();
+    Navigator.pushNamed(context, HomePage.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery
@@ -111,6 +122,17 @@ class _PrincipalPageState extends State<PrincipalPage> {
             }
           },
         ),
+        actions: [
+          TextButton(
+              onPressed: () {
+                signOut();
+              },
+              child: Icon(
+                Icons.logout_outlined,
+                color: Colors.white,
+              ),
+          )
+        ],
       ),
         body: Center(
           child: ListView(
