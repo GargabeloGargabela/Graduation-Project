@@ -13,7 +13,7 @@ import 'package:my_web_app/screens/guest_details.dart';
 import 'package:my_web_app/screens/show_doctors.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-import 'package:my_web_app/used_components/textField_container.dart';
+import 'package:my_web_app/screens/reset_screen.dart';
 
 
 void main() async {
@@ -56,6 +56,7 @@ class WebApp extends StatelessWidget {
         DrugsSheet.id : (context) =>DrugsSheet(),
         ShowDoctors.id : (context) => ShowDoctors(),
         GuestDetails.id : (context) => GuestDetails(guestDetails: { }, docId: '',),
+        ResetPassword.id : (context) =>ResetPassword(),
 
       },
     );

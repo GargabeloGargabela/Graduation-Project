@@ -6,6 +6,8 @@ import 'package:my_web_app/screens/sign_in_screen.dart';
 import 'package:my_web_app/used_components/textField_container.dart';
 import 'package:my_web_app/used_components/signup_button.dart';
 import 'package:my_web_app/constants.dart';
+import 'package:my_web_app/screens/reset_screen.dart';
+import 'package:my_web_app/used_components/password_textField_container.dart';
 
 class LogInPage extends StatefulWidget {
 
@@ -23,6 +25,7 @@ class _LogInPageState extends State<LogInPage> {
 
   late String email ;
   late String password;
+  bool showPassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -86,14 +89,34 @@ class _LogInPageState extends State<LogInPage> {
                           insertedHint: 'Email',
                           insertedIcon: Icons.email),
                       SizedBox(height: 15,),
-                      TextFieldContainer(containerColor: Color(0xfff5f8fd),
+                      PasswordTextFieldContainer(
+                          containerColor: Color(0xfff5f8fd),
                           onChanged: (value) {
                             password = value;
                           },
-                          obscureText: true,
+                          obscureText: showPassword,
                           iconColor: Colors.grey,
                           insertedHint: "Password",
-                          insertedIcon: Icons.vpn_key),
+                          insertedIcon: Icons.vpn_key,
+                          iconFunction: () {
+                            if(showPassword == true){
+                              setState(() {
+                                showPassword = false;
+                              });
+                            } else {
+                              setState(() {
+                                showPassword = true;
+                              });
+                            }
+                          }),
+                      // TextFieldContainer(containerColor: Color(0xfff5f8fd),
+                      //     onChanged: (value) {
+                      //       password = value;
+                      //     },
+                      //     obscureText: true,
+                      //     iconColor: Colors.grey,
+                      //     insertedHint: "Password",
+                      //     insertedIcon: Icons.vpn_key),
                     ],
                   ),
                 ),
@@ -101,11 +124,16 @@ class _LogInPageState extends State<LogInPage> {
                 Container(
                   alignment: Alignment.centerRight,
                   child: Container(
-                      child: Text(
-                        "Forgot Password?",
-                        style: TextStyle(
-                            color: Colors.lightBlue[900],
-                            fontWeight: FontWeight.w500),
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, ResetPassword.id);
+                        },
+                        child: Text(
+                          "Forgot Password?",
+                          style: TextStyle(
+                              color: Colors.lightBlue[900],
+                              fontWeight: FontWeight.w500),
+                        ),
                       ),
                   ),
                 ),
@@ -121,12 +149,41 @@ class _LogInPageState extends State<LogInPage> {
                             if (user != null ) {
                               Navigator.pushNamed(context, PrincipalPage.id);
                             }
-                          } catch (e) {
+                          } on FirebaseAuthException catch (e) {
+                            if (e.code == 'user-not-found') {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'No user found for that email.',
+                                        style: TextStyle(
+                                            color: Colors.red
+                                        ),),
+                                    );
+                                  }
+                              );
+                            } else if (e.code == 'wrong-password') {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                          'Wrong password provided for that user.',
+                                          style: TextStyle(
+                                          color: Colors.red
+                                      ),),
+                                    );
+                                  }
+                              );
+                            }
+                          }
+                          catch (e) {
                             print(e);
                           }
                         },
                         buttonChild: Text(
-                          "Sign In",
+                          "Log In",
                           style: TextStyle(
                               fontSize: 20,
                               color: Colors.white,

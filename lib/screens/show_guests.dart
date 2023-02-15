@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:my_web_app/screens/add_guest.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -6,9 +7,6 @@ import 'package:my_web_app/screens/guest_details.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_web_app/screens/principal_screen.dart';
 
-
-
-late Stream<QuerySnapshot> _streamRecords;
 
 class ShowGuests extends StatefulWidget {
 
@@ -23,39 +21,20 @@ class ShowGuests extends StatefulWidget {
 class _ShowGuestsState extends State<ShowGuests> {
 
   String name = '';
-  // List<Map<String, dynamic>> data = [];
-  //
-  // List dataList = [];
-  //
-  // List guestRecords = [];
-  // final CollectionReference collectionReference = FirebaseFirestore.instance.collection('Guests');
-
-  // Future getData() async {
-  //   try {
-  //     //to get data from all documents
-  //     await collectionReference.get().then((querySnapshot){
-  //       for (var result in querySnapshot.docs) {
-  //         guestRecords.add(result.data());
-  //       }
-  //     });
-  //
-  //     return guestRecords;
-  //   }catch (e) {
-  //     debugPrint("Error: $e");
-  //     return null;
-  //   }
-  // }
-
-  // @override
-  // void initState() {
-  //   // TODO: implement initState
-  //   super.initState();
-  //   _streamRecords = FirebaseFirestore.instance.collection('Guests').snapshots();
-  // }
 
 
   @override
   Widget build(BuildContext context) {
+
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    double width = MediaQuery
+        .of(context)
+        .size
+        .width;
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -108,30 +87,82 @@ class _ShowGuestsState extends State<ShowGuests> {
               String docItem = snapshots.data!.docs[index].id;
 
               if(name.isEmpty) {
-                return ListTile(
-                  title: Text(
-                    data['Name'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold),
+                return Container(
+                  width: width * .3 * .3,
+                  height: height * .35,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(50),
+                            )
+                        )),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: width * .3 * .3,
+                          height: height * .35,
+                          child: CircleAvatar(
+                            backgroundImage: AssetImage('images/p1.jpg'),
+                            minRadius: 25,
+                            maxRadius: 57,),
+                        ),
+                        Column(
+                          children: [
+                            AutoSizeText(
+                              data['Name'],
+                              minFontSize: 11,
+                              maxFontSize: 30,
+                              style: TextStyle(
+                                  color: Colors.black54,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold
+                              ),
+                            ),
+                            SizedBox(height: 5,),
+                            AutoSizeText(
+                                data['Room number'],
+                              style: TextStyle(
+                                  color: Colors.black54,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                    onPressed: (){
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                          GuestDetails(guestDetails: data, docId: docItem,)));
+                    },
                   ),
-                  subtitle: Text(
-                    data['Room number'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        GuestDetails(guestDetails: data, docId: docItem,)));
-                  },
                 );
+                // return ListTile(
+                //   title: Text(
+                //     data['Name'],
+                //     maxLines: 1,
+                //     overflow: TextOverflow.ellipsis,
+                //     style: TextStyle(
+                //         color: Colors.black54,
+                //         fontSize: 16,
+                //         fontWeight: FontWeight.bold),
+                //   ),
+                //   subtitle: Text(
+                //     data['Room number'],
+                //     maxLines: 1,
+                //     overflow: TextOverflow.ellipsis,
+                //     style: TextStyle(
+                //         color: Colors.black54,
+                //         fontSize: 16,
+                //         fontWeight: FontWeight.bold),
+                //   ),
+                //   onTap: () {
+                //     Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                //         GuestDetails(guestDetails: data, docId: docItem,)));
+                //   },
+                // );
               }
               if((data['Name'].toString().toLowerCase().startsWith(name.toLowerCase()))||
                   (data['Room number'].toString().toLowerCase().startsWith(name.toLowerCase()))){
@@ -156,7 +187,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                   ),
                   onTap: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        GuestDetails(guestDetails: data, docId: docItem,)));
+                        GuestDetails(guestDetails: data, docId: docItem,),),);
                   },
                 );
               }
@@ -165,58 +196,6 @@ class _ShowGuestsState extends State<ShowGuests> {
           );
         },
       ),
-      // body: FutureBuilder(
-      //   future: getData(),
-      //   builder: (context, snapshot){
-      //     if(snapshot.hasError){
-      //       return const Text('Something went wrong',);
-      //     }
-      //     if(snapshot.connectionState == ConnectionState.done){
-      //       dataList = snapshot.data as List;
-      //       return buildItems(dataList);
-      //     }
-      //     return const Center(child: CircularProgressIndicator(),);
-      //   },
-      //
-      // )
     );
   }
-
-  Widget buildItems(dataList) => ListView.separated(
-    padding: const EdgeInsets.all(8),
-      itemBuilder: (BuildContext context, int index) {
-      return ListTile(
-        // leading: CircleAvatar(
-        //   backgroundImage: NetworkImage(dataList[index]['Image']),
-        // ),
-        title: Text(
-          dataList[index]['Name'],
-        ),
-        subtitle: Text(
-          dataList[index]['Age'],
-        ),
-        trailing: Text(
-          dataList[index]['Room number'],
-        ),
-      );
-      if(dataList[index]['Name'].toString().startsWith(name.toLowerCase())){
-        return ListTile(
-          // leading: CircleAvatar(
-          //   backgroundImage: NetworkImage(dataList[index]['Image']),
-          // ),
-          title: Text(
-            dataList[index]['Name'],
-          ),
-          subtitle: Text(
-            dataList[index]['Age'],
-          ),
-          trailing: Text(
-            dataList[index]['Room number'],
-          ),
-        );
-      }
-      },
-      separatorBuilder: (BuildContext context, int index) => const Divider(),
-      itemCount: dataList.length,
-  );
 }

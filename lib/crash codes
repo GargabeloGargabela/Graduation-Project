@@ -898,3 +898,99 @@ Row(
                     // )
 
                     //////////////////////////////////////////////////////////////////////////////
+// body: FutureBuilder(
+      //   future: getData(),
+      //   builder: (context, snapshot){
+      //     if(snapshot.hasError){
+      //       return const Text('Something went wrong',);
+      //     }
+      //     if(snapshot.connectionState == ConnectionState.done){
+      //       dataList = snapshot.data as List;
+      //       return buildItems(dataList);
+      //     }
+      //     return const Center(child: CircularProgressIndicator(),);
+      //   },
+      //
+      // )
+      ///////////////////////////////////////////////////////////////////////////////////////
+       // Widget buildItems(dataList) => ListView.separated(
+        //   padding: const EdgeInsets.all(8),
+        //     itemBuilder: (BuildContext context, int index) {
+        //     return ListTile(
+        //       // leading: CircleAvatar(
+        //       //   backgroundImage: NetworkImage(dataList[index]['Image']),
+        //       // ),
+        //       title: Text(
+        //         dataList[index]['Name'],
+        //       ),
+        //       subtitle: Text(
+        //         dataList[index]['Age'],
+        //       ),
+        //       trailing: Text(
+        //         dataList[index]['Room number'],
+        //       ),
+        //     );
+        //     if(dataList[index]['Name'].toString().startsWith(name.toLowerCase())){
+        //       return ListTile(
+        //         // leading: CircleAvatar(
+        //         //   backgroundImage: NetworkImage(dataList[index]['Image']),
+        //         // ),
+        //         title: Text(
+        //           dataList[index]['Name'],
+        //         ),
+        //         subtitle: Text(
+        //           dataList[index]['Age'],
+        //         ),
+        //         trailing: Text(
+        //           dataList[index]['Room number'],
+        //         ),
+        //       );
+        //     }
+        //     },
+        //     separatorBuilder: (BuildContext context, int index) => const Divider(),
+        //     itemCount: dataList.length,
+        // );
+
+        ////////////////////////////////////////////////////////////////
+        // TextFieldContainer(containerColor: Color(0xFFE0E0E0),
+                                      //     obscureText: true,
+                                      //     onChanged:  (value) {
+                                      //       password = value;
+                                      //     },
+                                      //     iconColor: Colors.black45,
+                                      //     insertedHint: 'Please Enter Your Password',
+                                      //     insertedIcon: Icons.password),
+
+        ////////////////////////////////////////////////////////////////////////////////////
+        // MainButton(
+                            //
+                            //     text: 'Sign UP',
+                            //     colors: [
+                            //       Color(0xFF9FA8DA),
+                            //       Color(0xFF607D8B),
+                            //     ],
+                            //     isOnlight: false,
+                            //   onPressed: () async {
+                            //     try{
+                            //       final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+                            //       if(newUser != null){
+                            //         Navigator.pushNamed(context, PrincipalPage.id);
+                            //         //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
+                            //       }
+                            //     } catch (e) {
+                            //       print(e);
+                            //     }
+                            //   },
+                            //     ),
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////
+        // boxShadow: [
+                                      //   BoxShadow(
+                                      //     color: Colors.grey.withOpacity(0.5),
+                                      //     spreadRadius: 5,
+                                      //     blurRadius: 7,
+                                      //     offset: Offset(0, 3),
+                                      //   ),
+                                      // ],
+
+      ///////////////////////////////////////////////////////////////////////////////////////////

@@ -9,6 +9,7 @@ import 'package:my_web_app/components_widgets/sign_in_with_google.dart';
 import 'package:my_web_app/used_components/main_Button.dart';
 import 'package:my_web_app/used_components/textField_container.dart';
 import 'package:my_web_app/used_components/signup_button.dart';
+import 'package:my_web_app/used_components/password_textField_container.dart';
 class SignUpPage extends StatefulWidget {
 
   static String id = 'sign_up_screen';
@@ -30,6 +31,8 @@ class _SignUpPageState extends State<SignUpPage> {
   late String password;
   late String userName;
   late String imageUrl;
+
+  bool showPassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -67,14 +70,6 @@ class _SignUpPageState extends State<SignUpPage> {
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
                               color: Color(0xFFd6dcff),
-                              // boxShadow: [
-                              //   BoxShadow(
-                              //     color: Colors.grey.withOpacity(0.5),
-                              //     spreadRadius: 5,
-                              //     blurRadius: 7,
-                              //     offset: Offset(0, 3),
-                              //   ),
-                              // ],
                           ),
                           child: Column(
                             children: [
@@ -96,14 +91,26 @@ class _SignUpPageState extends State<SignUpPage> {
                                   insertedHint: 'Please Enter Your Email',
                                   insertedIcon: Icons.email),
                               SizedBox(height: 10.0,),
-                              TextFieldContainer(containerColor: Color(0xFFE0E0E0),
-                                  obscureText: true,
-                                  onChanged:  (value) {
+                              PasswordTextFieldContainer(
+                                  containerColor: Color(0xFFE0E0E0),
+                                  obscureText: showPassword,
+                                  onChanged: (value) {
                                     password = value;
                                   },
                                   iconColor: Colors.black45,
                                   insertedHint: 'Please Enter Your Password',
-                                  insertedIcon: Icons.password),
+                                  insertedIcon: Icons.password,
+                                  iconFunction:  () {
+                                    if(showPassword == true){
+                                      setState(() {
+                                        showPassword = false;
+                                      });
+                                    } else {
+                                      setState(() {
+                                        showPassword = true;
+                                      });
+                                    }
+                                  }),
                             ],
                           ),
                         ),
@@ -115,26 +122,6 @@ class _SignUpPageState extends State<SignUpPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // MainButton(
-                    //
-                    //     text: 'Sign UP',
-                    //     colors: [
-                    //       Color(0xFF9FA8DA),
-                    //       Color(0xFF607D8B),
-                    //     ],
-                    //     isOnlight: false,
-                    //   onPressed: () async {
-                    //     try{
-                    //       final newUser = await _auth.createUserWithEmailAndPassword(email: email, password: password);
-                    //       if(newUser != null){
-                    //         Navigator.pushNamed(context, PrincipalPage.id);
-                    //         //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
-                    //       }
-                    //     } catch (e) {
-                    //       print(e);
-                    //     }
-                    //   },
-                    //     ),
                     SignUpBotton(
                         buttonColor: Color(0xFF9FA8DA),
                         onPressed:  () async {
@@ -144,8 +131,37 @@ class _SignUpPageState extends State<SignUpPage> {
                               Navigator.pushNamed(context, PrincipalPage.id);
                               //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
                             }
-                          } catch (e) {
+                          } on FirebaseException catch (e) {
                             print(e);
+                            if(e.code == 'weak-password'){
+                              showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AlertDialog(
+                                    content: Text(
+                                    'The password provided is too weak.',
+                                      style: TextStyle(
+                                          color: Colors.red
+                                      ),
+                                    ),
+                                  );
+                                }
+                              );
+                            } else if(e.code == 'email-already-in-use'){
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'The account already exists for that email.',
+                                        style: TextStyle(
+                                            color: Colors.red
+                                        ),
+                                      ),
+                                    );
+                                  }
+                              );
+                            }
                           }
                         },
                         buttonChild: Text(
