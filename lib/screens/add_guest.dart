@@ -12,6 +12,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
+import 'package:my_web_app/screens/show_guests.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:image_picker_web/image_picker_web.dart';
 import 'dart:html';
@@ -108,6 +109,14 @@ class _AddGuestState extends State<AddGuest> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          onPressed: (){
+            Navigator.pushNamed(context, ShowGuests.id);
+          },
+          icon: Icon(
+            Icons.arrow_back
+          ),
+        ),
         title: Text('Add new guest'),
       ),
       body: ListView(
@@ -147,7 +156,7 @@ class _AddGuestState extends State<AddGuest> {
                           onPressed: () async {
                             final picker = ImagePicker();
                             final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
-                            String name = Uuid().v1();
+                            String name = 'Image-${DateTime.now()}';
                             Uint8List? bytes = await image?.readAsBytes();
                             Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
                             UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
@@ -194,7 +203,7 @@ class _AddGuestState extends State<AddGuest> {
                                 initialDate: DateTime.now(),
                                 firstDate: DateTime(1920),
                                 //DateTime.now() - not to allow to choose before today.
-                                lastDate: DateTime(2023));
+                                lastDate: DateTime(2025));
 
                             if (pickedDate != null) {
                               print(

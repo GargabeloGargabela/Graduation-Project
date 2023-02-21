@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:my_web_app/constants/constants.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -8,6 +9,7 @@ import 'package:my_web_app/used_components/signup_button.dart';
 import 'package:my_web_app/constants.dart';
 import 'package:my_web_app/screens/reset_screen.dart';
 import 'package:my_web_app/used_components/password_textField_container.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class LogInPage extends StatefulWidget {
 
@@ -26,6 +28,38 @@ class _LogInPageState extends State<LogInPage> {
   late String email ;
   late String password;
   bool showPassword = true;
+
+  bool _isLoading = false;
+
+  Future<void> _googleSignIn() async {
+    final googleSignIn = GoogleSignIn();
+    final googleAccount = await googleSignIn.signIn();
+    if(googleAccount != null) {
+      final googleAuth = await googleAccount.authentication;
+      if(googleAuth.accessToken != null && googleAuth.idToken != null) {
+        try{
+          await _auth.signInWithCredential(
+            GoogleAuthProvider.credential(idToken: googleAuth.idToken,
+            accessToken: googleAuth.accessToken)
+          );
+          Navigator.pushNamed(context, PrincipalPage.id);
+        } on FirebaseException catch (e){
+          showDialog(
+              context: context,
+              builder: (context) {
+                return AlertDialog(
+                  content: Text(
+                    e.toString(),
+                    style: TextStyle(
+                        color: Colors.red
+                    ),),
+                );
+              }
+          );
+        }
+      }
+      }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +228,7 @@ class _LogInPageState extends State<LogInPage> {
                     SizedBox(width: 10),
                     SignUpBotton(buttonColor: Color(0xfff5f8fd),
                         onPressed: () {
-
+                          _googleSignIn();
                         },
                         buttonChild:  Row(
                           children: [

@@ -69,7 +69,8 @@ class _ShowGuestsState extends State<ShowGuests> {
                 style: TextStyle(
                   color: Colors.white
                 ),
-              ),),
+              ),
+          ),
         ],
       ),
 
@@ -104,7 +105,8 @@ class _ShowGuestsState extends State<ShowGuests> {
                           width: width * .3 * .3,
                           height: height * .35,
                           child: CircleAvatar(
-                            backgroundImage: AssetImage('images/p1.jpg'),
+                            // backgroundImage: AssetImage('images/p1.jpg'),
+                            backgroundImage: NetworkImage(data['Image']),
                             minRadius: 25,
                             maxRadius: 57,),
                         ),

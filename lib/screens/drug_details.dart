@@ -32,7 +32,8 @@ class DrugsDetails extends StatelessWidget {
                       border: OutlineInputBorder(),
                     ),
                     child: Container(
-                      child: Image.network('${drugsDetails['DrugImage']}'),
+                      child: Image.network('${drugsDetails['DrugImage']}',
+                      fit: BoxFit.cover,),
                     ),
                   ),
                 ),
