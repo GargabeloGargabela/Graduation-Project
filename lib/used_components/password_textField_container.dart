@@ -37,13 +37,18 @@ class PasswordTextFieldContainer extends StatelessWidget {
         children: [
           Expanded(
             child: TextFormField(
+              style: TextStyle(color: Colors.grey.shade600,fontSize: 17),
               keyboardType: insertedtype,
               textAlign: TextAlign.start,
               onChanged: onChanged,
               obscureText: obscureText,
               decoration: InputDecoration(
                 labelText: insertedHint,
-                border: InputBorder.none,
+                enabledBorder: UnderlineInputBorder( //<-- SEE HERE
+                  borderSide: BorderSide(
+                      width: 3, color: Colors.grey.shade600),
+                ),
+
                 prefixIcon: Icon(
                   insertedIcon,
                   color: iconColor,
@@ -51,15 +56,15 @@ class PasswordTextFieldContainer extends StatelessWidget {
                 floatingLabelStyle: MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
                   final Color color = states.contains(MaterialState.error)
                       ? Theme.of(context).colorScheme.error
-                      : Colors.black;
-                  return TextStyle(color: color, letterSpacing: 1.3);
+                      : Colors.grey.shade600;
+                  return TextStyle(color: color, letterSpacing: 1.3,fontSize: 15);
                 }),
                 labelStyle:
                 MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
                   final Color color = states.contains(MaterialState.error)
                       ? Theme.of(context).colorScheme.error
-                      : Colors.black;
-                  return TextStyle(color: color, letterSpacing: 1.3);
+                      : Colors.grey.shade600;
+                  return TextStyle(color: color, letterSpacing: 1.3,fontSize: 20);
                 }),
               ),
             ),

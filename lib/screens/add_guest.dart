@@ -1,14 +1,13 @@
 //import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:my_web_app/components_widgets/sign_in_with_google.dart';
 import 'package:my_web_app/constants/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -19,7 +18,12 @@ import 'dart:html';
 import 'package:path/path.dart' as Path;
 import 'package:mime_type/mime_type.dart';
 import 'package:my_web_app/components_widgets/guestImage.dart';
-
+import 'package:my_web_app/screens/principal_screen.dart';
+import 'package:my_web_app/screens/drug_screen.dart';
+import 'package:curved_drawer_fork/curved_drawer_fork.dart';
+import 'package:my_web_app/screens/show_guests.dart';
+import 'package:my_web_app/screens/show_doctors.dart';
+import 'package:my_web_app/screens/home_screen.dart';
 
 late User loggedInUser;
 
@@ -104,30 +108,113 @@ class _AddGuestState extends State<AddGuest> {
       print(e);
     }
   }
-
+  int index = 1;
+  double leftWidth = 75.0;
+  int leftTextColor = 1;
+  int leftBackgroundColor = 0;
+  final List<Color> colorPallete = <Color>[
+    Colors.brown.shade50,
+    Colors.cyan.shade900,
+  ];
+  signOut() async {
+    await _auth.signOut();
+    Navigator.pushNamed(context, HomePage.id);
+  }
   @override
   Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
     return Scaffold(
+      backgroundColor: Colors.brown.shade50,
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: (){
-            Navigator.pushNamed(context, ShowGuests.id);
-          },
-          icon: Icon(
-            Icons.arrow_back
+        backgroundColor: Colors.cyan[900],
+        title: Row(
+          children: [
+
+            TextButton(
+              onPressed: (){
+                Navigator.pushNamed(context, ShowGuests.id);
+              },
+              child: Text('Guests',style: TextStyle(color: Colors.brown.shade50,fontWeight: FontWeight.bold),),
+            ),
+            SizedBox(width: 10.0,),
+            TextButton(
+              onPressed: (){
+                Navigator.pushNamed(context, ShowDoctors.id);
+              },
+              child: Text('Doctors',style: TextStyle(color: Colors.brown.shade50,fontWeight: FontWeight.bold),),
+            ),
+            SizedBox(width: 10.0,),
+            TextButton(
+              onPressed: (){
+                Navigator.pushNamed(context, DrugsSheet.id);
+              },
+              child: Text('Drugs',style: TextStyle(color: Colors.brown.shade50,fontWeight: FontWeight.bold),),
+            ),
+            SizedBox(width: 10.0,),
+            SizedBox(
+              height: 60.0,
+              child: TextButton(
+                style: TextButton.styleFrom(backgroundColor: Colors.black12),
+                onPressed: (){
+                  Navigator.pushNamed(context, AddGuest.id);
+                },
+                child: Text('Add Guest',style: TextStyle(color: Colors.brown.shade50,fontWeight: FontWeight.bold,fontSize: 20.0),),
+              ),
+            ),
+            Text('Add new guest',style: TextStyle(color:Colors.brown.shade50),),
+          ],),
+        actions: [
+          Center(
+            child: SizedBox(
+              // width: 200,
+              height: 40,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: StadiumBorder(),
+                  primary: Colors.brown.shade50,
+                  onPrimary: Colors.white,
+                  onSurface: Colors.amber.shade50,
+                ),
+                onPressed: () {
+                  signOut();
+                },
+                child: Row(
+                  children: [
+                    Text('Sign out',style: TextStyle(color: Colors.cyan.shade900),),
+                    Icon(
+                      Icons.logout_outlined,
+                      color: Colors.cyan.shade900,
+                    ),
+                  ],
+                ),
+              ),),
           ),
-        ),
-        title: Text('Add new guest'),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(16),
         children:  [
           Container(
+            width: width*.7,
             padding: EdgeInsets.all(10),
             child: InputDecorator(
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.only(
+                    // topLeft: Radius.circular(40),
+                    topRight: Radius.circular(40),
+                    bottomLeft:Radius.circular(40),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
                 labelText: 'Guest Info',
+                floatingLabelStyle:
+                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  final Color color = states.contains(MaterialState.error)
+                      ? Theme.of(context).colorScheme.error
+                      : Colors.brown.shade900;
+                  return TextStyle(color: color, letterSpacing: 1.3);
+                }),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,17 +228,43 @@ class _AddGuestState extends State<AddGuest> {
                             name = value;
                           },
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Enter The Guest Name',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Please Enter The Guest Name',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       // SizedBox(width: 10,),
                       // GuestImage(imageLink: initialImage),
                       SizedBox(width: 10,),
-                      TextButton.icon(
-                          style: TextButton.styleFrom(
-                            backgroundColor: Colors.lightBlue,
+                      ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            shape: StadiumBorder(),
+                            primary: Colors.cyan[900],
+                            onPrimary: Colors.white,
+                            onSurface: Colors.blueGrey,
                           ),
                           onPressed: () async {
                             final picker = ImagePicker();
@@ -175,11 +288,11 @@ class _AddGuestState extends State<AddGuest> {
                               initialImage = url;
                             });
                           },
-                          icon: Icon(Icons.upload),
+                          icon: Icon(Icons.cloud_upload_rounded),
                           label: Text('upload image',
-                          style: TextStyle(
-                            color: Colors.white,
-                          ),)
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),)
                       ),
                     ],
                   ),
@@ -192,9 +305,23 @@ class _AddGuestState extends State<AddGuest> {
                           controller: controllerAge,
                           //editing controller of this TextField
                           decoration: InputDecoration(
-                              icon: Icon(Icons.calendar_today), //icon of text field
-                              labelText: "Enter Date" //label text of field
+                            icon: Icon(Icons.calendar_today), //icon of text field
+                            labelText: "Enter Date", //label text of field
+                            floatingLabelStyle:MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                           readOnly: true,
                           //set it true, so that user will not able to edit text
                           onTap: () async {
@@ -224,27 +351,28 @@ class _AddGuestState extends State<AddGuest> {
                       Row(
                         children: [
                           Text('Gender: ',
-                          style: TextStyle(
-                            color: Colors.blueGrey,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20.0,
-                          ),),
+                            style: TextStyle(
+                              color: Colors.blueGrey,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20.0,
+                            ),),
                           SizedBox(width: 5.0,),
                           Radio(
-                              value: 1,
-                              groupValue: _value,
-                              onChanged: (value){
-                                setState(() {
-                                  _value = value!;
-                                  gender = 'Male';
-                                });
-                              },
+                            value: 1,
+                            groupValue: _value,
+                            onChanged: (value){
+                              setState(() {
+                                _value = value!;
+                                gender = 'Male';
+                              });
+                            },
                           ),
                           SizedBox(width: 10,),
                           Text('Male',
-                          style: TextStyle(
-                            fontSize: 15.0,
-                          ),),
+                            style: TextStyle(
+                                fontSize: 15.0,
+                                color:Colors.grey.shade800
+                            ),),
                           SizedBox(width: 15,),
                           Radio(
                             value: 2,
@@ -260,6 +388,7 @@ class _AddGuestState extends State<AddGuest> {
                           Text('Female',
                             style: TextStyle(
                               fontSize: 15.0,
+                              color:Colors.grey.shade800,
                             ),),
                           SizedBox(width: 30,),
                           SizedBox(
@@ -267,9 +396,32 @@ class _AddGuestState extends State<AddGuest> {
                             child: TextField(
                               controller: controllerRoomNumber,
                               decoration: InputDecoration(
-                                border: OutlineInputBorder(),
-                                hintText: 'Room number ',
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.only(
+                                    topRight: Radius.circular(20),
+                                    topLeft: Radius.circular(20),
+                                    bottomLeft:Radius.circular(20),
+                                    bottomRight: Radius.circular(20),
+                                  ),
+                                ),
+                                labelText: 'Room number ',
+                                floatingLabelStyle:
+                                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                  final Color color = states.contains(MaterialState.error)
+                                      ? Theme.of(context).colorScheme.error
+                                      : Colors.brown.shade900;
+                                  return TextStyle(color: color, letterSpacing: 1.3);
+                                }),
+                                labelStyle:
+                                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                  final Color color = states.contains(MaterialState.error)
+                                      ? Theme.of(context).colorScheme.error
+                                      : Colors.brown.shade800;
+                                  return TextStyle(color: color, letterSpacing: 1.3);
+                                }),
+
                               ),
+                              style: TextStyle(color:Colors.brown.shade900),
                             ),
                           ),
                         ],
@@ -285,69 +437,158 @@ class _AddGuestState extends State<AddGuest> {
             padding: EdgeInsets.all(10),
             child: InputDecorator(
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(40),
+                    bottomLeft:Radius.circular(40),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
                 labelText: 'Relatives Info',
+                floatingLabelStyle:
+                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  final Color color = states.contains(MaterialState.error)
+                      ? Theme.of(context).colorScheme.error
+                      : Colors.brown.shade900;
+                  return TextStyle(color: color, letterSpacing: 1.3);
+                }),
               ),
               child: Column(
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SizedBox(
-                        width: 350,
+                        width: width*.45,
                         height: 50,
                         child: TextField(
                           controller: controllerRelativeName,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Name ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Name ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       SizedBox(width: 10,),
                       SizedBox(
-                        width: 350,
+                        width: width*.45,
                         height: 50,
                         child: TextField(
                           controller: controllerRelativeRelationship,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'The Relationship ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'The Relationship ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                     ],
                   ),
                   SizedBox(height: 15,),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SizedBox(
-                        width: 350,
+                        width: (width-110)*.9,
                         height: 50,
                         child: TextField(
                           controller: controllerRelativeContacts,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
-                      SizedBox(width: 10,),
-                      ElevatedButton(
-                        onPressed: (){
-                          relativeNameList.add(controllerRelativeName.text);
-                          relativeRelationList.add(controllerRelativeRelationship.text);
-                          relativeContacts.add(controllerRelativeContacts.text);
+                      SizedBox(width:50,),
+                      SizedBox(
+                        width:60,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: StadiumBorder(),
+                            primary: Colors.cyan[900],
+                            onPrimary: Colors.white,
+                            onSurface: Colors.blueGrey,
+                          ),
+                          onPressed: (){
+                            relativeNameList.add(controllerRelativeName.text);
+                            relativeRelationList.add(controllerRelativeRelationship.text);
+                            relativeContacts.add(controllerRelativeContacts.text);
 
-                          controllerRelativeName.clear();
-                          controllerRelativeRelationship.clear();
-                          controllerRelativeContacts.clear();
-                        },
-                        child: Text(
-                          'add',
+                            controllerRelativeName.clear();
+                            controllerRelativeRelationship.clear();
+                            controllerRelativeContacts.clear();
+                          },
+                          child: Text(
+                            'add',
+                          ),
                         ),
                       ),
                     ],
@@ -361,11 +602,25 @@ class _AddGuestState extends State<AddGuest> {
             padding: EdgeInsets.all(10),
             child: InputDecorator(
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.only(
+                    // topLeft: Radius.circular(40),
+                    topRight: Radius.circular(40),
+                    bottomLeft:Radius.circular(40),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
                 labelText: 'Drugs Info',
+                floatingLabelStyle:
+                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  final Color color = states.contains(MaterialState.error)
+                      ? Theme.of(context).colorScheme.error
+                      : Colors.brown.shade900;
+                  return TextStyle(color: color, letterSpacing: 1.3);
+                }),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Column(
@@ -381,9 +636,31 @@ class _AddGuestState extends State<AddGuest> {
                             drugName = value;
                           },
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Drug Name',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Drug Name',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       SizedBox(height: 15,),
@@ -396,9 +673,32 @@ class _AddGuestState extends State<AddGuest> {
                           },
                           controller: controllerDrugSerialNumber,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Drug Serial Number',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Drug Serial Number',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       SizedBox(height: 15,),
@@ -411,9 +711,31 @@ class _AddGuestState extends State<AddGuest> {
                           },
                           controller: controllerDrugDose,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Drug Dose',
-                          ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Drug Dose',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
+                          ),style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                     ],
@@ -422,9 +744,15 @@ class _AddGuestState extends State<AddGuest> {
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            shape: StadiumBorder(),
+                            primary: Colors.cyan[900],
+                            onPrimary: Colors.white,
+                            onSurface: Colors.blueGrey,
+                          ),
                           onPressed: () async {
                             final picker = ImagePicker();
                             final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
@@ -455,7 +783,7 @@ class _AddGuestState extends State<AddGuest> {
                         Container(
                           width: 200,
                           height: 100,
-                          child: Text(imageMessage),
+                          child: Text(imageMessage,style:TextStyle(color:Colors.brown.shade800)),
                         ),
                       ],
                     ),
@@ -466,6 +794,12 @@ class _AddGuestState extends State<AddGuest> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: StadiumBorder(),
+                            primary: Colors.cyan[900],
+                            onPrimary: Colors.white,
+                            onSurface: Colors.blueGrey,
+                          ),
                           onPressed: (){
                             drugNameList.add(controllerDrugName.text);
                             drugSerialNumberList.add(controllerDrugSerialNumber.text);
@@ -496,82 +830,259 @@ class _AddGuestState extends State<AddGuest> {
             padding: EdgeInsets.all(10),
             child: InputDecorator(
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Doctors Info'
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.only(
+                    // topLeft: Radius.circular(40),
+                    topRight: Radius.circular(40),
+                    bottomLeft:Radius.circular(40),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
+                labelText: 'Doctors Info',
+                floatingLabelStyle:
+                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  final Color color = states.contains(MaterialState.error)
+                      ? Theme.of(context).colorScheme.error
+                      : Colors.brown.shade900;
+                  return TextStyle(color: color, letterSpacing: 1.3);
+                }),
               ),
               child: Column(
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SizedBox(
-                        width: 300,
+                        width: width*.3,
                         height: 50,
                         child: TextField(
                           controller: controllerDoctorName,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Doctor Name ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'Doctor Name ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       SizedBox(width: 10,),
                       SizedBox(
-                        width: 300,
+                        width: width*.3,
                         height: 50,
                         child: TextField(
                           controller: controllerDoctorSpecialist,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'The Speciality ',
-                          ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'The Speciality ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
+                          ),style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                       SizedBox(width: 10,),
                       SizedBox(
-                        width: 300,
+                        width: width*.3,
                         height: 50,
                         child: TextField(
                           controller: controllerDoctorAddress,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'The Address ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'The Address ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
                     ],
                   ),
                   SizedBox(height: 10,),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.start,
+                  //   crossAxisAlignment: CrossAxisAlignment.center,
+                  //   children: [
+                  //     SizedBox(
+                  //       width: (width-110)*.9,
+                  //       height: 50,
+                  //       child: TextField(
+                  //         controller: controllerRelativeContacts,
+                  //         decoration: InputDecoration(
+                  //           border: OutlineInputBorder(
+                  //             borderRadius: BorderRadius.only(
+                  //               topRight: Radius.circular(20),
+                  //               topLeft: Radius.circular(20),
+                  //               bottomLeft:Radius.circular(20),
+                  //               bottomRight: Radius.circular(20),
+                  //             ),
+                  //           ),
+                  //           labelText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
+                  //           floatingLabelStyle:
+                  //           MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  //             final Color color = states.contains(MaterialState.error)
+                  //                 ? Theme.of(context).colorScheme.error
+                  //                 : Colors.blueGrey;
+                  //             return TextStyle(color: color, letterSpacing: 1.3);
+                  //           }),
+                  //           labelStyle:
+                  //           MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                  //             final Color color = states.contains(MaterialState.error)
+                  //                 ? Theme.of(context).colorScheme.error
+                  //                 : Colors.grey;
+                  //             return TextStyle(color: color, letterSpacing: 1.3);
+                  //           }),
+                  //
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     SizedBox(width:50,),
+                  //     SizedBox(
+                  //       width:60,
+                  //       child: ElevatedButton(
+                  //         style: ElevatedButton.styleFrom(
+                  //           shape: StadiumBorder(),
+                  //           primary: Colors.blueGrey[600],
+                  //           onPrimary: Colors.white,
+                  //           onSurface: Colors.blueGrey,
+                  //         ),
+                  //         onPressed: (){
+                  //           relativeNameList.add(controllerRelativeName.text);
+                  //           relativeRelationList.add(controllerRelativeRelationship.text);
+                  //           relativeContacts.add(controllerRelativeContacts.text);
+                  //
+                  //           controllerRelativeName.clear();
+                  //           controllerRelativeRelationship.clear();
+                  //           controllerRelativeContacts.clear();
+                  //         },
+                  //         child: Text(
+                  //           'add',
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: 400,
+                        width: (width-110)*.9,
                         height: 50,
                         child: TextField(
                           controller: controllerDoctorContacts,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'The contacts (Separate them by (as add1.. - add1..) ) ',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(20),
+                                topLeft: Radius.circular(20),
+                                bottomLeft:Radius.circular(20),
+                                bottomRight: Radius.circular(20),
+                              ),
+                            ),
+                            labelText: 'The contacts (Separate them by (as add1.. - add1..) ) ',
+                            floatingLabelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade900;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+                            labelStyle:
+                            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                              final Color color = states.contains(MaterialState.error)
+                                  ? Theme.of(context).colorScheme.error
+                                  : Colors.brown.shade800;
+                              return TextStyle(color: color, letterSpacing: 1.3);
+                            }),
+
                           ),
+                          style: TextStyle(color:Colors.brown.shade900),
                         ),
                       ),
-                      SizedBox(width: 10,),
-                      ElevatedButton(
-                        onPressed: (){
-                          doctorNameList.add(controllerDoctorName.text);
-                          doctorSpecialistList.add(controllerDoctorSpecialist.text);
-                          doctorAddressList.add(controllerDoctorAddress.text);
-                          doctorContactList.add(controllerDoctorContacts.text);
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width: 60,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: StadiumBorder(),
+                            primary: Colors.cyan[900],
+                            onPrimary: Colors.white,
+                            onSurface: Colors.blueGrey,
+                          ),
+                          onPressed: (){
+                            doctorNameList.add(controllerDoctorName.text);
+                            doctorSpecialistList.add(controllerDoctorSpecialist.text);
+                            doctorAddressList.add(controllerDoctorAddress.text);
+                            doctorContactList.add(controllerDoctorContacts.text);
 
-                          controllerDoctorName.clear();
-                          controllerDoctorSpecialist.clear();
-                          controllerDoctorAddress.clear();
-                          controllerDoctorContacts.clear();
-                        },
-                        child: Text(
-                          'add',
+                            controllerDoctorName.clear();
+                            controllerDoctorSpecialist.clear();
+                            controllerDoctorAddress.clear();
+                            controllerDoctorContacts.clear();
+                          },
+                          child: Text(
+                            'add',
+                          ),
                         ),
                       ),
                     ],
@@ -581,70 +1092,115 @@ class _AddGuestState extends State<AddGuest> {
             ),
           ),
           SizedBox(height: 24,),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
+          SizedBox(
+            width: 100,
             child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                shape: StadiumBorder(),
+                primary: Colors.cyan[900],
+                onPrimary: Colors.white,
+                onSurface: Colors.blueGrey,
+              ),
               onPressed: () async{
                 int drugNumber = drugNameList.length;
                 int relativesNumber = relativeNameList.length;
                 int doctorsNumber = doctorNameList.length;
                 await _fireStore.collection('Guests').add({
-                    'Name' :controllerName.text,
-                    'Age' : controllerAge.text,
-                    'Gender' : gender,
-                    'Room number' : controllerRoomNumber.text,
-                    'Image' : initialImage,
+                  'Name' :controllerName.text,
+                  'Age' : controllerAge.text,
+                  'Gender' : gender,
+                  'Room number' : controllerRoomNumber.text,
+                  'Image' : initialImage,
 
-                    //'Room Number' : roomNumber,
-                  },).then((value) async {
-                    var id = value.id;
-                    print(value.id);
-                    for(var no = 0; no < relativesNumber; no ++){
-                      await _fireStore.collection('Guests').doc(value.id).collection('Relatives').add(
+                  //'Room Number' : roomNumber,
+                },).then((value) async {
+                  var id = value.id;
+                  print(value.id);
+                  for(var no = 0; no < relativesNumber; no ++){
+                    await _fireStore.collection('Guests').doc(value.id).collection('Relatives').add(
                         {
                           'Name: ' : relativeNameList[no],
                           'Relation: ' : relativeRelationList[no],
                           'Contacts: ' : relativeContacts[no],
                         }
-                      );
-                    }
-                    for(var no = 0; no < doctorsNumber; no ++){
-                      await _fireStore.collection('Guests').doc(value.id).collection('Doctors').add(
+                    );
+                  }
+                  for(var no = 0; no < doctorsNumber; no ++){
+                    await _fireStore.collection('Guests').doc(value.id).collection('Doctors').add(
                         {
                           'Name: ': doctorNameList[no],
                           'Speciality: ': doctorSpecialistList[no],
                           'Address: ': doctorAddressList[no],
                           'Contacts: ': doctorContactList[no],
                         }
-                      );
+                    );
+                    /////startEdit////
+                    final doctorExist =  await _fireStore.collection('Doctors')
+                        .where('Name: ', isEqualTo: doctorNameList[no]).get();
+                    if(doctorExist.docs.isNotEmpty){
+                      final docID = doctorExist.docs.first.id;
+                      print('This doctor exists in $docID');
+                      try{
+                        await _fireStore.collection('Doctors').doc(docID).set({
+                          'No. of doctor users': FieldValue.increment(1)
+                        }, SetOptions(merge: true));
+                      }catch(e){
+                        print(e);
+                      }
+                      print('the doctor\'d users are incremented');
+
+                    } else {
+                      print('this doctor is new');
                       await _fireStore.collection('Doctors').add(
-                        {
-                          'Name: ': doctorNameList[no],
-                          'Speciality: ': doctorSpecialistList[no],
-                          'Address: ': doctorAddressList[no],
-                          'Contacts: ': doctorContactList[no],
-                        }
+                          {
+                            'Name: ': doctorNameList[no],
+                            'Speciality: ': doctorSpecialistList[no],
+                            'Address: ': doctorAddressList[no],
+                            'Contacts: ': doctorContactList[no],
+                            'No. of drug users': 1
+                          }
                       );
                     }
-                    for(var no = 0; no < drugNumber; no ++){
-                      await _fireStore.collection('Guests').doc(value.id).collection('Drugs').add(
+                    /////endEdit/////
+                  }
+                  for(var no = 0; no < drugNumber; no ++){
+                    await _fireStore.collection('Guests').doc(value.id).collection('Drugs').add(
                         {
                           'Drug Name': drugNameList[no],
                           'Drug Serial Number': drugSerialNumberList[no],
                           'DrugImage': drugImageList[no],
                           'Drug Dose': drugDoseList[no],
                         }
-                      );
-                      
+                    );
+                    /////startEdit/////
+                    final elementExist =  await _fireStore.collection('Drugs')
+                        .where('Drug Name', isEqualTo: drugNameList[no]).get();
+                    if(elementExist.docs.isNotEmpty){
+                      final docID = elementExist.docs.first.id;
+                      print('This drugs exists in $docID');
+                      try{
+                        await _fireStore.collection('Drugs').doc(docID).set({
+                          'No. of drug users': FieldValue.increment(1)
+                        }, SetOptions(merge: true));
+                        }catch(e){
+                        print(e);
+                      }
+                      print('the drugs users are incremented');
+
+                    } else {
+                      print('this drug is new');
                       await _fireStore.collection('Drugs').add(
                           {
                             'Drug Name': drugNameList[no],
                             'Drug Serial Number': drugSerialNumberList[no],
                             'DrugImage': drugImageList[no],
+                            'No. of drug users': 1
                           }
                       );
                     }
-                  });
+                    /////endEdit/////
+                  }
+                });
 
 
                 setState(() {
@@ -666,15 +1222,7 @@ class _AddGuestState extends State<AddGuest> {
                 controllerAge.clear();
                 controllerRoomNumber.clear();
               },
-              // final Guest_data = guest(
-              //   name: controllerName.text,
-              //   age: int.parse(controllerAge.text),
-              //   birthday: controllerDate.text,
-              // );
-              // create_guest(Guest_data);
-              //
-              // Navigator.pop(context)  ;},
-              child: const Text('Create'),
+              child: SizedBox(width:100,child: const Text('Create')),
             ),
           ),
           Text(
@@ -682,159 +1230,10 @@ class _AddGuestState extends State<AddGuest> {
           ),
         ],
 
-      ),// body: Column(
-      //   mainAxisAlignment: MainAxisAlignment.center,
-      //   crossAxisAlignment: CrossAxisAlignment.stretch,
-      //   children: [
-      //     ListView(
-      //       padding: EdgeInsets.all(16),
-      //       children: [
-      //         Text(
-      //           'Name:'
-      //         ),
-      //         SizedBox(width: 10.0,),
-      //         TextField(
-      //           decoration: InputDecoration(
-      //           border: OutlineInputBorder(),
-      //           hintText: 'babaaa'),
-      //           controller: textFieldControl,
-      //           onChanged: (value) {
-      //             name = value;
-      //           },
-      //           //decoration: kTextDecorationStyle,
-      //         ),
-      //       ],
-      //     ),
-      //     SizedBox(height: 20.0,),
-      //     ListView(
-      //       padding: EdgeInsets.all(16),
-      //       children: [
-      //         // Text(
-      //         //     'Age:'
-      //         // ),
-      //         SizedBox(width: 10.0,),
-      //         TextField(
-      //           decoration: InputDecoration(
-      //             border: OutlineInputBorder(),
-      //             hintText: 'babaaa'
-      //           ),
-      //           controller: textFieldControl,
-      //           onChanged: (value) {
-      //             age = value;
-      //           },
-      //           //decoration: kTextDecorationStyle,
-      //         ),
-      //       ],
-      //     ),
-      //     SizedBox(height: 20.0,),
-      //     Row(
-      //       children: [
-      //         Text(
-      //             'Gender:'
-      //         ),
-      //         SizedBox(width: 10.0,),
-      //         TextField(
-      //           controller: textFieldControl,
-      //           onChanged: (value) {
-      //             gender = value;
-      //           },
-      //           //decoration: kTextDecorationStyle,
-      //         ),
-      //       ],
-      //     ),
-      //     SizedBox(height: 20.0,),
-      //     Row(
-      //       children: [
-      //         Text(
-      //             'Room number:'
-      //         ),
-      //         SizedBox(width: 10.0,),
-      //         TextField(
-      //           controller: textFieldControl,
-      //           onChanged: (value) {
-      //             roomNumber = value;
-      //           },
-      //           //decoration: kTextDecorationStyle,
-      //         ),
-      //       ],
-      //     ),
-      //     TextButton(
-      //         onPressed: () {
-      //           textFieldControl.clear();
-      //           _fireStore.collection('Guests').add ({
-      //             'Name' :name,
-      //             'Age' : age,
-      //             'Gender' : gender,
-      //             'Room Number' : roomNumber,
-      //           });
-      //         },
-      //         child: Text(
-      //           'Save',
-      //           style: kSaveButtonTextStyle,
-      //         ),
-      //     ),
-      //   ],
-      // ),
+      ),
     );
   }
 }
-
-
-// void _openPicker() async {
-//   ImagePicker imagePicker = ImagePicker();
-//   XFile? file = await imagePicker.pickImage(source: ImageSource.gallery);
-//   print('${file?.path}');
-//
-//   if(file == null) return;
-//   //Even before uploading a file we have to create the reference of the file to be uploaded
-//   //1- create the reference & 2- upload the file to that reference
-//   Reference referenceRoot = FirebaseStorage.instance.ref();
-//   Reference referenceDirImages = referenceRoot.child('images');
-//
-//   //create a reference for the image to be stored
-//   Reference referenceImageToBeUploaded = referenceDirImages.child(Uuid().v1());
-//
-//   try{
-//     //Store the file
-//     await referenceImageToBeUploaded.putFile(File(file!.path));
-//     //sucess: get the download url
-//     imageUrl = await referenceImageToBeUploaded.getDownloadURL();
-//     print(imageUrl);
-//   }catch(e){
-//     print(e);
-//   }
-//
-//
-//
-//   // FilePickerResult? result;
-//   // result = await FilePicker.platform.pickFiles(
-//   //   type: FileType.custom,
-//   //   allowedExtensions: ['jpg', 'png', 'jpeg']
-//   // );
-//   //
-//   // if(result != null) {
-//   //   Uint8List? uploadFile = result.files.single.bytes;
-//   //
-//   //   Reference reference = FirebaseStorage.instance.ref().child(Uuid().v1());
-//   //
-//   //   final UploadTask uploadTask = reference.putData(uploadFile!);
-//   //
-//   //   uploadTask.whenComplete(() async {
-//   //     String image = await uploadTask.snapshot.ref.getDownloadURL();
-//   //     print(image);
-//   //     return image;
-//   //   });
-//   // }
-// }
-
-// void uploadImage() {
-//   imagePicker() {
-//     return ImagePickerWeb.getImageInfo.then((MediaInfo mediaInfo) {
-//       uploadFile(mediaInfo, 'images', mediaInfo.fileName);
-//     });
-//   }
-// }
-
 void uploadToStorage(User user){
   final dateTime = DateTime.now();
   final userId = user.uid;

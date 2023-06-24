@@ -8,7 +8,7 @@ class SignUpBotton extends StatelessWidget {
   Widget buttonChild;
 
 
-  SignUpBotton({this.borderColor = Colors.blueGrey, required this.buttonColor,
+  SignUpBotton({this.borderColor = Colors.grey, required this.buttonColor,
     required this.onPressed,
     required this.buttonChild});
 
@@ -18,7 +18,8 @@ class SignUpBotton extends StatelessWidget {
         style:ElevatedButton.styleFrom(
           elevation: 26,
           padding: EdgeInsets.symmetric(
-              vertical: 15, horizontal: 55),
+              vertical: 15,
+              ),
           shape: RoundedRectangleBorder(
             side: BorderSide(color: borderColor),
             borderRadius:

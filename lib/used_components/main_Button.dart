@@ -6,7 +6,6 @@ class MainButton extends StatelessWidget {
   final String text;
   final bool isOnlight;
   final Function() onPressed;
-
   MainButton({required this.text, required this.colors, required this.isOnlight, required this.onPressed});
 
   //const MainButton({Key? key}) : super(key: key);
@@ -25,7 +24,8 @@ class MainButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: Color(0xFF6078EA),
+            color: Colors.blueGrey.shade50,
+            // color: Color(0xFF6078EA),
             offset: Offset(0,8),
             blurRadius: 8,
           )

@@ -31,13 +31,18 @@ class TextFieldContainer extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(20)),
       ),
       child: TextFormField(
+        style: TextStyle(color: Colors.grey.shade600,fontSize: 17),
         keyboardType: insertedtype,
         textAlign: TextAlign.start,
         onChanged: onChanged,
         obscureText: obscureText,
         decoration: InputDecoration(
           labelText: insertedHint,
-          border: InputBorder.none,
+          enabledBorder: UnderlineInputBorder( //<-- SEE HERE
+            borderSide: BorderSide(
+                width: 3, color: Colors.grey.shade600),
+          ),
+
           prefixIcon: Icon(
             insertedIcon,
             color: iconColor,
@@ -45,14 +50,14 @@ class TextFieldContainer extends StatelessWidget {
           floatingLabelStyle: MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
             final Color color = states.contains(MaterialState.error)
                 ? Theme.of(context).colorScheme.error
-                : Colors.black;
+                : Colors.grey.shade600;
             return TextStyle(color: color, letterSpacing: 1.3);
           }),
           labelStyle:
           MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
             final Color color = states.contains(MaterialState.error)
                 ? Theme.of(context).colorScheme.error
-                : Colors.black;
+                : Colors.grey.shade600;
             return TextStyle(color: color, letterSpacing: 1.3);
           }),
         ),

@@ -11,9 +11,12 @@ class DoctorDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.brown[50],
       appBar: AppBar(
+        backgroundColor: Colors.cyan[900],
         title: Text(
-          '${doctorDetails['Name: ']}\'s Information'
+          '${doctorDetails['Name: ']}\'s Information',
+          style: TextStyle(color:Colors.brown[50]),
         ),
       ),
       body: ListView(
@@ -25,24 +28,42 @@ class DoctorDetails extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text('Name: '),
+                    Text(
+                        'Name: ',
+                      style: TextStyle(
+                          color: Colors.cyan[900],
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
+                    ),
                     SizedBox(width: 5,),
                     Text(
                       doctorDetails['Name: '],
                       style: TextStyle(
                           color: Colors.black54,
                           fontSize: 16,
+                          // fontWeight: FontWeight.bold
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 15,),
+                Row(
+                  children: [
+                    Text(
+                        'Speciality:',
+                      style: TextStyle(
+                          color: Colors.cyan[900],
+                          fontSize: 16,
                           fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(width: 15,),
-                    Text('Speciality'),
                     SizedBox(width: 5,),
                     Text(
                       doctorDetails['Speciality: '],
                       style: TextStyle(
                           color: Colors.black54,
                           fontSize: 16,
-                          fontWeight: FontWeight.bold),
+                          // fontWeight: FontWeight.bold
+                      ),
                     ),
                   ],
                 ),
@@ -50,7 +71,11 @@ class DoctorDetails extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Address: '
+                      'Address: ',
+                      style: TextStyle(
+                          color: Colors.cyan[900],
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
                     ),
                     SizedBox(width: 5,),
                     Text(
@@ -58,21 +83,29 @@ class DoctorDetails extends StatelessWidget {
                       style: TextStyle(
                           color: Colors.black54,
                           fontSize: 16,
-                          fontWeight: FontWeight.bold),
+                          // fontWeight: FontWeight.bold
+                      ),
                     ),
                   ],
                 ),
                 SizedBox(height: 10,),
                 Row(
                   children: [
-                    Text('Contacts:'),
+                    Text(
+                        'Contacts:',
+                      style: TextStyle(
+                          color: Colors.cyan[900],
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
+                    ),
                     SizedBox(width: 5,),
                     Text(
                       doctorDetails['Contacts: '],
                       style: TextStyle(
                           color: Colors.black54,
                           fontSize: 16,
-                          fontWeight: FontWeight.bold),
+                          // fontWeight: FontWeight.bold
+                      ),
                     )
                   ],
                 )
