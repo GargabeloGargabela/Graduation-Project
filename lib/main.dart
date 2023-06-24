@@ -58,12 +58,12 @@ class WebApp extends StatelessWidget {
       initialRoute: LogInPage.id,
 
       routes: {
-        HomePage.id: (context) => HomePage(), //done
-        AboutUsPage.id: (context) => AboutUsPage(), // done nosha
-        ContactUsPage.id : (context) => ContactUsPage(), //done
-        LogInPage.id: (context) =>LogInPage(), // done
-        SignUpPage.id: (context) => SignUpPage(), // done
-        PrincipalPage.id : (context) => PrincipalPage(), //mobile inshallah
+        HomePage.id: (context) => HomePage(),
+        AboutUsPage.id: (context) => AboutUsPage(),
+        ContactUsPage.id : (context) => ContactUsPage(),
+        LogInPage.id: (context) =>LogInPage(),
+        SignUpPage.id: (context) => SignUpPage(),
+        PrincipalPage.id : (context) => PrincipalPage(),
         AddGuest.id :(context) => AddGuest(),
         ShowDoctors.id : (context) => ShowDoctors(),
         ShowGuests.id : (context) => ShowGuests(),
