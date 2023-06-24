@@ -55,7 +55,6 @@ class _ResetPasswordState extends State<ResetPassword> {
       backgroundColor: Colors.white,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        // backgroundColor: Colors.blueGrey,
         backgroundColor: Colors.transparent,
         elevation: 0,
         leadingWidth: 100,
@@ -91,8 +90,6 @@ class _ResetPasswordState extends State<ResetPassword> {
                 style: TextStyle(
                   color: Colors.green,
                   fontSize: 16,
-                  // decoration: TextDecoration.underline,
-                  // decorationThickness: 20.0,
                 ),
               ),
             ),
@@ -158,11 +155,6 @@ class _ResetPasswordState extends State<ResetPassword> {
                   child: SignUpBotton(
                       buttonColor: Colors.grey,
                       onPressed: passwordReset,
-                      // onPressed: () async {
-                      //   await _auth.sendPasswordResetEmail(email: _email);
-                      //
-                      //   Navigator.of(context).pop();
-                      // },
                       buttonChild: Text(
                         'Reset Password',
                         style: TextStyle(color: Colors.green.shade100),

@@ -242,49 +242,21 @@ class _HomePageState extends State<HomePage>
           leadingWidth: 100,
           leading: Center(
               child: Padding(
-            padding: const EdgeInsets.only(left: 18.0),
-            child: Text(
-              'CURA',
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-          )),
-          /*Builder(
-          builder: (BuildContext context) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 4,
-                  // width: 40,
-                  // height: 40,
-                  child: Image.asset('images/logo.png'),
+                padding: const EdgeInsets.only(left: 18.0),
+                child: Text(
+                  'CURA',
+                  style: TextStyle(
+                    color: Colors.grey[600],
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
-                Text('CURA'),
-              ],
-            );
-          },
-        ),*/
+              )),
           title: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // SizedBox(
-              //   width: 100,
-              // ),
               TextButton(
-                /*style: TextButton.styleFrom(
-                backgroundColor: Colors.blueGrey,
-                primary: Colors.black87,
-                minimumSize: Size(88, 36),
-                padding: EdgeInsets.symmetric(horizontal: 16.0),
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                ),
-              ),*/
                 onPressed: () {},
                 child: Text(
                   'Home',
@@ -348,53 +320,53 @@ class _HomePageState extends State<HomePage>
                     )),
                 Container(width: .05*width,),
               ],
-            )
+            ),
           ],
         ),
         body:CustomPaint(
           painter: BluePainter(),
           child: Center(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: width*.1,
-              ),
-              Container(
-                width: .3*(width),
-                height: .8*height,
-                child: Column(
-                  children: [
-                    SizedBox(height: 100,),
-                    Text('Upgrading Your Daily Life',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25,color: Colors.grey[600]),),
-                    const Divider(
-                      height: 40,
-                      thickness: 5,
-                      indent: 10,
-                      endIndent: 0,
-                      color: Colors.green,
-                    ),
-                    Text('Description',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 20,color: Colors.grey[600])),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: width*.1,
+                ),
+                Container(
+                  width: .3*(width),
+                  height: .8*height,
+                  child: Column(
+                    children: [
+                      SizedBox(height: 100,),
+                      Text('Upgrading Your Daily Life',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25,color: Colors.grey[600]),),
+                      const Divider(
+                        height: 40,
+                        thickness: 5,
+                        indent: 10,
+                        endIndent: 0,
+                        color: Colors.green,
+                      ),
+                      Text('Description',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 20,color: Colors.grey[600])),
 
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Center(
-                child: Container(
-                  width: .6 * (width),
-                  height: .8 * height,
-                  child: Image.asset('images/home-bro.png'),
-                ),
-              )
-            ],
+                Center(
+                  child: Container(
+                    width: .6 * (width),
+                    height: .8 * height,
+                    child: Image.asset('images/home-bro.png'),
+                  ),
+                )
+              ],
+            ),
           ),
-        ),
         )
 
-        ///////////////////////warning
-        //preferred appbar
-        /*appBar: PreferredSize(
+      ///////////////////////warning
+      //preferred appbar
+      /*appBar: PreferredSize(
         child: ClipPath(
           clipper: WaveClipper(),
           child: Container(
@@ -474,8 +446,8 @@ class _HomePageState extends State<HomePage>
         ),
         preferredSize: Size.fromHeight(100),
       ),*/
-        //body single child scroll view
-        /*body: SingleChildScrollView(
+      //body single child scroll view
+      /*body: SingleChildScrollView(
         child: Column(
           children: [
             ClipPath(
@@ -556,7 +528,7 @@ class _HomePageState extends State<HomePage>
         ),
       ),*/
 
-        /*body: Container(
+      /*body: Container(
         child: Stack(
           children: [
             Opacity(
@@ -572,7 +544,7 @@ class _HomePageState extends State<HomePage>
           ],
         ),
       ),*/
-        /*body: Padding(
+      /*body: Padding(
         padding: const EdgeInsets.only(right: 8.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -646,30 +618,30 @@ class _HomePageState extends State<HomePage>
           ],
         ),
       ),*/
-        );
+    );
   }
 
   Widget buildImage(String imgList, int index) => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 12),
-        color: Colors.transparent,
-        child: Align(
-          alignment: Alignment.center,
-          child: Image.asset(
-            imgList,
-            fit: BoxFit.cover,
-          ),
-        ),
-      );
+    margin: const EdgeInsets.symmetric(horizontal: 12),
+    color: Colors.transparent,
+    child: Align(
+      alignment: Alignment.center,
+      child: Image.asset(
+        imgList,
+        fit: BoxFit.cover,
+      ),
+    ),
+  );
 
   buildIndicator() => AnimatedSmoothIndicator(
-        activeIndex: activeIndex,
-        count: items.length,
-        effect: JumpingDotEffect(
-            dotColor: Colors.black,
-            dotHeight: 15,
-            dotWidth: 15,
-            activeDotColor: Color(0xFF00E5FF)),
-      );
+    activeIndex: activeIndex,
+    count: items.length,
+    effect: JumpingDotEffect(
+        dotColor: Colors.black,
+        dotHeight: 15,
+        dotWidth: 15,
+        activeDotColor: Color(0xFF00E5FF)),
+  );
 
   buildText(String itemName, int index) => Align(
       alignment: FractionalOffset.bottomCenter,
@@ -693,7 +665,7 @@ class WaveClipper extends CustomClipper<Path> {
     path.quadraticBezierTo(
         firstStart.dx, firstStart.dy, firstEnd.dx, firstEnd.dy);
     var secondStart =
-        Offset(size.width - (size.width / 3.24), size.height - 105);
+    Offset(size.width - (size.width / 3.24), size.height - 105);
     //third point of quadratic bezier curve
     var secondEnd = Offset(size.width, size.height - 10);
     //fourth point of quadratic bezier curve
@@ -708,8 +680,8 @@ class WaveClipper extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> oldClipper) {
     return false;
   }
-  // @override
-  // dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+// @override
+// dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class BluePainter extends CustomPainter {
@@ -752,6 +724,96 @@ class BluePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CustomPainter oldDelegate){
+    return oldDelegate != this;
+  }
+}
+class addPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final height = size.height;
+    final width = size.width;
+    Paint paint = Paint();
+
+    Path mainBackground = Path();
+    mainBackground.addRect(Rect.fromLTRB(0, 0, width, height));
+    paint.color = Colors.white;
+    canvas.drawPath(mainBackground, paint);
+
+    Path ovalPath = Path();
+
+
+    //bottom left
+    ovalPath.moveTo(width * .83, height);
+    //paint a curve from current position to middle of the screen
+    ovalPath.quadraticBezierTo(width * .85, height * .8, width, height * .8);
+    //draw remaining line to bottom left side
+    ovalPath.lineTo(width, height);
+    //close line to reset it back
+    ovalPath.close();
+    paint.color = Colors.green.shade100;
+    canvas.drawPath(ovalPath, paint);
+  }
+
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) {
+    return oldDelegate != this;
+  }
+}
+class TablePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final height = size.height;
+    final width = size.width;
+    Paint paint = Paint();
+
+    Path mainBackground = Path();
+    mainBackground.addRect(Rect.fromLTRB(0, 0, width, height));
+    paint.color = Colors.grey.shade200;
+    canvas.drawPath(mainBackground, paint);
+
+    Path ovalPath = Path();
+
+
+    //start point from 20% height to the left
+    ovalPath.moveTo(0, height*.2);
+    //paint a curve from current position to middle of the screen
+    ovalPath.quadraticBezierTo(width*.05, height*.25, width*.1, height*.6);
+    //paint a curve from current position to bottom left of screen at width*.1
+    ovalPath.quadraticBezierTo(width*.12, height*.7, width*.05, height);
+    //draw remaining line to bottom left side
+    ovalPath.lineTo(0, height);
+    //close line to reset it back
+    ovalPath.close();
+    paint.color = Colors.green.shade100;
+    canvas.drawPath(ovalPath, paint);
+
+
+    //bottom right
+    ovalPath.moveTo(width * .83, height);
+    //paint a curve from current position to middle of the screen
+    ovalPath.quadraticBezierTo(width * .85, height * .8, width, height * .8);
+    //draw remaining line to bottom left side
+    ovalPath.lineTo(width, height);
+    //close line to reset it back
+    ovalPath.close();
+    paint.color = Colors.green.shade100;
+    canvas.drawPath(ovalPath, paint);
+    //bottom left
+    /*ovalPath.moveTo(width * .25, height);
+    //paint a curve from current position to middle of the screen
+    ovalPath.quadraticBezierTo(width * .23, height * .9, 0, height * .85);
+    //draw remaining line to bottom left side
+    ovalPath.lineTo(0, height);
+    //close line to reset it back
+    ovalPath.close();
+    paint.color = Colors.green.shade100;
+    canvas.drawPath(ovalPath, paint);*/
+  }
+
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) {
     return oldDelegate != this;
   }
 }

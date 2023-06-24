@@ -154,11 +154,8 @@ class _PrincipalPageState extends State<PrincipalPage> {
       body: ListView(
         children: [
           Column(
-            // mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // SizedBox(height:50),
-              // Text('Message Us',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 50.0,color: Colors.indigoAccent),),
               Container(
                     height: height * .8,
                     width: width * .9,

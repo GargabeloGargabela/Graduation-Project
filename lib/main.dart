@@ -47,7 +47,7 @@ class WebApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData.light().copyWith(
-        scaffoldBackgroundColor: Color(0xFFd9e5ff),
+        scaffoldBackgroundColor: Colors.white,
         // backgroundColor: Colors.brown[100],
         textTheme: TextTheme(
           bodyText1:TextStyle(color: Colors.blueGrey.shade700),
@@ -55,15 +55,15 @@ class WebApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: LogInPage.id,
+      initialRoute: ShowGuests.id,
 
       routes: {
-        HomePage.id: (context) => HomePage(), // edit
+        HomePage.id: (context) => HomePage(),
         AboutUsPage.id: (context) => AboutUsPage(),
         ContactUsPage.id : (context) => ContactUsPage(),
         LogInPage.id: (context) =>LogInPage(),
         SignUpPage.id: (context) => SignUpPage(),
-        PrincipalPage.id : (context) => PrincipalPage(),
+        PrincipalPage.id : (context) => PrincipalPage(), // no need
         AddGuest.id :(context) => AddGuest(),
         ShowDoctors.id : (context) => ShowDoctors(),
         ShowGuests.id : (context) => ShowGuests(),

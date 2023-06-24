@@ -41,38 +41,10 @@ class _AboutUsPageState extends State<AboutUsPage> {
                   ),
                 ),
               )),
-          /*Builder(
-          builder: (BuildContext context) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 4,
-                  // width: 40,
-                  // height: 40,
-                  child: Image.asset('images/logo.png'),
-                ),
-                Text('CURA'),
-              ],
-            );
-          },
-        ),*/
           title: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // SizedBox(
-              //   width: 100,
-              // ),
               TextButton(
-                /*style: TextButton.styleFrom(
-                backgroundColor: Colors.blueGrey,
-                primary: Colors.black87,
-                minimumSize: Size(88, 36),
-                padding: EdgeInsets.symmetric(horizontal: 16.0),
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                ),
-              ),*/
                 onPressed: () {
                   Navigator.pushNamed(context, HomePage.id);
                 },
@@ -81,8 +53,6 @@ class _AboutUsPageState extends State<AboutUsPage> {
                   style: TextStyle(
                     color: Colors.green,
                     fontSize: 16,
-                    // decoration: TextDecoration.underline,
-                    // decorationThickness: 20.0,
                   ),
                 ),
               ),
@@ -179,42 +149,6 @@ class _AboutUsPageState extends State<AboutUsPage> {
             ),
           ),
         )
-        /*body: Container(
-          width: width,
-          height: height,
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    SizedBox(height: 50,),
-                    Padding(
-                      padding: const EdgeInsets.only(left:8.0),
-                      child: Text('ABOUT US',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 50,color: Colors.blueGrey),),
-                    ),
-                    const Divider(
-                      height: 40,
-                      thickness: 5,
-                      indent: 10,
-                      endIndent: 0,
-                      color: Colors.green,
-                    ),
-                    SizedBox(height: 20,),
-                    Padding(
-                      padding: const EdgeInsets.only(left:15.0),
-                      child: AutoSizeText(
-                        'we aim to provide the best follow-up for the nursing home guest. Assisting the workers in the nursing home to help the inmate from the personal aspect and the basic methods of living, as well as from the health aspect, by continuously monitoring his vital signs, medications, and his sick history, and communicating with his doctors and relatives to maintain and advance his health condition.',
-                        maxLines:10,
-                        style: TextStyle(fontSize: 19,color:Colors.blueGrey.shade700),),
-                    ),
-                    // SizedBox(height:.2*width,),
-                    // MainButton(text: 'learn more', colors: [Colors.deepOrange.shade300,Colors.red.shade400], isOnlight: false, onPressed: (){}),
-                  ],
-                ),
-              ),
-              Container(child: Image.asset('images/about.png'),width: .62*width,height: height,),
-            ],),
-        )*/
     );
   }
 }

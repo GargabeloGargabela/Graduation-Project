@@ -91,19 +91,7 @@ class _LogInPageState extends State<LogInPage> {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            // SizedBox(
-            //   width: 100,
-            // ),
             TextButton(
-              /*style: TextButton.styleFrom(
-                backgroundColor: Colors.blueGrey,
-                primary: Colors.black87,
-                minimumSize: Size(88, 36),
-                padding: EdgeInsets.symmetric(horizontal: 16.0),
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                ),
-              ),*/
               onPressed: () {
                 Navigator.pushNamed(context, HomePage.id);
               },
@@ -112,8 +100,6 @@ class _LogInPageState extends State<LogInPage> {
                 style: TextStyle(
                   color: Colors.green,
                   fontSize: 16,
-                  // decoration: TextDecoration.underline,
-                  // decorationThickness: 20.0,
                 ),
               ),
             ),
@@ -171,7 +157,6 @@ class _LogInPageState extends State<LogInPage> {
                         color: Colors.green.shade600),
                   ),
                   SizedBox(height:height*.1),
-                  // From here the login Credentials start.
                   TextFieldContainer(
                       containerColor: Colors.white,
                       insertedtype: TextInputType.emailAddress,
@@ -218,9 +203,6 @@ class _LogInPageState extends State<LogInPage> {
                             final docsIDs = await FirebaseFirestore.instance.collection('Guests').get().then(
                                     (value) => value.docs.map((e) => e.id).toList());
                             print(docsIDs);
-                            //var IDList = getData() as List<String>;
-                            // var userData  = FirebaseFirestore.instance.collection('Guests').doc(password).get() as Map<String, dynamic> ;
-
                             if(docsIDs.contains(password)){
                               var userData  = FirebaseFirestore.instance.collection('Guests').doc(password);
                               DocumentSnapshot data = await userData.get();
@@ -274,7 +256,6 @@ class _LogInPageState extends State<LogInPage> {
                       ),
                     ),
                   ),
-
                   Container(
                     alignment: Alignment.center,
                     child: TextButton(
@@ -323,90 +304,3 @@ class _LogInPageState extends State<LogInPage> {
     );
   }
 }
-
-// class LogInPage extends StatefulWidget {
-//
-//   static String id = 'log_in_screen';
-//
-//   const LogInPage({Key? key}) : super(key: key);
-//
-//   @override
-//   State<LogInPage> createState() => _LogInPageState();
-// }
-//
-// class _LogInPageState extends State<LogInPage> {
-//
-//   final _auth = FirebaseAuth.instance;
-//
-//   late String email;
-//   late String password;
-//
-//
-//
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text(
-//           'Log in',
-//           style: TextStyle(
-//             fontSize: 30.0,
-//           ),
-//         ),
-//       ),
-//
-//       body: Padding(
-//         padding: EdgeInsets.symmetric(horizontal: 24.0),
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           crossAxisAlignment: CrossAxisAlignment.stretch,
-//           children: [
-//             TextField(
-//               textAlign: TextAlign.center,
-//               keyboardType: TextInputType.emailAddress,
-//               onChanged: (value) {
-//                 email = value;
-//               },
-//               decoration: InputDecoration(hintText: 'Enter your Email'),
-//             ),
-//             SizedBox(
-//               height: 8.0,
-//             ),
-//             TextField(
-//               textAlign: TextAlign.center,
-//               obscureText: true,
-//               onChanged: (value) {
-//                 password = value;
-//               },
-//               decoration: InputDecoration(hintText: 'Enter your password'),
-//             ),
-//             SizedBox(height: 24.0,),
-//             Material(
-//               elevation: 5.0,
-//               color: Colors.lightBlueAccent,
-//               borderRadius: BorderRadius.circular(30.0),
-//               child: MaterialButton(
-//                 minWidth: 200.0,
-//                 height: 42.0,
-//                 onPressed: () async {
-//                   try {
-//                     final user = await _auth.signInWithEmailAndPassword(email: email, password: password);
-//                     if (user != null ) {
-//                       Navigator.pushNamed(context, PrincipalPage.id);
-//                     }
-//                   } catch (e) {
-//                     print(e);
-//                   }
-//                 },
-//                 child: Text(
-//                   'Log in',
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }

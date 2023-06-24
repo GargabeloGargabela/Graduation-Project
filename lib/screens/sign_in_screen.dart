@@ -17,7 +17,6 @@ import 'package:my_web_app/used_components/textField_container.dart';
 import 'package:my_web_app/used_components/signup_button.dart';
 import 'package:my_web_app/used_components/password_textField_container.dart';
 import 'package:my_web_app/screens/show_guests.dart';
-// import 'package:sign_in_button/sign_in_button.dart';
 
 class SignUpPage extends StatefulWidget {
   static String id = 'sign_up_screen';
@@ -124,7 +123,6 @@ class _SignUpPageState extends State<SignUpPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            // padding: EdgeInsets.all(30),
             child: Row(mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
@@ -136,7 +134,6 @@ class _SignUpPageState extends State<SignUpPage> {
                 SizedBox(width: .1*width),
                 Container(
                   width: width * .35,
-
                   child: Column(
                     children: [
                       Text(
@@ -203,8 +200,6 @@ class _SignUpPageState extends State<SignUpPage> {
                                 final docsIDs = await FirebaseFirestore.instance.collection('Guests').get().then(
                                         (value) => value.docs.map((e) => e.id).toList());
                                 print(docsIDs);
-                                //var IDList = getData() as List<String>;
-                                // var userData  = FirebaseFirestore.instance.collection('Guests').doc(password).get() as Map<String, dynamic> ;
                                 var userData  = FirebaseFirestore.instance.collection('Guests').doc(password);
                                 DocumentSnapshot data = await userData.get();
                                 final finalData = data.data() as Map<String, dynamic>;
@@ -214,7 +209,6 @@ class _SignUpPageState extends State<SignUpPage> {
                                 } else {
                                   Navigator.pushNamed(context, PrincipalPage.id);
                                 }
-                                //Navigator.push(context, MaterialPageRoute(builder: (context) => PrincipalPage()));
                               }
                             } on FirebaseException catch (e) {
                               print(e);
@@ -288,11 +282,6 @@ class _SignUpPageState extends State<SignUpPage> {
                       SizedBox(
                         height: 10.0,
                       ),
-                      /*SignInButton(
-                        Buttons.google,
-                        text: "Sign up with Google",
-                        onPressed: () {},
-                      ),*/
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
