@@ -28,6 +28,7 @@ import 'package:my_web_app/screens/editGuest/add_new_doctor.dart';
 import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 
 void main() async {
@@ -35,6 +36,21 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  FirebaseMessaging messaging = FirebaseMessaging.instance;
+  await messaging.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true
+  );
+
+  final token = await messaging.getToken(vapidKey: 'BBACCD-vHDXnJ6g6N_nFQ_38mkrGIkgEnk5Yj7KX5aCk0UKpv_TEdQ5n3WHhQorQVotjTMkR6Xt16KAJo_HO74M');
+  print(token);
+  
   runApp(const WebApp());
 }
 
