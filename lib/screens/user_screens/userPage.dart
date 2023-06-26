@@ -6,6 +6,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_web_app/screens/user_screens/user_doctor.dart';
 import 'package:my_web_app/screens/user_screens/add_new_report.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
+import 'package:intl/intl.dart';
 
 class UserPage extends StatefulWidget {
 
@@ -42,6 +43,11 @@ class _UserPageState extends State<UserPage> {
         .of(context)
         .size
         .width;
+
+    DateTime today = DateTime.now();
+    String guestBirthDate = widget.theGuestData['Age'];
+    DateTime birthDate = DateFormat('yyyy-MM-dd').parse(guestBirthDate);
+    int guestAge = today.year - birthDate.year;
 
     return Scaffold(
       appBar: AppBar(
@@ -165,7 +171,7 @@ class _UserPageState extends State<UserPage> {
                       SizedBox(width: 15,),
                       Text('Age: '),
                       SizedBox(width: 5,),
-                      Text(widget.theGuestData['Age']),
+                      Text('$guestAge'),
                     ],
                   )
                 ],
