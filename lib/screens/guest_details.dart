@@ -5,6 +5,8 @@ import 'package:my_web_app/screens/editGuest/edit_relative_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_drugs_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
 import 'package:my_web_app/screens/show_guests.dart';
+import 'package:intl/intl.dart';
+
 class GuestDetails extends StatelessWidget {
 
   static String id = 'guests_details';
@@ -27,6 +29,11 @@ class GuestDetails extends StatelessWidget {
         .of(context)
         .size
         .width;
+
+    DateTime today = DateTime.now();
+    String guestBirthDate = guestDetails['Age'];
+    DateTime birthDate = DateFormat('yyyy-MM-dd').parse(guestBirthDate);
+    int guestAge = today.year - birthDate.year;
 
     return Scaffold(
       body: Row(
@@ -204,7 +211,7 @@ class GuestDetails extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  guestDetails['Age'],
+                                  '$guestAge',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
