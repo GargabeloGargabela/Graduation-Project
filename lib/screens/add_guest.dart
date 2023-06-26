@@ -1134,6 +1134,9 @@ class _AddGuestState extends State<AddGuest> {
                                   await _fireStore.collection('Doctors').doc(docID).set({
                                     'No. of doctor users': FieldValue.increment(1)
                                   }, SetOptions(merge: true));
+                                  await _fireStore.collection('Doctors').doc(docID).collection('Followers').add({
+                                    'Guest Name': controllerName.text,
+                                  });
                                 }catch(e){
                                   print(e);
                                 }
@@ -1147,9 +1150,13 @@ class _AddGuestState extends State<AddGuest> {
                                       'Speciality: ': doctorSpecialistList[no],
                                       'Address: ': doctorAddressList[no],
                                       'Contacts: ': doctorContactList[no],
-                                      'No. of drug users': 1
+                                      'No. of doctor users': 1
                                     }
-                                );
+                                ).then((value) async {
+                                  await _fireStore.collection('Doctors').doc(value.id).collection('Followers').add({
+                                    'Guest Name': controllerName.text,
+                                  });
+                                });
                               }
                               /////endEdit/////
                               /*
