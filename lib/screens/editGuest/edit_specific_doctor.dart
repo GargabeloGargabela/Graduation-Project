@@ -6,11 +6,11 @@ class EditThisDoctor extends StatefulWidget {
 
   static String id = 'edit_this_doctor';
 
-  const EditThisDoctor({Key? key, required this.thisDoctor, required this.DocItem, required this.ItemId}) : super(key: key);
+  const EditThisDoctor({Key? key, required this.thisDoctor, required this.DocItem, this.ItemId}) : super(key: key);
 
   final Map<String, dynamic> thisDoctor;
   final String DocItem;
-  final String ItemId;
+  final String? ItemId;
 
   @override
   State<EditThisDoctor> createState() => _EditThisDoctorState();
@@ -146,18 +146,33 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                             onSurface: Colors.blueGrey,
                           ),
                             onPressed: ()async{
-                              try{
-                                await FirebaseFirestore.instance.collection('Guests')
-                                    .doc(widget.ItemId).collection('Doctors').doc(widget.DocItem).update({
-                                  'Name: ': controllerDoctorName.text,
-                                  'Speciality: ': controllerDoctorSpecialist.text,
-                                  'Address: ': controllerDoctorAddress.text,
-                                  'Contacts: ': controllerDoctorContacts.text,
-                                });
-                                print('Done');
-                                Navigator.pop(context);
-                              }catch(e){
-                                print(e);
+                              if(widget.ItemId!=null){
+                                try{
+                                  await FirebaseFirestore.instance.collection('Guests')
+                                      .doc(widget.ItemId).collection('Doctors').doc(widget.DocItem).update({
+                                    'Name: ': controllerDoctorName.text,
+                                    'Speciality: ': controllerDoctorSpecialist.text,
+                                    'Address: ': controllerDoctorAddress.text,
+                                    'Contacts: ': controllerDoctorContacts.text,
+                                  });
+                                  print('Done');
+                                  Navigator.pop(context);
+                                }catch(e){
+                                  print(e);
+                                }
+                              } else{
+                                try{
+                                  await FirebaseFirestore.instance.collection('Doctors').doc(widget.DocItem).update({
+                                    'Name: ': controllerDoctorName.text,
+                                    'Speciality: ': controllerDoctorSpecialist.text,
+                                    'Address: ': controllerDoctorAddress.text,
+                                    'Contacts: ': controllerDoctorContacts.text,
+                                  });
+                                  print('Done');
+                                  Navigator.pop(context);
+                                } catch(e){
+                                  print(e);
+                                }
                               }
                             },
                             child: Text(

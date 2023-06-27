@@ -304,7 +304,7 @@ class GuestDetails extends StatelessWidget {
                                         children: [
                                           Column(
                                             children: [
-                                              Container(child: CircleAvatar(child: Image.asset('images/person.jpg'),radius: 35,),),
+                                              // Container(child: CircleAvatar(child: Image.asset('images/person.jpg'),radius: 35,),),
                                               Text(
                                                 relativeData['Name: '],
                                                 maxLines: 1,

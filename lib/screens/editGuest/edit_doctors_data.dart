@@ -23,7 +23,7 @@ class _DoctorsDataState extends State<DoctorsData> {
       appBar: AppBar(
         backgroundColor: Colors.cyan.shade900,
         title: Text(
-          'The Drugs data',
+          'The Doctors data',
         ),
         actions: [
           TextButton(
@@ -32,7 +32,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                     NewDoctor(ItemId: widget.docId)));
               },
               child: Text(
-                'Add New Drug',
+                'Add New Doctor',
                 style: TextStyle(
                     color: Colors.white
                 ),

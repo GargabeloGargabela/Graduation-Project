@@ -269,6 +269,7 @@ class _DrugsSheetState extends State<DrugsSheet> {
                     itemCount: snapshots.data!.docs.length,
                     itemBuilder: (context, index){
                       var data = snapshots.data!.docs[index].data() as Map<String,dynamic>;
+                      String docItem = snapshots.data!.docs[index].id;
 
                       if(name.isEmpty){
                         return Column(
@@ -322,8 +323,8 @@ class _DrugsSheetState extends State<DrugsSheet> {
                               ),
                               trailing: IconButton(
                                 onPressed: (){
-                                  // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                  //     EditThisDrug(thisDrug: data, DocItem:docItem, ItemId: itemID)));
+                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                      EditThisDrug(thisDrug: data, DocItem:docItem)));
                                 },
                                 icon: Icon(Icons.edit_outlined,color: Colors.brown.shade900,),alignment: Alignment.bottomLeft,),
                             ),

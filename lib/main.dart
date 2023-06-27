@@ -37,19 +37,19 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  FirebaseMessaging messaging = FirebaseMessaging.instance;
-  await messaging.requestPermission(
-    alert: true,
-    announcement: false,
-    badge: true,
-    carPlay: false,
-    criticalAlert: false,
-    provisional: false,
-    sound: true
-  );
-
-  final token = await messaging.getToken(vapidKey: 'BBACCD-vHDXnJ6g6N_nFQ_38mkrGIkgEnk5Yj7KX5aCk0UKpv_TEdQ5n3WHhQorQVotjTMkR6Xt16KAJo_HO74M');
-  print(token);
+  // FirebaseMessaging messaging = FirebaseMessaging.instance;
+  // await messaging.requestPermission(
+  //   alert: true,
+  //   announcement: false,
+  //   badge: true,
+  //   carPlay: false,
+  //   criticalAlert: false,
+  //   provisional: false,
+  //   sound: true
+  // );
+  //
+  // final token = await messaging.getToken(vapidKey: 'BBACCD-vHDXnJ6g6N_nFQ_38mkrGIkgEnk5Yj7KX5aCk0UKpv_TEdQ5n3WHhQorQVotjTMkR6Xt16KAJo_HO74M');
+  // print(token);
   
   runApp(const WebApp());
 }

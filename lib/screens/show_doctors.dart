@@ -12,6 +12,7 @@ import 'package:my_web_app/screens/doctor_details.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/editGuest/edit_drugs_data.dart';
+import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
 class ShowDoctors extends StatefulWidget {
   static String id = 'show_doctors';
 
@@ -331,6 +332,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                     itemCount: snapshots.data!.docs.length,
                     itemBuilder: (context, index){
                       var data = snapshots.data!.docs[index].data() as Map<String,dynamic>;
+                      String docItem = snapshots.data!.docs[index].id;
 
                       if(name.isEmpty) {
                         return Column(
@@ -410,7 +412,12 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                   ),
                                 ],
                               ),
-                              trailing: IconButton(onPressed: (){}, icon: Icon(Icons.edit_outlined,color: Colors.brown.shade900,)),
+                              trailing:
+                              IconButton(
+                                  onPressed: (){
+                                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
+                                    EditThisDoctor(thisDoctor: data, DocItem: docItem)));
+                              }, icon: Icon(Icons.edit_outlined,color: Colors.brown.shade900,)),
                             ),
                             SizedBox(width: width,height: 1,child: ColoredBox(color: Colors.cyan.shade900),),
 

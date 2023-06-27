@@ -9,11 +9,11 @@ class EditThisDrug extends StatefulWidget {
 
   static String id = 'edit_this_drug';
 
-  const EditThisDrug({Key? key, required this.thisDrug, required this.DocItem, required this.ItemId}) : super(key: key);
+  const EditThisDrug({Key? key, required this.thisDrug, required this.DocItem, this.ItemId}) : super(key: key);
 
   final Map<String, dynamic> thisDrug;
   final String DocItem;
-  final String ItemId;
+  final String? ItemId;
 
   @override
   State<EditThisDrug> createState() => _EditThisDrugState();
@@ -181,7 +181,7 @@ class _EditThisDrugState extends State<EditThisDrug> {
                       controller: controllerDrugDose,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
-                        hintText: 'Drug Dose',
+                        hintText: 'Drug Dose (Write no dose if you update the main drug)',
                       ),
                       style: TextStyle(color: Colors.brown.shade900),
                     ),
@@ -244,20 +244,34 @@ class _EditThisDrugState extends State<EditThisDrug> {
                   children: [
                     ElevatedButton(
                       onPressed: () async {
-                        try{
-                          await FirebaseFirestore.instance.collection('Guests')
-                              .doc(widget.ItemId).collection('Drugs').doc(widget.DocItem).update(
-                              {
-                                'Drug Name': controllerDrugName.text,
-                                'Drug Serial Number': controllerDrugSerialNumber.text,
-                                'DrugImage' : drugImage,
-                                'Drug Dose' : controllerDrugDose.text,
-                              }
-                          );
-                          print('Done');
-                          Navigator.pop(context);
-                        }catch(e){
-                          print(e);
+                        if(widget.ItemId != null){
+                          try{
+                            await FirebaseFirestore.instance.collection('Guests')
+                                .doc(widget.ItemId).collection('Drugs').doc(widget.DocItem).update(
+                                {
+                                  'Drug Name': controllerDrugName.text,
+                                  'Drug Serial Number': controllerDrugSerialNumber.text,
+                                  'DrugImage' : drugImage,
+                                  'Drug Dose' : controllerDrugDose.text,
+                                }
+                            );
+                            print('Done');
+                            Navigator.pop(context);
+                          }catch(e){
+                            print(e);
+                          }
+                        } else {
+                          try{
+                            await FirebaseFirestore.instance.collection('Drugs').doc(widget.DocItem).update({
+                              'Drug Name': controllerDrugName.text,
+                              'Drug Serial Number': controllerDrugSerialNumber.text,
+                              'DrugImage': drugImage
+                            });
+                            print('Done');
+                            Navigator.pop(context);
+                          } catch (e) {
+                            print(e);
+                          }
                         }
                       },
                       child: Text(
