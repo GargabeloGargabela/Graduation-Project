@@ -213,7 +213,7 @@ class _AddGuestState extends State<AddGuest> {
           children: [
             Container(
               width: .4*width,
-              child: Image.asset('images/FillOut.gif'),
+              child: Image.asset('images/fillOut.jpg'),
             ),
             Container(
               width:.6*width,
@@ -426,7 +426,7 @@ class _AddGuestState extends State<AddGuest> {
                                   Container(
                                     width: width*.1,
                                     // height: height*.3,
-                                    child: Image.asset('images/male.jpg'),
+                                    child: Image.asset('images/man.jpeg'),
                                   ),
                                   Row(
                                     children: [
@@ -455,7 +455,7 @@ class _AddGuestState extends State<AddGuest> {
                                 children: [
                                   Container(
                                     width: width*.1,
-                                    child: Image.asset('images/famale.jpg'),
+                                    child: Image.asset('images/woman.jpg'),
                                   ),
                                   Row(
                                     children: [
