@@ -19,9 +19,9 @@ class _DoctorsDataState extends State<DoctorsData> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.brown.shade50,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.cyan.shade900,
+        backgroundColor: Colors.green.shade800,
         title: Text(
           'The Doctors data',
         ),

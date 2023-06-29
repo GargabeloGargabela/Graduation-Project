@@ -174,7 +174,7 @@ class _DrugsSheetState extends State<DrugsSheet> {
                   alignment: Alignment.centerLeft,
                   height:60,
                   width: width*.7,
-                  child: Text('Doctors List',style: TextStyle(
+                  child: Text('Drugs List',style: TextStyle(
                     color: Colors.green.shade900,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,

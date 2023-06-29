@@ -1,6 +1,6 @@
 //import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -213,7 +213,7 @@ class _AddGuestState extends State<AddGuest> {
           children: [
             Container(
               width: .4*width,
-              child: Image.asset('images/fillOut.jpg'),
+              child: Image.asset('images/fillOut.gif'),
             ),
             Container(
               width:.6*width,
@@ -337,7 +337,7 @@ class _AddGuestState extends State<AddGuest> {
                               Column(
                                 children: [
                                   SizedBox(
-                                    width: 300,
+                                    width: width*.5*.5,
                                     child: TextField(
                                       controller: controllerAge,
                                       //editing controller of this TextField
@@ -386,7 +386,7 @@ class _AddGuestState extends State<AddGuest> {
                                   ),
                                   SizedBox(height: 10,),
                                   SizedBox(
-                                    width: 300,
+                                    width: width*.5*.5,
                                     child: TextField(
                                       controller: controllerRoomNumber,
                                       decoration: InputDecoration(
@@ -424,9 +424,9 @@ class _AddGuestState extends State<AddGuest> {
                               Column(
                                 children: [
                                   Container(
-                                    width: width*.1,
+                                    width: width*.1*.5,
                                     // height: height*.3,
-                                    child: Image.asset('images/man.jpeg'),
+                                    child: Image.asset('images/male.jpg'),
                                   ),
                                   Row(
                                     children: [
@@ -440,10 +440,14 @@ class _AddGuestState extends State<AddGuest> {
                                           });
                                         },
                                       ),
-                                      SizedBox(width: 10,),
-                                      Text('Male',
+                                      // SizedBox(width: 10,),
+                                      AutoSizeText('Male',
+                                        maxLines: 5,
+                                        overflow: TextOverflow.ellipsis,
+                                        minFontSize: 5,
+                                        maxFontSize: 15,
                                         style: TextStyle(
-                                            fontSize: 15.0,
+                                            // fontSize: 15.0,
                                             color:Colors.grey.shade800
                                         ),),
                                     ],
@@ -454,8 +458,8 @@ class _AddGuestState extends State<AddGuest> {
                               Column(
                                 children: [
                                   Container(
-                                    width: width*.1,
-                                    child: Image.asset('images/woman.jpg'),
+                                    width: width*.5*.1,
+                                    child: Image.asset('images/famale.jpg'),
                                   ),
                                   Row(
                                     children: [
@@ -470,9 +474,13 @@ class _AddGuestState extends State<AddGuest> {
                                         },
                                       ),
                                       SizedBox(width: 10.0,),
-                                      Text('Female',
+                                      AutoSizeText('Female',
+                                        maxLines: 5,
+                                        overflow: TextOverflow.clip,
+                                        minFontSize: 5,
+                                        maxFontSize: 15,
                                         style: TextStyle(
-                                          fontSize: 15.0,
+                                          // fontSize: 15.0,
                                           color:Colors.grey.shade800,
                                         ),),
                                     ],
@@ -481,7 +489,7 @@ class _AddGuestState extends State<AddGuest> {
                               ),
                             ],
                           ),
-                          SizedBox(width: 10,),
+                          // SizedBox(width: 10,),
                         ],
                       ),
                     ),

@@ -70,234 +70,293 @@ class _PersonalEditState extends State<PersonalEdit> {
         .width;
 
     return Scaffold(
-      backgroundColor: Colors.brown.shade50,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.cyan.shade900,
+        backgroundColor: Colors.grey.shade800,
         title: Text(
-            'Edit the personal Info',
-          style: TextStyle(color: Colors.brown.shade50),
+            'Edit ${widget.personalData['Name']}\'s Information',
+          style: TextStyle(color: Colors.white),
         ),
       ),
-      body: Container(
-        padding: EdgeInsets.all(10),
-        child: InputDecorator(
-          decoration: InputDecoration(
-            border: OutlineInputBorder(),
-            labelText: 'Guest Info',
-            floatingLabelStyle:
-            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-              final Color color = states.contains(MaterialState.error)
-                  ? Theme.of(context).colorScheme.error
-                  : Colors.brown.shade900;
-              return TextStyle(color: color, letterSpacing: 1.3);}),
-
+      body: Row(
+        children: [
+          SizedBox(
+            width:width*.45,
+            child: Image.asset('images/editpersonal.gif'),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 200,
-                    child: Container(
-                      width: width * .3 * .3,
-                      height: height * .35,
-                      child: CircleAvatar(
-                        // backgroundImage: AssetImage('images/p1.jpg'),
-                        backgroundImage: NetworkImage(initialImage),
-                        minRadius: 25,
-                        maxRadius: 57,),
-                    ),
-                  ),
-                  SizedBox(width: 10,),
-                  Expanded(
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerName,
-                      onChanged: (value) {
-                        name = value;
-                      },
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'Enter The Guest Name',
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10,),
-                  ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        shape: StadiumBorder(),
-                        primary: Colors.cyan[900],
-                        onPrimary: Colors.white,
-                        onSurface: Colors.blueGrey,
-                      ),
-                      onPressed: () async {
-                        final picker = ImagePicker();
-                        final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
-                        String name = 'Image-${DateTime.now()}';
-                        Uint8List? bytes = await image?.readAsBytes();
-                        Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
-                        UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
+          SizedBox(
+            width:width*.52,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                SizedBox(
+                                  width: width*.22,
+                                  height:25,
+                                  child: Text('Name',style: TextStyle(color: Colors.brown.shade900),),
+                                ),
+                                SizedBox(
+                                  width: .2*width,
+                                  child: TextField(
+                                    style: TextStyle(color: Colors.brown.shade900),
+                                    controller: controllerName,
+                                    onChanged: (value) {
+                                      name = value;
+                                    },
+                                    decoration: const InputDecoration(
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.only(
+                                          topRight: Radius.circular(20),
+                                          topLeft: Radius.circular(20),
+                                          bottomLeft:Radius.circular(20),
+                                          bottomRight: Radius.circular(20),
+                                        ),
+                                      ),
+                                      hintText: 'Enter The Guest Name',
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height:height*.01),
+                            Column(
+                              children: [
+                                SizedBox(
+                                  width: width*.22,
+                                  height:25,
+                                  child: Text('Room Number',style: TextStyle(color: Colors.brown.shade900),),
+                                ),
+                                SizedBox(
+                                  width: width*.2,
+                                  child: TextField(
+                                    style: TextStyle(color: Colors.brown.shade900),
+                                    controller: controllerRoomNumber,
+                                    decoration: InputDecoration(
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.only(
+                                          topRight: Radius.circular(20),
+                                          topLeft: Radius.circular(20),
+                                          bottomLeft:Radius.circular(20),
+                                          bottomRight: Radius.circular(20),
+                                        ),
+                                      ),
+                                      hintText: 'Room number ',
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height:height*.01),
+                            SizedBox(
+                              width: width*.2,
+                              child: TextField(
+                                style: TextStyle(color: Colors.brown.shade900),
+                                controller: controllerAge,
+                                //editing controller of this TextField
+                                decoration: InputDecoration(
+                                  icon: const Icon(Icons.calendar_today), //icon of text field
+                                  labelText: "Enter Date", //label text of field
+                                  floatingLabelStyle:
+                                  MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                    final Color color = states.contains(MaterialState.error)
+                                        ? Theme.of(context).colorScheme.error
+                                        : Colors.brown.shade900;
+                                    return TextStyle(color: color, letterSpacing: 1.3);}),
 
-                        TaskSnapshot taskSnapshot = await uploadTask
-                            .whenComplete(() {
-                          print('done');
-                        })
-                            .catchError((error) => print('something went wrong'));
-                        String url = await taskSnapshot.ref.getDownloadURL();
-                        if(url.isEmpty){
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
-                        }
-                        if(url!=null){
-                          setState(() {
-                            initialImage = url;
-                          });
-                        }else{
-                          setState(() {
-                            initialImage = widget.personalData['Image'];
-                          });
-                        }
-                      },
-                      icon: Icon(Icons.upload),
-                      label: Text('update the image',
-                        style: TextStyle(
-                          color: Colors.brown.shade50,
-                        ),)
-                  ),
-                ],
-              ),
-              SizedBox(height: 10,),
-              Row(
-                children: [
-                  SizedBox(
-                    width: 300,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerAge,
-                      //editing controller of this TextField
-                      decoration: InputDecoration(
-                          icon: Icon(Icons.calendar_today), //icon of text field
-                          labelText: "Enter Date", //label text of field
-                          floatingLabelStyle:
-                      MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                    final Color color = states.contains(MaterialState.error)
-                    ? Theme.of(context).colorScheme.error
-                        : Colors.brown.shade900;
-                    return TextStyle(color: color, letterSpacing: 1.3);}),
+                                ),
+                                readOnly: true,
+                                //set it true, so that user will not able to edit text
+                                onTap: () async {
+                                  DateTime? pickedDate = await showDatePicker(
+                                      context: context,
+                                      initialDate: DateTime.now(),
+                                      firstDate: DateTime(1920),
+                                      //DateTime.now() - not to allow to choose before today.
+                                      lastDate: DateTime(2025));
 
-              ),
-                      readOnly: true,
-                      //set it true, so that user will not able to edit text
-                      onTap: () async {
-                        DateTime? pickedDate = await showDatePicker(
-                            context: context,
-                            initialDate: DateTime.now(),
-                            firstDate: DateTime(1920),
-                            //DateTime.now() - not to allow to choose before today.
-                            lastDate: DateTime(2025));
-
-                        if (pickedDate != null) {
-                          print(
-                              pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
-                          String formattedDate =
-                          DateFormat('yyyy-MM-dd').format(pickedDate);
-                          String guestAge = AgeCalculator.age(pickedDate).years.toString();
-                          print(
-                              formattedDate); //formatted date output using intl package =>  2021-03-16
-                          setState(() {
-                            controllerAge.text = guestAge; //set output date to TextField value.
-                          });
-                        } else {}
-                      },
-                    ),
-                  ),
-                  SizedBox(width: 50,),
-                  Row(
-                    children: [
-                      Text('Gender: ',
-                        style: TextStyle(
-                          color: Colors.cyan.shade900,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20.0,
-                        ),),
-                      SizedBox(width: 5.0,),
-                      Radio(
-                        value: 1,
-                        groupValue: _value,
-                        onChanged: (value){
-                          setState(() {
-                            _value = value!;
-                            gender = 'Male';
-                          });
-                        },
-                      ),
-                      SizedBox(width: 10,),
-                      Text('Male',
-                        style: TextStyle(
-                          fontSize: 15.0,
-                          color: Colors.brown.shade900,
-                        ),),
-                      SizedBox(width: 15,),
-                      Radio(
-                        value: 2,
-                        groupValue: _value,
-                        onChanged: (value){
-                          setState(() {
-                            _value = value!;
-                            gender = 'Female';
-                          });
-                        },
-                      ),
-                      SizedBox(width: 10.0,),
-                      Text('Female',
-                        style: TextStyle(
-                          fontSize: 15.0,
-                            color: Colors.brown.shade900,
-                        ),),
-                      SizedBox(width: 30,),
-                      SizedBox(
-                        width: 200,
-                        child: TextField(
-                          style: TextStyle(color: Colors.brown.shade900),
-                          controller: controllerRoomNumber,
-                          decoration: InputDecoration(
-                            border: OutlineInputBorder(),
-                            hintText: 'Room number ',
-                          ),
+                                  if (pickedDate != null) {
+                                    print(
+                                        pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
+                                    String formattedDate =
+                                    DateFormat('yyyy-MM-dd').format(pickedDate);
+                                    String guestAge = AgeCalculator.age(pickedDate).years.toString();
+                                    print(
+                                        formattedDate); //formatted date output using intl package =>  2021-03-16
+                                    setState(() {
+                                      controllerAge.text = guestAge; //set output date to TextField value.
+                                    });
+                                  } else {}
+                                },
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(height: 20,),
-              MainButton(
-                  text: 'save the updates',
-                  colors: [
-                    Colors.cyan.shade900,
-                    Colors.blueGrey,
+                        Column(
+                          children: [
+                            SizedBox(
+                              width: width * .3 ,
+                              height: height * .3,
+                              child: CircleAvatar(
+                                // backgroundImage: AssetImage('images/p1.jpg'),
+                                backgroundImage: NetworkImage(initialImage),
+                                minRadius: 25,
+                                maxRadius: 57,),
+                            ),
+                            SizedBox(height:height*.04),
+                            SizedBox(
+                              width:width*.2,
+                              child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    shape: StadiumBorder(),
+                                    primary: Colors.grey[800],
+                                    onPrimary: Colors.white,
+                                    onSurface: Colors.grey[200],
+                                  ),
+                                  onPressed: () async {
+                                    final picker = ImagePicker();
+                                    final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
+                                    String name = 'Image-${DateTime.now()}';
+                                    Uint8List? bytes = await image?.readAsBytes();
+                                    Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
+                                    UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
+
+                                    TaskSnapshot taskSnapshot = await uploadTask
+                                        .whenComplete(() {
+                                      print('done');
+                                    })
+                                        .catchError((error) => print('something went wrong'));
+                                    String url = await taskSnapshot.ref.getDownloadURL();
+                                    if(url.isEmpty){
+                                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
+                                    }
+                                    if(url!=null){
+                                      setState(() {
+                                        initialImage = url;
+                                      });
+                                    }else{
+                                      setState(() {
+                                        initialImage = widget.personalData['Image'];
+                                      });
+                                    }
+                                  },
+                                  icon: Icon(Icons.upload),
+                                  label: Text('update the image',
+                                    style: TextStyle(
+                                      color: Colors.brown.shade50,
+                                    ),)
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SizedBox(height:height*.04),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Column(
+                          children: [
+                            SizedBox(
+                              height:height*.2,
+                              child: Image.asset('images/male.jpg',),
+                            ),
+                            Row(
+                              children: [
+                                Radio(
+                                  value: 1,
+                                  groupValue: _value,
+                                  onChanged: (value){
+                                    setState(() {
+                                      _value = value!;
+                                      gender = 'Male';
+                                    });
+                                  },
+                                ),
+                                Text('Male',
+                                  style: TextStyle(
+                                    fontSize: 15.0,
+                                    color: Colors.brown.shade900,
+                                  ),),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(width: 15,),
+                        Column(
+                          children: [
+                            SizedBox(
+                              height:height*.2,
+                              child: Image.asset('images/famale.jpg',),
+                            ),
+                            Row(
+                              children: [
+                                Radio(
+                                  value: 2,
+                                  groupValue: _value,
+                                  onChanged: (value){
+                                    setState(() {
+                                      _value = value!;
+                                      gender = 'Female';
+                                    });
+                                  },
+                                ),
+                                Text('Female',
+                                  style: TextStyle(
+                                    fontSize: 15.0,
+                                      color: Colors.brown.shade900,
+                                  ),),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ],
-                  isOnlight: true,
-                  onPressed: () async {
-                    try{
-                      await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).update(
-                          {
-                            'Name' :controllerName.text,
-                            'Age' : controllerAge.text,
-                            'Gender' : gender,
-                            'Room number' : controllerRoomNumber.text,
-                            'Image' : initialImage,
-                          });
-                      print('Done');
-                      Navigator.pop(context);
-                    } catch (e) {
-                      print(e);
-                    }
-                  },
-                  )
-            ],
+                ),
+                SizedBox(
+                  width:width*.2,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: const StadiumBorder(),
+                      primary: Colors.grey[800],
+                      onPrimary: Colors.white,
+                      onSurface: Colors.grey[200],
+                    ),
+                    onPressed: () async {
+                      try{
+                        await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).update(
+                            {
+                              'Name' :controllerName.text,
+                              'Age' : controllerAge.text,
+                              'Gender' : gender,
+                              'Room number' : controllerRoomNumber.text,
+                              'Image' : initialImage,
+                            });
+                        print('Done');
+                        Navigator.pop(context);
+                      } catch (e) {
+                        print(e);
+                      }
+                    },
+                    child: const Text(
+                      'Save Changes',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
