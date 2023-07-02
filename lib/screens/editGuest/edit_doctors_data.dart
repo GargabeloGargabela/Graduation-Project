@@ -134,6 +134,27 @@ class _DoctorsDataState extends State<DoctorsData> {
                         onPressed: () async{
                           await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
                               .doc(docItem).delete();
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text('${doctorInfo['Name: ']} is deleted',
+                                  style: TextStyle(
+                                    color: Colors.red[100],
+                                  ),
+                                ),
+                              action: SnackBarAction(
+                                label: 'Undo',
+                                onPressed: () async {
+                                  try{
+                                    await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
+                                        .doc(docItem).set(doctorInfo);
+                                  } catch (e){
+                                    print(e);
+                                  }
+                                },
+                              ),
+                            )
+                          );
                         },
                         icon: Icon(
                           Icons.delete

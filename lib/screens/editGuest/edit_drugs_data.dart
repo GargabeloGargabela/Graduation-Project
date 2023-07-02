@@ -147,6 +147,27 @@ class _DrugsDataState extends State<DrugsData> {
                             onPressed: () async{
                               await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Drugs')
                                   .doc(docItem).delete();
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('${drugInfo['Name: ']} is deleted',
+                                      style: TextStyle(
+                                        color: Colors.red[100],
+                                      ),
+                                    ),
+                                    action: SnackBarAction(
+                                      label: 'Undo',
+                                      onPressed: () async{
+                                        try{
+                                          await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Drugs')
+                                              .doc(docItem).set(drugInfo);
+                                        } catch(e){
+                                          print(e);
+                                        }
+                                      },
+                                    ),
+                                  )
+                              );
                             },
                             icon: Icon(
                                 Icons.delete

@@ -173,10 +173,11 @@ class _NewDoctorState extends State<NewDoctor> {
                                     'Speciality: ': controllerDoctorSpecialist.text,
                                     'Address: ': controllerDoctorAddress.text,
                                     'Contacts: ': controllerDoctorContacts.text,
-                                    'No. of drug users': 1
+                                    'No. of doctor users': 1
                                   }
                               );
                             }
+                            Navigator.pop(context);
                           }catch(e){
                             print(e);
                           }

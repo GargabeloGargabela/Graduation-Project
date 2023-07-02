@@ -119,6 +119,29 @@ class _RelativeEditState extends State<RelativeEdit> {
                         onPressed: () async{
                           await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).collection('Relatives')
                               .doc(docItem).delete();
+
+                          //Undo the deletion
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('${relativeInfo['Name: ']} is deleted',
+                              style: TextStyle(
+                                color: Colors.red[100],
+                              ),),
+                              action: SnackBarAction(
+                                label: 'Undo',
+                                onPressed: () async {
+                                  try{
+                                    await FirebaseFirestore.instance.collection('Guests').doc(widget.docID)
+                                        .collection('Relatives').doc(docItem).set(relativeInfo);
+                                  } catch (e){
+                                    print(e);
+                                  }
+
+                                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                },
+                              ),
+                            )
+                          );
                         },
                         icon: Icon(
                             Icons.delete

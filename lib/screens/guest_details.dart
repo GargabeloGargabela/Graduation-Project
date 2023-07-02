@@ -77,7 +77,10 @@ class GuestDetails extends StatelessWidget {
                     width: .2*width,
                     height:40,
                     child: TextButton(
-                      onPressed: (){},
+                      onPressed: (){
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            RelativeEdit(docID: docId)));
+                      },
                       child: Row(
                         children: [
                           Icon(Icons.person_pin,color: Colors.green.shade800,),
@@ -89,7 +92,10 @@ class GuestDetails extends StatelessWidget {
                     width: .2*width,
                     height:40,
                     child: TextButton(
-                      onPressed: (){},
+                      onPressed: (){
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            DoctorsData(docId: docId)));
+                      },
                       child: Row(
                         children: [
                           Icon(Icons.medical_information_outlined,color: Colors.green.shade800,),
@@ -101,7 +107,10 @@ class GuestDetails extends StatelessWidget {
                     width: .2*width,
                     height:40,
                     child: TextButton(
-                      onPressed: (){},
+                      onPressed: (){
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            DrugsData(docId: docId)));
+                      },
                       child: Row(
                         children: [
                           Icon(Icons.medication_outlined,color: Colors.green.shade800,),
