@@ -26,7 +26,7 @@ class _NewDrugState extends State<NewDrug> {
 
   late String drugName;
   late String drugSerialNumber;
-  late String drugImage = ('https://www.google.com/url?sa=i&url=https%3A%2F%2Fthenounproject.com%2Ficon%2Fadd-image-3322766%2F&psig=AOvVaw01Lc3zp6DL7GBuuLeg-4cz&ust=1672233506557000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCKCqprPxmfwCFQAAAAAdAAAAABAE').toString();
+  late String drugImage = ('https://static.thenounproject.com/png/3322766-200.png').toString();
   late String drugDose;
 
   @override
@@ -42,204 +42,191 @@ class _NewDrugState extends State<NewDrug> {
         .width;
 
     return Scaffold(
-      backgroundColor: Colors.brown.shade50,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.cyan.shade900,
+        backgroundColor: Colors.grey.shade700,
         title: Text('Add new drug'),
       ),
-      body: Container(
-        padding: EdgeInsets.all(10),
-        child: InputDecorator(
-          decoration: InputDecoration(
-            border: OutlineInputBorder(),
-            labelText: 'Drugs Info',
-            floatingLabelStyle:
-            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-              final Color color = states.contains(MaterialState.error)
-                  ? Theme.of(context).colorScheme.error
-                  : Colors.brown.shade900;
-              return TextStyle(color: color, letterSpacing: 1.3);}),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                children: [
-                  Container(
-                    width: 200,
-                    child: Container(
-                      width: width * .3 * .3,
-                      height: height * .35,
-                      child: CircleAvatar(
-                        // backgroundImage: AssetImage('images/p1.jpg'),
-                        backgroundImage: NetworkImage(drugImage),
-                        minRadius: 25,
-                        maxRadius: 57,),
-                    ),
-                  ),
-                  SizedBox(height: 10,),
-                  ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      shape: StadiumBorder(),
-                      primary: Colors.cyan[900],
-                      onPrimary: Colors.white,
-                      onSurface: Colors.blueGrey,
-                    ),
-                    onPressed: () async {
-                      final picker = ImagePicker();
-                      final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
-                      String name = 'Drug -${DateTime.now()}';
-                      Uint8List? bytes = await image?.readAsBytes();
-                      Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
-                      UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
-
-                      TaskSnapshot taskSnapshot = await uploadTask
-                          .whenComplete(() {
-                        print('done');
-                      })
-                          .catchError((error) => print('something went wrong'));
-                      String url = await taskSnapshot.ref.getDownloadURL();
-                      if(url.isEmpty){
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
-                      }
-                      if(url!=null){
-                        setState(() {
-                          drugImage = url;
-                        });
-                      }else{
-                      }
-                    },
-                    icon: Icon(Icons.cloud_upload_rounded),
-                    label: Text(
-                      'Upload Image',
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(width: 10,),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 400,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerDrugName,
-                      onChanged: (value){
-                        drugName = value;
-                      },
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'Drug Name',
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 15,),
-                  SizedBox(
-                    width: 400,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      onChanged: (value) {
-                        drugSerialNumber = value;
-                      },
-                      controller: controllerDrugSerialNumber,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'Drug Serial Number',
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 15,),
-                  SizedBox(
-                    width: 400,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      onChanged: (value) {
-                        drugDose = value;
-                      },
-                      controller: controllerDrugDose,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'Drug Dose',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(width: 24,),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+      body: Row(
+        children: [
+          SizedBox(
+            width: width*.5,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        shape: StadiumBorder(),
-                        primary: Colors.cyan[900],
-                        onPrimary: Colors.white,
-                        onSurface: Colors.blueGrey,
-                      ),
-                      onPressed: () async {
-                        try{
-                          await FirebaseFirestore.instance.collection('Guests')
-                              .doc(widget.ItemId).collection('Drugs').add(
-                              {
-                                'Drug Name': controllerDrugName.text,
-                                'Drug Serial Number': controllerDrugSerialNumber.text,
-                                'DrugImage' : drugImage,
-                                'Drug Dose' : controllerDrugDose.text,
-                              }
-                          );
-                          /////startEdit/////
-                          final elementExist =  await FirebaseFirestore.instance.collection('Drugs')
-                              .where('Drug Name', isEqualTo: controllerDrugName.text).get();
-                          if(elementExist.docs.isNotEmpty){
-                            final docID = elementExist.docs.first.id;
-                            print('This drugs exists in $docID');
-                            try{
-                              await FirebaseFirestore.instance.collection('Drugs').doc(docID).set({
-                                'No. of drug users': FieldValue.increment(1)
-                              }, SetOptions(merge: true));
-                            }catch(e){
-                              print(e);
-                            }
-                            print('the drugs users are incremented');
+                    Ink.image(
+                      image: NetworkImage(drugImage),
+                      fit: BoxFit.fitHeight,
+                      height: .3*(height-225),
+                      width: .4*width,
+                      child: InkWell(
+                        onTap: () async {
+                          final picker = ImagePicker();
+                          final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
+                          String name = 'Drug -${DateTime.now()}';
+                          Uint8List? bytes = await image?.readAsBytes();
+                          Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
+                          UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
 
-                          } else {
-                            print('this drug is new');
-                            await FirebaseFirestore.instance.collection('Drugs').add(
-                                {
-                                  'Drug Name': controllerDrugName.text,
-                                  'Drug Serial Number': controllerDrugSerialNumber.text,
-                                  'DrugImage': drugImage,
-                                  'No. of drug users': 1
-                                }
-                            );
+                          TaskSnapshot taskSnapshot = await uploadTask
+                              .whenComplete(() {
+                            print('done');
+                          })
+                              .catchError((error) => print('something went wrong'));
+                          String url = await taskSnapshot.ref.getDownloadURL();
+                          if(url.isEmpty){
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
                           }
-                          /////endEdit/////
-
-                          print('Done');
-                          Navigator.pop(context);
-                        }catch(e){
-                          print(e);
-                        }
-                      },
-                      child: Text(
-                        'save the update',
-                        style: TextStyle(color: Colors.brown.shade50),
+                          if(url!=null){
+                            setState(() {
+                              drugImage = url;
+                            });
+                          }else{
+                          }
+                        },
                       ),
+                    ),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('Name',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            controller: controllerDrugName,
+                            onChanged: (value){
+                              drugName = value;
+                            },
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('Serial Number',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            onChanged: (value) {
+                              drugSerialNumber = value;
+                            },
+                            controller: controllerDrugSerialNumber,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('Dose',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            onChanged: (value) {
+                              drugDose = value;
+                            },
+                            controller: controllerDrugDose,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ),
-            ],
+                SizedBox(
+                  width:width*.2,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: StadiumBorder(),
+                      primary: Colors.grey[800],
+                      onPrimary: Colors.white,
+                      onSurface: Colors.grey[500],
+                    ),
+                    onPressed: () async {
+                      try{
+                        await FirebaseFirestore.instance.collection('Guests')
+                            .doc(widget.ItemId).collection('Drugs').add(
+                            {
+                              'Drug Name': controllerDrugName.text,
+                              'Drug Serial Number': controllerDrugSerialNumber.text,
+                              'DrugImage' : drugImage,
+                              'Drug Dose' : controllerDrugDose.text,
+                            }
+                        );
+                        /////startEdit/////
+                        final elementExist =  await FirebaseFirestore.instance.collection('Drugs')
+                            .where('Drug Name', isEqualTo: controllerDrugName.text).get();
+                        if(elementExist.docs.isNotEmpty){
+                          final docID = elementExist.docs.first.id;
+                          print('This drugs exists in $docID');
+                          try{
+                            await FirebaseFirestore.instance.collection('Drugs').doc(docID).set({
+                              'No. of drug users': FieldValue.increment(1)
+                            }, SetOptions(merge: true));
+                          }catch(e){
+                            print(e);
+                          }
+                          print('the drugs users are incremented');
+
+                        } else {
+                          print('this drug is new');
+                          await FirebaseFirestore.instance.collection('Drugs').add(
+                              {
+                                'Drug Name': controllerDrugName.text,
+                                'Drug Serial Number': controllerDrugSerialNumber.text,
+                                'DrugImage': drugImage,
+                                'No. of drug users': 1
+                              }
+                          );
+                        }
+                        /////endEdit/////
+
+                        print('Done');
+                        Navigator.pop(context);
+                      }catch(e){
+                        print(e);
+                      }
+                    },
+                    child: Text(
+                      'Add',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+    ),
+              ],
+            ),
           ),
-        ),
+          SizedBox(
+            width: width*.45,
+          child: Image.asset('images/adddrug.jpg'),)
+        ],
       ),
     );
   }

@@ -1,0 +1,6 @@
+2023/07/01-00:07:05.607 28c4 Reusing MANIFEST C:\Users\Asus\AppData\Local\Temp\flutter_tools.93832e20\flutter_tools_chrome_device.1234c2f2\Default\Asset Store\assets.db/MANIFEST-000001
+2023/07/01-00:07:05.631 28c4 Recovering log #3
+2023/07/01-00:07:06.302 28c4 (ignoring error) C:\Users\Asus\AppData\Local\Temp\flutter_tools.93832e20\flutter_tools_chrome_device.1234c2f2\Default\Asset Store\assets.db/000003.log: dropping 633807 bytes; Corruption: partial record without end(1)
+2023/07/01-00:07:06.798 28c4 Level-0 table #3: started
+2023/07/01-00:07:07.054 28c4 Level-0 table #3: 384156 bytes OK
+2023/07/01-00:07:07.132 28c4 Delete type=0 #3

@@ -23,10 +23,18 @@ class RelativeEdit extends StatefulWidget {
 class _RelativeEditState extends State<RelativeEdit> {
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    double width = MediaQuery
+        .of(context)
+        .size
+        .width;
     return Scaffold(
-      backgroundColor: Colors.brown.shade50,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.cyan.shade900,
+        backgroundColor: Colors.green.shade800,
         title: Text(
           'The relative Info',
         ),
@@ -57,58 +65,44 @@ class _RelativeEditState extends State<RelativeEdit> {
                 return Row(
 
                   children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 15,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Name:',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
-                            Text(
-                              relativeInfo['Name: '],
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  color: Colors.brown.shade900,
-                                  fontSize: 16,
-                                  ),
-                            ),
-                            SizedBox(width: 10,),
-                            Text('Relation: ',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
-                            Text(
-                              relativeInfo['Relation: '],
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  color: Colors.brown.shade900,
-                                  fontSize: 16,
-                                  ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Contacts: ',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
-                            Text(
-                              relativeInfo['Contacts: '],
-                              style: TextStyle(
-                                  color: Colors.brown.shade900,
-                                  fontSize: 16,
-                                  ),
-                            ),
-                            SizedBox(width: 15,),
-                          ],
-                        )
-                      ],
+                    Container(
+                      width: width*.3,
+                      color:Colors.grey.shade300,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 15,),
+                          Text(
+                            relativeInfo['Name: '],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: Colors.brown.shade900,
+                                fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          SizedBox(width: 5,),
+                          Text(
+                            relativeInfo['Relation: '],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: Colors.brown.shade900,
+                                fontSize: 16,
+                                ),
+                          ),
+                          SizedBox(height: 10,),
+                          Text(
+                            relativeInfo['Contacts: '],
+                            style: TextStyle(
+                                color: Colors.brown.shade900,
+                                fontSize: 16,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(width: 5,),
                     IconButton(

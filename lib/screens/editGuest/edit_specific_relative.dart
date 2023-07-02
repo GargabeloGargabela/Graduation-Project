@@ -31,84 +31,112 @@ class _EditThisRelativeState extends State<EditThisRelative> {
   }
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    double width = MediaQuery
+        .of(context)
+        .size
+        .width;
     return Scaffold(
-      backgroundColor: Colors.brown.shade50,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.cyan.shade900,
+          backgroundColor: Colors.grey.shade700,
           title: Text(
-              'edit ${widget.theirRelative['Name: ']}\'s Information'
+              'Edit ${widget.theirRelative['Name: ']}\'s Information'
           )
       ),
-      body: Container(
-        padding: EdgeInsets.all(10),
-        child: InputDecorator(
-          decoration: InputDecoration(
-            border: OutlineInputBorder(),
-            labelText: 'Relatives Info',
-            floatingLabelStyle:
-            MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-              final Color color = states.contains(MaterialState.error)
-                  ? Theme.of(context).colorScheme.error
-                  : Colors.brown.shade900;
-              return TextStyle(color: color, letterSpacing: 1.3);}),
-          ),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 350,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerRelativeName,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'Name ',
-                      ),
+      body: Row(
+        children: [
+          SizedBox(
+            width:width*.5,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  children: [
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('Name',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            controller: controllerRelativeName,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(20)),
+                              ),
+                              // hintText: 'Name ',
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  SizedBox(width: 10,),
-                  SizedBox(
-                    width: 350,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerRelativeRelationship,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'The Relationship ',
-                      ),
+                    SizedBox(height:height*.04),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('RelationShip',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            controller: controllerRelativeRelationship,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(20)),
+                              ),
+                              // hintText: 'The Relationship ',
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 15,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 350,
-                    height: 50,
-                    child: TextField(
-                      style: TextStyle(color: Colors.brown.shade900),
-                      controller: controllerRelativeContacts,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(),
-                        hintText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
-                      ),
+                    SizedBox(height:height*.04),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('Contacts (Separate them by "-")',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            controller: controllerRelativeContacts,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(20)),
+                              ),
+                              hintText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  SizedBox(width: 10,),
-                  ElevatedButton(
+                  ],
+                ),
+                SizedBox(
+                  width:width*.2,
+                  child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shape: StadiumBorder(),
-                      primary: Colors.cyan[900],
+                      primary: Colors.grey[800],
                       onPrimary: Colors.white,
-                      onSurface: Colors.blueGrey,
+                      onSurface: Colors.grey[500],
                     ),
                     onPressed: () async {
                       try{
@@ -125,15 +153,19 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                       }
                     },
                     child: Text(
-                      'save the Update',
-                      style: TextStyle(color: Colors.brown.shade50),
+                      'Save Changes',
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
-        ),
+          SizedBox(
+            width: width*.45,
+            child: Image.asset('images/editrelative.gif'),
+          ),
+        ],
       ),
     );
   }
