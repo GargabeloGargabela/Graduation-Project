@@ -54,6 +54,10 @@ class GuestDetails extends StatelessWidget {
                         },
                         icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
                       ),
+                      SizedBox(
+                        width: width * .05,
+                        child: Image.asset('images/OIG.png')
+                      ),
                       Text(
                         'CURA',
                         style: TextStyle(

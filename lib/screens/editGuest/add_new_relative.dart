@@ -90,7 +90,7 @@ class _NewRelativeState extends State<NewRelative> {
                         SizedBox(
                           width: width*.42,
                           height:25,
-                          child: Text('NameContacts (Separate them by "-")',style: TextStyle(color: Colors.brown.shade900),),
+                          child: Text('Contacts (Separate them by "-")',style: TextStyle(color: Colors.brown.shade900),),
                         ),
                         SizedBox(
                           width: width*.4,
