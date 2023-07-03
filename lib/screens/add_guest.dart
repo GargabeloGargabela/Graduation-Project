@@ -49,6 +49,7 @@ final controllerDrugImage = TextEditingController();
 final controllerRelativeName = TextEditingController();
 final controllerRelativeRelationship = TextEditingController();
 final controllerRelativeContacts = TextEditingController();
+final controllerRelativeNNN = TextEditingController();
 final controllerDoctorName = TextEditingController();
 final controllerDoctorSpecialist = TextEditingController();
 final controllerDoctorAddress = TextEditingController();
@@ -96,7 +97,6 @@ class _AddGuestState extends State<AddGuest> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    //GuestImage(imageLink: initialImage,);
   }
 
   void getTheUser () async {
@@ -516,79 +516,145 @@ class _AddGuestState extends State<AddGuest> {
                         }),
                       ),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              SizedBox(
-                                width: width*.25,
-                                height: 50,
-                                child: TextField(
-                                  controller: controllerRelativeName,
-                                  decoration: InputDecoration(
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.only(
-                                        topRight: Radius.circular(20),
-                                        topLeft: Radius.circular(20),
-                                        bottomLeft:Radius.circular(20),
-                                        bottomRight: Radius.circular(20),
-                                      ),
-                                    ),
-                                    labelText: 'Name ',
-                                    floatingLabelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.brown.shade900;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                    labelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.brown.shade800;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
+                              Column(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundImage: NetworkImage(initialImage),
+                                    minRadius: 40,
+                                    maxRadius: 50,
                                   ),
-                                  style: TextStyle(color:Colors.brown.shade900),
-                                ),
+                                  SizedBox(height: 5,),
+                                  ElevatedButton.icon(
+                                      style: ElevatedButton.styleFrom(
+                                        shape: StadiumBorder(),
+                                        primary: Colors.grey[600],
+                                        onPrimary: Colors.white,
+                                        onSurface: Colors.grey,
+                                      ),
+                                      onPressed: () async {},
+                                      icon: Icon(Icons.cloud_upload_rounded),
+                                      label: Text('upload image',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                        ),)
+                                  ),
+                                ],
                               ),
-                              SizedBox(
-                                width: width*.25,
-                                height: 50,
-                                child: TextField(
-                                  controller: controllerRelativeRelationship,
-                                  decoration: InputDecoration(
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.only(
-                                        topRight: Radius.circular(20),
-                                        topLeft: Radius.circular(20),
-                                        bottomLeft:Radius.circular(20),
-                                        bottomRight: Radius.circular(20),
+                              SizedBox(width: 10,),
+                              Column(
+                                children: [
+                                  SizedBox(
+                                    width: width*.25,
+                                    height: 50,
+                                    child: TextField(
+                                      controller: controllerRelativeName,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.only(
+                                            topRight: Radius.circular(20),
+                                            topLeft: Radius.circular(20),
+                                            bottomLeft:Radius.circular(20),
+                                            bottomRight: Radius.circular(20),
+                                          ),
+                                        ),
+                                        labelText: 'Name ',
+                                        floatingLabelStyle:
+                                        MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                          final Color color = states.contains(MaterialState.error)
+                                              ? Theme.of(context).colorScheme.error
+                                              : Colors.brown.shade900;
+                                          return TextStyle(color: color, letterSpacing: 1.3);
+                                        }),
+                                        labelStyle:
+                                        MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                          final Color color = states.contains(MaterialState.error)
+                                              ? Theme.of(context).colorScheme.error
+                                              : Colors.brown.shade800;
+                                          return TextStyle(color: color, letterSpacing: 1.3);
+                                        }),
                                       ),
+                                      style: TextStyle(color:Colors.brown.shade900),
                                     ),
-                                    labelText: 'The Relationship ',
-                                    floatingLabelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.brown.shade900;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
-                                    labelStyle:
-                                    MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                                      final Color color = states.contains(MaterialState.error)
-                                          ? Theme.of(context).colorScheme.error
-                                          : Colors.brown.shade800;
-                                      return TextStyle(color: color, letterSpacing: 1.3);
-                                    }),
                                   ),
-                                  style: TextStyle(color:Colors.brown.shade900),
-                                ),
+                                  SizedBox(height: 15,),
+                                  SizedBox(
+                                    width: width*.25,
+                                    height: 50,
+                                    child: TextField(
+                                      controller: controllerRelativeRelationship,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.only(
+                                            topRight: Radius.circular(20),
+                                            topLeft: Radius.circular(20),
+                                            bottomLeft:Radius.circular(20),
+                                            bottomRight: Radius.circular(20),
+                                          ),
+                                        ),
+                                        labelText: 'The Relationship ',
+                                        floatingLabelStyle:
+                                        MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                          final Color color = states.contains(MaterialState.error)
+                                              ? Theme.of(context).colorScheme.error
+                                              : Colors.brown.shade900;
+                                          return TextStyle(color: color, letterSpacing: 1.3);
+                                        }),
+                                        labelStyle:
+                                        MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                          final Color color = states.contains(MaterialState.error)
+                                              ? Theme.of(context).colorScheme.error
+                                              : Colors.brown.shade800;
+                                          return TextStyle(color: color, letterSpacing: 1.3);
+                                        }),
+                                      ),
+                                      style: TextStyle(color:Colors.brown.shade900),
+                                    ),
+                                  ),
+                                ],
                               ),
                               SizedBox(width: 10,),
                             ],
+                          ),
+                          SizedBox(height: 15,),
+                          SizedBox(
+                            width: (width-110)*.5,
+                            height: 50,
+                            child: TextField(
+                              // controller: controllerRelativeNN,
+                              decoration: InputDecoration(
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.only(
+                                    topRight: Radius.circular(20),
+                                    topLeft: Radius.circular(20),
+                                    bottomLeft:Radius.circular(20),
+                                    bottomRight: Radius.circular(20),
+                                  ),
+                                ),
+                                labelText: 'National Number',
+                                floatingLabelStyle:
+                                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                  final Color color = states.contains(MaterialState.error)
+                                      ? Theme.of(context).colorScheme.error
+                                      : Colors.brown.shade900;
+                                  return TextStyle(color: color, letterSpacing: 1.3);
+                                }),
+                                labelStyle:
+                                MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
+                                  final Color color = states.contains(MaterialState.error)
+                                      ? Theme.of(context).colorScheme.error
+                                      : Colors.brown.shade800;
+                                  return TextStyle(color: color, letterSpacing: 1.3);
+                                }),
+
+                              ),
+                              style: TextStyle(color:Colors.brown.shade900),
+                            ),
                           ),
                           SizedBox(height: 15,),
                           Row(

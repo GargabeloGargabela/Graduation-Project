@@ -86,7 +86,7 @@ class _DrugsSheetState extends State<DrugsSheet> {
                       },
                       child: Row(
                         children: [
-                          SizedBox(width:20),
+                          SizedBox(width:30),
                           Icon(Icons.person_pin,color: Colors.green.shade700,),
                           Text('Guests',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
                         ],
@@ -357,16 +357,23 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                                 minFontSize: 10,
                                                 // maxFontSize: 20,
                                               ),
-                                              IconButton(
-                                                onPressed: (){
-                                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                                      EditThisDrug(thisDrug: data, DocItem:docItem)));
-                                                  // onTap: (){
-                                                  //   Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                                  //       DrugsDetails(drugsDetails: data,),),);
-                                                  // },
-                                                },
-                                                icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),alignment: Alignment.bottomLeft,),
+                                              Column(
+                                                children: [
+                                                  IconButton(
+                                                    onPressed: (){
+                                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                                          EditThisDrug(thisDrug: data, DocItem:docItem)));
+                                                      // onTap: (){
+                                                      //   Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                                      //       DrugsDetails(drugsDetails: data,),),);
+                                                      // },
+                                                    },
+                                                    icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),alignment: Alignment.bottomLeft,),
+                                                  IconButton(
+                                                      onPressed: (){},
+                                                      icon: Icon(Icons.delete,color: Colors.green.shade800,)),
+                                                ],
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -376,63 +383,18 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                   SizedBox(width: width*.7,height: 1,child: ColoredBox(color: Colors.green.shade800),),
                                 ],
                               );
-                                // Table(
-                                //   columnWidths: {
-                                //     0: FlexColumnWidth(3),
-                                //     1: FlexColumnWidth(2),
-                                //     2: FlexColumnWidth(4),
-                                //   },
-                                //   border: TableBorder(
-                                //     top: BorderSide(
-                                //       width: 1.0,
-                                //       color: Colors.orangeAccent,
-                                //     ),
-                                //     bottom: BorderSide.none,
-                                //     left: BorderSide.none,
-                                //     right: BorderSide.none,
-                                //     verticalInside: BorderSide(
-                                //       width: 1,
-                                //       color: Colors.orangeAccent.shade100,
-                                //     ),
-                                //     horizontalInside: BorderSide(
-                                //       width: 1,
-                                //       color: Colors.orangeAccent.shade100,
-                                //     ),
-                                //   ),
-                                //   // border: TableBorder(horizontalInside: BorderSide(width: 1, color: Colors.blue, style: BorderStyle.solid)),
-                                //   children: [
-                                //     TableRow(
-                                //       children: [
-                                //         Text(data['Drug Name'],
-                                //             textScaleFactor: 1.5),
-                                //         Text(data['Drug Serial Number'],
-                                //             textScaleFactor: 1.5),
-                                //         Container(
-                                //
-                                //           child: Image.network('${data['DrugImage']}',fit: BoxFit.cover,),
-                                //           height: .25*height,
-                                //         )
-                                //
-                                //       ],
-                                //     ),
-                                //   ],
-                                // );
                             }
                             if(data['Drug Name'].toString().toLowerCase().startsWith(name.toLowerCase())){
                               return Column(
                                 children: [
                                   ListTile(
-                                    onTap: (){
-                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                          DrugsDetails(drugsDetails: data,),),);
-                                    },
-                                    // leading: CircleAvatar(foregroundImage: AssetImage('images/person.jpg'),),
                                     title:
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       children: [
+                                        SizedBox(width:width*.8*.06),
                                         SizedBox(
-                                          width: .25*width,
+                                          width: .25*width*.7,
                                           child: AutoSizeText(
                                             data['Drug Name'],
                                             maxLines: 2,
@@ -447,10 +409,10 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                           ),
                                         ),
                                         SizedBox(
-                                          width: .25*width,
+                                          width: .25*width*.7,
                                           child: AutoSizeText(
                                             data['Drug Serial Number'],
-                                            maxLines: 2,
+                                            maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
                                               color: Colors.brown.shade800,
@@ -462,73 +424,53 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                           ),
                                         ),
                                         Container(
-                                          child: Image.network('${data['DrugImage']}',fit: BoxFit.cover,),
+                                          child: Image.network('${data['DrugImage']}',fit: BoxFit.fitHeight),
                                           height: .25*height,
-                                          width: .3*width,
+                                          width: .3*width*.7,
+                                        ),
+                                        SizedBox(
+                                          width: .2*width*.7,
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              AutoSizeText(
+                                                '$users',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: Colors.brown.shade800,
+                                                  fontSize: 16,
+                                                  // fontWeight: FontWeight.bold
+                                                ),
+                                                minFontSize: 10,
+                                                // maxFontSize: 20,
+                                              ),
+                                              Column(
+                                                children: [
+                                                  IconButton(
+                                                    onPressed: (){
+                                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                                          EditThisDrug(thisDrug: data, DocItem:docItem)));
+                                                      // onTap: (){
+                                                      //   Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                                      //       DrugsDetails(drugsDetails: data,),),);
+                                                      // },
+                                                    },
+                                                    icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),alignment: Alignment.bottomLeft,),
+                                                  IconButton(
+                                                      onPressed: (){},
+                                                      icon: Icon(Icons.delete,color: Colors.green.shade800,)),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     ),
-                                    trailing: IconButton(onPressed: (){}, icon: Icon(Icons.edit_outlined,color: Colors.brown.shade900,)),
                                   ),
-                                  SizedBox(width: width,height: 1,child: ColoredBox(color: Colors.cyan.shade900),),
-
+                                  SizedBox(width: width*.7,height: 1,child: ColoredBox(color: Colors.green.shade800),),
                                 ],
                               );
-                                // Table(
-                                //   border: TableBorder(
-                                //     top: BorderSide(
-                                //       width: 1.0,
-                                //       color: Colors.orangeAccent,
-                                //     ),
-                                //     bottom: BorderSide.none,
-                                //     left: BorderSide.none,
-                                //     right: BorderSide.none,
-                                //     verticalInside: BorderSide(
-                                //       width: 1,
-                                //       color: Colors.orangeAccent.shade100,
-                                //     ),
-                                //     horizontalInside: BorderSide(
-                                //       width: 1,
-                                //       color: Colors.orangeAccent.shade100,
-                                //     ),
-                                //   ),
-                                //   // border: TableBorder(horizontalInside: BorderSide(width: 1, color: Colors.blue, style: BorderStyle.solid)),
-                                //   children: [
-                                //     TableRow(
-                                //       children: [
-                                //         Text(data['Drug Name'],
-                                //             textScaleFactor: 1.5),
-                                //         Text(data['Drug Serial Number'],
-                                //             textScaleFactor: 1.5),
-                                //         Text('photo',textScaleFactor: 1.5),
-                                //       ],
-                                //     ),
-                                //   ],
-                                // );
-                              //   ListTile(
-                              //   title: Text(
-                              //     data['Drug Name'],
-                              //     maxLines: 1,
-                              //     overflow: TextOverflow.ellipsis,
-                              //     style: TextStyle(
-                              //         color: Colors.black54,
-                              //         fontSize: 20,
-                              //         fontWeight: FontWeight.bold),
-                              //   ),
-                              //   subtitle: Text(
-                              //     data['Drug Serial Number'],
-                              //     maxLines: 1,
-                              //     overflow: TextOverflow.ellipsis,
-                              //     style: TextStyle(
-                              //         color: Colors.black54,
-                              //         fontSize: 16,
-                              //         fontWeight: FontWeight.bold),
-                              //   ),
-                              //   onTap: (){
-                              //     Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                              //         DrugsDetails(drugsDetails: data)));
-                              //   },
-                              // );
                             }
                             return Container();
                           }

@@ -90,7 +90,12 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                         children: [
                           SizedBox(width:30),
                           Icon(Icons.person_pin,color: Colors.green.shade700,),
-                          Text('Guests',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                          Text(
+                            'Guests',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),
+                          ),
                         ],
                       ),)),
                 SizedBox(height:10.0,),
@@ -107,7 +112,8 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                           ),
                           SizedBox(width:20),
                           Icon(Icons.medical_information_outlined,color: Colors.green.shade800,),
-                          Text('Doctors',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                          Text('Doctors',maxLines: 2,
+                            overflow: TextOverflow.ellipsis,style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
                         ],
                       ),)),
                 SizedBox(height:10.0,),
@@ -121,7 +127,8 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                         children: [
                           SizedBox(width:30),
                           Icon(Icons.medication_outlined,color: Colors.green.shade800,),
-                          Text('Drugs',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                          Text('Drugs',maxLines: 2,
+                            overflow: TextOverflow.ellipsis,style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
                         ],
                       ),)),
                 SizedBox(height:10.0,),
@@ -135,7 +142,8 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                         children: [
                           SizedBox(width:30),
                           Icon(Icons.add,color: Colors.green.shade800,),
-                          Text('Add Guest',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                          Text('Add Guest',maxLines: 2,
+                            overflow: TextOverflow.clip,style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
                         ],
                       ),)),
                 SizedBox(height:height-300),
@@ -154,6 +162,8 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                           ),
                           Text(
                             'SignOut',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 color: Colors.green.shade800,
                                 fontSize: 20,
@@ -403,11 +413,18 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                 minFontSize: 10,
                                                 // maxFontSize: 20,
                                               ),
-                                              IconButton(
-                                                  onPressed: (){
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
-                                                        EditThisDoctor(thisDoctor: data, DocItem: docItem)));
-                                                  }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
+                                              Column(
+                                                children: [
+                                                  IconButton(
+                                                      onPressed: (){
+                                                        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
+                                                            EditThisDoctor(thisDoctor: data, DocItem: docItem)));
+                                                      }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
+                                                  IconButton(
+                                                      onPressed: (){},
+                                                      icon: Icon(Icons.delete,color: Colors.green.shade800,)),
+                                                ],
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -423,76 +440,110 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                 (data['Speciality: '].toString().toLowerCase().startsWith(name.toLowerCase()))){
                               return Column(
                                 children: [
-                                  ListTile(
-                                    onTap: (){
-                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                          DoctorDetails(doctorDetails: data,),),);
-                                    },
-                                    title:
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        SizedBox(
-                                          width: .2*(width-48),
-                                          child: Text(
-                                            data['Name: '],
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                                color: Colors.brown.shade900,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      SizedBox(width:width*.8*.06),
+                                      SizedBox(
+                                        width: .2*width*.7,
+                                        child: AutoSizeText(
+                                          data['Name: '],
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: Colors.brown.shade800,
+                                            fontSize: 16,
+                                            // fontWeight: FontWeight.bold
                                           ),
+                                          minFontSize: 10,
+
                                         ),
-                                        SizedBox(
-                                          width: .2*(width-48),
-                                          child: Text(
-                                            data['Speciality: '],
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                                color: Colors.brown.shade900,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold),
+                                      ),
+                                      SizedBox(width:width*.01),
+                                      SizedBox(
+                                        width: .2*width*.7,
+                                        child: AutoSizeText(
+                                          data['Speciality: '],
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: Colors.brown.shade800,
+                                            fontSize: 16,
+                                            // fontWeight: FontWeight.bold
                                           ),
+                                          minFontSize: 10,
+                                          // maxFontSize: 20,
                                         ),
-                                        SizedBox(
-                                          width: .25*(width-48),
-                                          child: AutoSizeText(
-                                            data['Address: '],
-                                            maxLines: 2,
-                                            overflow: TextOverflow.visible,
-                                            style: TextStyle(
-                                                color: Colors.brown.shade900,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold),
+                                      ),
+                                      SizedBox(width:width*.01),
+                                      SizedBox(
+                                        width: .2*width*.7,
+                                        child: AutoSizeText(
+                                          data['Address: '],
+                                          maxLines: 3,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: Colors.brown.shade800,
+                                            fontSize: 16,
+                                            // fontWeight: FontWeight.bold
                                           ),
+                                          minFontSize: 10,
+                                          // maxFontSize: 20,
                                         ),
-                                        SizedBox(
-                                          width: .25*(width-48),
-                                          child: AutoSizeText(
-                                            data['Contacts: '],
-                                            maxLines: 5,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                                color: Colors.brown.shade900,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold),
+                                      ),
+                                      SizedBox(width:width*.01),
+                                      SizedBox(
+                                        width: .2*width*.7,
+                                        child: AutoSizeText(
+                                          data['Contacts: '],
+                                          maxLines: 5,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: Colors.brown.shade800,
+                                            fontSize: 16,
+                                            // fontWeight: FontWeight.bold
                                           ),
+                                          minFontSize: 10,
+                                          // maxFontSize: 20,
                                         ),
-                                      ],
-                                    ),
-                                    // subtitle: Text(
-                                    //   data['Speciality: '],
-                                    //   maxLines: 1,
-                                    //   overflow: TextOverflow.ellipsis,
-                                    //   style: TextStyle(
-                                    //       color: Colors.black54,
-                                    //       fontSize: 16,
-                                    //       fontWeight: FontWeight.bold),
-                                    // ),
+                                      ),
+                                      SizedBox(width:width*.01),
+                                      SizedBox(
+                                        width: .15*width*.7,
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            AutoSizeText(
+                                              '$users',
+                                              maxLines: 5,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.brown.shade800,
+                                                fontSize: 16,
+                                                // fontWeight: FontWeight.bold
+                                              ),
+                                              minFontSize: 10,
+                                              // maxFontSize: 20,
+                                            ),
+                                            Column(
+                                              children: [
+                                                IconButton(
+                                                    onPressed: (){
+                                                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
+                                                          EditThisDoctor(thisDoctor: data, DocItem: docItem)));
+                                                    }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
+                                                IconButton(
+                                                    onPressed: (){},
+                                                    icon: Icon(Icons.delete,color: Colors.green.shade800,)),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                    ],
                                   ),
-                                  SizedBox(width: width,height: 1,child: ColoredBox(color: Colors.cyan.shade900),),
+                                  SizedBox(width: width*.7,height: 1,child: ColoredBox(color: Colors.green.shade800),),
 
                                 ],
                               );
@@ -502,139 +553,6 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                       );
                     },
                   ),
-
-                  // StreamBuilder<QuerySnapshot>(
-                  //   stream: FirebaseFirestore.instance
-                  //       .collection('Doctors')
-                  //       .orderBy(selectedValue)
-                  //       .snapshots(),
-                  //   builder: (context, snapshots) {
-                  //     return (snapshots.connectionState == ConnectionState.waiting)
-                  //         ? Center(
-                  //             child: CircularProgressIndicator(),
-                  //           )
-                  //         : ListView.builder(
-                  //             itemCount: snapshots.data!.docs.length,
-                  //             itemBuilder: (context, index) {
-                  //               var data = snapshots.data!.docs[index].data()
-                  //                   as Map<String, dynamic>;
-                  //
-                  //               if (name.isEmpty) {
-                  //                 return
-                  //                   Table(
-                  //                   border: TableBorder(
-                  //                     top: BorderSide(
-                  //                       width: 1.0,
-                  //                       color: Colors.orangeAccent,
-                  //                     ),
-                  //                     bottom: BorderSide.none,
-                  //                     left: BorderSide.none,
-                  //                     right: BorderSide.none,
-                  //                     verticalInside: BorderSide(
-                  //                       width: 1,
-                  //                       color: Colors.orangeAccent.shade100,
-                  //                     ),
-                  //                     horizontalInside: BorderSide(
-                  //                       width: 1,
-                  //                       color: Colors.orangeAccent.shade100,
-                  //                     ),
-                  //                   ),
-                  //                   // border: TableBorder(horizontalInside: BorderSide(width: 1, color: Colors.blue, style: BorderStyle.solid)),
-                  //                   children: [
-                  //                     TableRow(
-                  //                       children: [
-                  //                         Text(
-                  //                           data['Name: '],
-                  //                           style: TextStyle(color: Colors.brown.shade900),
-                  //                         ),
-                  //                         Text(data['Speciality: '],
-                  //                             style:
-                  //                                 TextStyle(color: Colors.brown.shade900)),
-                  //                         Text(data['Address: '],
-                  //                             style:
-                  //                                 TextStyle(color: Colors.brown.shade900)),
-                  //                         Text(data['Contacts: '],
-                  //                             style:
-                  //                                 TextStyle(color: Colors.brown.shade900)),
-                  //                         Text('edit',
-                  //                             style:
-                  //                             TextStyle(color: Colors.brown.shade900)),
-                  //                       ],
-                  //                     ),
-                  //                   ],
-                  //                 );
-                  //               }
-                  //               if ((data['Name: ']
-                  //                       .toString()
-                  //                       .toLowerCase()
-                  //                       .startsWith(name.toLowerCase())) ||
-                  //                   (data['Speciality: ']
-                  //                       .toString()
-                  //                       .toLowerCase()
-                  //                       .startsWith(name.toLowerCase()))) {
-                  //                 return ListTile(
-                  //                   title: Text(
-                  //                     data['Name: '],
-                  //                     maxLines: 1,
-                  //                     overflow: TextOverflow.ellipsis,
-                  //                     style: TextStyle(
-                  //                         color: Colors.black54,
-                  //                         fontSize: 16,
-                  //                         fontWeight: FontWeight.bold),
-                  //                   ),
-                  //                   subtitle: Text(
-                  //                     data['Speciality: '],
-                  //                     maxLines: 1,
-                  //                     overflow: TextOverflow.ellipsis,
-                  //                     style: TextStyle(
-                  //                         color: Colors.black54,
-                  //                         fontSize: 16,
-                  //                         fontWeight: FontWeight.bold),
-                  //                   ),
-                  //                 );
-                  //                 //   Table(
-                  //                 //   border: TableBorder(
-                  //                 //     top: BorderSide(
-                  //                 //       width: 1.0,
-                  //                 //       color: Colors.orangeAccent,
-                  //                 //     ),
-                  //                 //     bottom: BorderSide.none,
-                  //                 //     left: BorderSide.none,
-                  //                 //     right: BorderSide.none,
-                  //                 //     verticalInside: BorderSide(
-                  //                 //       width: 1,
-                  //                 //       color: Colors.orangeAccent.shade100,
-                  //                 //     ),
-                  //                 //     horizontalInside: BorderSide(
-                  //                 //       width: 1.0,
-                  //                 //       color: Colors.orangeAccent.shade100,
-                  //                 //     ),
-                  //                 //   ),
-                  //                 //   // border:TableBorder.symmetric(inside: BorderSide(width: 1.0, color: Color(0xFFFF7F7F7F)),
-                  //                 //   //   outside: BorderSide(width: 1.0, color: Color(0xFFFFDFDFDF)),),
-                  //                 //   // border: TableBorder(horizontalInside: BorderSide(width: 1, color: Colors.blue, style: BorderStyle.solid)),
-                  //                 //   children: [
-                  //                 //     TableRow(
-                  //                 //       children: [
-                  //                 //         Text(
-                  //                 //           data['Name: '],
-                  //                 //           textScaleFactor: 1.5,
-                  //                 //         ),
-                  //                 //         Text(data['Speciality: '],
-                  //                 //             textScaleFactor: 1.5),
-                  //                 //         Text(data['Address: '],
-                  //                 //             textScaleFactor: 1.5),
-                  //                 //         Text(data['Contacts: '],
-                  //                 //             textScaleFactor: 1.5),
-                  //                 //       ],
-                  //                 //     ),
-                  //                 //   ],
-                  //                 // );
-                  //               }
-                  //               return Container();
-                  //             });
-                  //   },
-                  // ),
                 ),
                 SizedBox(width: width,height: 1,child: ColoredBox(color: Colors.grey),),
               ],
@@ -645,73 +563,3 @@ class _ShowDoctorsState extends State<ShowDoctors> {
     );
   }
 }
-
-// class MySearchDelegate extends SearchDelegate {
-//   List<String> nameList = [
-//     'Ahmed',
-//     'Mohamed',
-//     'ibrahim',
-//     'mostafa',
-//     'Filobater',
-//     'youssef',
-//   ];
-//   @override
-//   List<Widget>? buildActions(BuildContext context) {
-//     return[
-//       IconButton(
-//           onPressed: (){
-//             query='';
-//           },
-//           icon: const Icon(Icons.clear),),
-//     ];
-//   }
-//
-//   @override
-//   Widget? buildLeading(BuildContext context) {
-//     return
-//         IconButton(
-//           onPressed: (){
-//             close(context, null);
-//           },
-//           icon: const Icon(Icons.arrow_back),);
-//   }
-//
-//   @override
-//   Widget buildResults(BuildContext context) {
-//     List<String> matchQuery=[];
-//     for(var name in nameList){
-//       if(name.toLowerCase().contains(query.toLowerCase())){
-//         matchQuery.add(name);
-//       }
-//     }
-//     return ListView.builder(
-//       itemCount: matchQuery.length,
-//         itemBuilder: (context,index){
-//           return ListTile(
-//             title: Text(matchQuery[index]),
-//           );
-//         }
-//     );
-//   }
-//
-//   @override
-//   Widget buildSuggestions(BuildContext context) {
-//     // TODO: implement buildResults
-//     // throw UnimplementedError();
-//     List<String> matchQuery=[];
-//     for(var name in nameList){
-//       if(name.toLowerCase().contains(query.toLowerCase())){
-//         matchQuery.add(name);
-//       }
-//     }
-//     return ListView.builder(
-//         itemCount: matchQuery.length,
-//         itemBuilder: (context,index){
-//           return ListTile(
-//             title: Text(matchQuery[index]),
-//           );
-//         }
-//     );
-//   }
-//
-// }

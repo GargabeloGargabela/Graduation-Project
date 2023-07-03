@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 class EditThisRelative extends StatefulWidget {
-
   static String id = 'specific_relatve';
 
   const EditThisRelative({Key? key, required this.theirRelative, required this.DocItem, required this.ItemId}) : super(key: key);
@@ -17,8 +16,10 @@ class EditThisRelative extends StatefulWidget {
 late var controllerRelativeName = TextEditingController();
 late var controllerRelativeRelationship = TextEditingController();
 late var controllerRelativeContacts = TextEditingController();
+late var controllerRelativeNN = TextEditingController();
 
 class _EditThisRelativeState extends State<EditThisRelative> {
+  String person = ('https://eitrawmaterials.eu/wp-content/uploads/2016/09/person-icon.png').toString();
 
   @override
   void initState() {
@@ -27,7 +28,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
     controllerRelativeName = TextEditingController(text: widget.theirRelative['Name: ']);
     controllerRelativeRelationship = TextEditingController(text: widget.theirRelative['Relation: ']);
     controllerRelativeContacts = TextEditingController(text: widget.theirRelative['Contacts: ']);
-
+    // National Number
   }
   @override
   Widget build(BuildContext context) {
@@ -56,6 +57,15 @@ class _EditThisRelativeState extends State<EditThisRelative> {
               children: [
                 Column(
                   children: [
+                    Ink.image(
+                      image: NetworkImage(person),
+                      fit: BoxFit.fitHeight,
+                      height: .3*(height-225),
+                      width: .2*width,
+                      child: InkWell(
+                        onTap: () async {},
+                      ),
+                    ),
                     Column(
                       children: [
                         SizedBox(
@@ -79,7 +89,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                         ),
                       ],
                     ),
-                    SizedBox(height:height*.04),
+                    SizedBox(height:height*.02),
                     Column(
                       children: [
                         SizedBox(
@@ -103,7 +113,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                         ),
                       ],
                     ),
-                    SizedBox(height:height*.04),
+                    SizedBox(height:height*.02),
                     Column(
                       children: [
                         SizedBox(
@@ -122,6 +132,30 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                                 borderRadius: BorderRadius.all(Radius.circular(20)),
                               ),
                               hintText: 'The contacts (Separate them by (as 01.. - 01..) ) ',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height:height*.02),
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: width*.42,
+                          height:25,
+                          child: Text('National Number',style: TextStyle(color: Colors.brown.shade900),),
+                        ),
+                        SizedBox(
+                          width: width*.4,
+                          height: 50,
+                          child: TextField(
+                            style: TextStyle(color: Colors.brown.shade900),
+                            controller: controllerRelativeNN,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(20)),
+                              ),
+                              // hintText: 'Name ',
                             ),
                           ),
                         ),

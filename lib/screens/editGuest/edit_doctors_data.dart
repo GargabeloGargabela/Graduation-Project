@@ -18,55 +18,167 @@ class DoctorsData extends StatefulWidget {
 class _DoctorsDataState extends State<DoctorsData> {
   @override
   Widget build(BuildContext context) {
+    double height = MediaQuery
+        .of(context)
+        .size
+        .height;
+    double width = MediaQuery
+        .of(context)
+        .size
+        .width;
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.green.shade800,
-        title: Text(
-          'The Doctors data',
-        ),
-        actions: [
-          TextButton(
-              onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                    NewDoctor(ItemId: widget.docId)));
-              },
-              child: Text(
-                'Add New Doctor',
-                style: TextStyle(
-                    color: Colors.white
+      body: Row(
+        children: [
+          Container(
+            width: .2*width,
+            color: Colors.white,
+            child: Column(
+              children: [
+                Container(
+                  color: Colors.white,
+                  width: width*.2,
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: (){
+                          // Navigator.pushNamed(context, ShowGuests.id);
+                        },
+                        icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
+                      ),
+                      SizedBox(
+                          width: width * .05,
+                          child: Image.asset('images/OIG.png')
+                      ),
+                      Text(
+                        'CURA',
+                        style: TextStyle(
+                          color: Colors.green.shade900,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              )
-          )
-        ],
-      ),
-      body: StreamBuilder<QuerySnapshot>(
-        stream: FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors').snapshots(),
-        builder: (context, snapshots) {
-          return (snapshots.connectionState == ConnectionState.waiting)
-              ? Center(
-            child: CircularProgressIndicator(),
-          ) : ListView.builder(
-              shrinkWrap: true,
-              primary: false,
-              itemCount: snapshots.data!.docs.length,
-              itemBuilder: (context, val) {
-                var doctorInfo = snapshots.data!.docs[val].data() as Map<String, dynamic>;
-                String docItem = snapshots.data!.docs[val].id;
-                String itemID = widget.docId;
-                return Row(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 15,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                Container(
+                  alignment: Alignment.bottomCenter,
+                  width: .2*width,
+                  height: height*.3,
+                  color:Colors.green.shade200,
+                  child: Text('The Doctors\' Information',style: TextStyle(color: Colors.white,fontSize: 25,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic),),
+                ),
+                SizedBox(
+                    width: .2*width,
+                    height:40,
+                    child: TextButton(
+                      onPressed: (){
+                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                        //     RelativeEdit(docID: docId)));
+                      },
+                      child: Row(
+                        children: [
+                          Icon(Icons.person_pin,color: Colors.green.shade800,),
+                          Text('Patient',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                        ],
+                      ),)),
+                SizedBox(height:10.0,),
+                SizedBox(
+                    width: .2*width,
+                    height:40,
+                    child: TextButton(
+                      onPressed: (){
+                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                        //     RelativeEdit(docID: docId)));
+                      },
+                      child: Row(
+                        children: [
+                          Icon(Icons.person_pin,color: Colors.green.shade800,),
+                          Text('Relative',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                        ],
+                      ),)),
+                SizedBox(height:10.0,),
+                SizedBox(
+                    width: .2*width,
+                    height:40,
+                    child: TextButton(
+                      onPressed: (){
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            NewDoctor(ItemId: widget.docId)));
+                      },
+                      child: Row(
+                        children: [
+                          Icon(Icons.person_pin,color: Colors.green.shade800,),
+                          Text('Add Doctor',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                        ],
+                      ),)),
+                SizedBox(height:10.0,),
+                SizedBox(
+                    width: .2*width,
+                    height:40,
+                    child: TextButton(
+                      onPressed: (){
+                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                        //     DoctorsData(docId: docId)));
+                      },
+                      child: Row(
+                        children: [
+                          Icon(Icons.medical_information_outlined,color: Colors.green.shade800,),
+                          Text('Doctors',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                        ],
+                      ),)),
+                SizedBox(height:10.0,),
+                SizedBox(
+                    width: .2*width,
+                    height:40,
+                    child: TextButton(
+                      onPressed: (){
+                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                        //     DrugsData(docId: docId)));
+                      },
+                      child: Row(
+                        children: [
+                          Icon(Icons.medication_outlined,color: Colors.green.shade800,),
+                          Text('Drugs',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+                        ],
+                      ),)),
+              ],
+            ),
+          ),
+          SizedBox(width: 0.05*width,),
+          SizedBox(
+            width:width*.7,
+            child: StreamBuilder<QuerySnapshot>(
+              stream: FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors').snapshots(),
+              builder: (context, snapshots) {
+                return (snapshots.connectionState == ConnectionState.waiting)
+                    ? Center(
+                  child: CircularProgressIndicator(),
+                ) : GridView.builder(
+                    shrinkWrap: true,
+                    primary: false,
+                    itemCount: snapshots.data!.docs.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount( // The grid delegate
+                      mainAxisExtent: height*.6,
+                      crossAxisCount: 3, // The number of items per row
+                      crossAxisSpacing: width*.03, // The spacing between items along the cross axis
+                      mainAxisSpacing: 10, // The spacing between items along the main axis
+                    ),
+                    itemBuilder: (context, val) {
+                      var doctorInfo = snapshots.data!.docs[val].data() as Map<String, dynamic>;
+                      String docItem = snapshots.data!.docs[val].id;
+                      String itemID = widget.docId;
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          border: Border.all(width: 1,color: Colors.grey.shade400,),
+                          borderRadius: BorderRadius.all(Radius.circular(20)),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text('Name:',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
+                            SizedBox(height: 15,),
                             Text(
                               doctorInfo['Name: '],
                               maxLines: 1,
@@ -76,9 +188,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 fontSize: 16,
                               ),
                             ),
-                            SizedBox(width: 10,),
-                            Text('Speciality: ',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
+                            SizedBox(height: 15,),
                             Text(
                               doctorInfo['Speciality: '],
                               maxLines: 1,
@@ -88,15 +198,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 fontSize: 16,
                               ),
                             ),
-                          ],
-                        ),
-                        SizedBox(height: 10,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Address: ',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
+                            SizedBox(height: 15,),
                             Text(
                               doctorInfo['Address: '],
                               style: TextStyle(
@@ -104,9 +206,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 fontSize: 16,
                               ),
                             ),
-                            SizedBox(width: 15,),
-                            Text('Contacts: ',style: TextStyle(color: Colors.cyan.shade900,fontWeight: FontWeight.bold),),
-                            SizedBox(width: 5,),
+                            SizedBox(height: 15,),
                             Text(
                               doctorInfo['Contacts: '],
                               style: TextStyle(
@@ -114,56 +214,59 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 fontSize: 16,
                               ),
                             ),
-                            SizedBox(width: 15,),
-                          ],
-                        )
-                      ],
-                    ),
-                    SizedBox(width: 5,),
-                    IconButton(
-                        onPressed: () {
-                          Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                              EditThisDoctor(thisDoctor: doctorInfo, DocItem:docItem, ItemId: itemID)));
-                        },
-                        icon: Icon(
-                            Icons.edit
-                        )
-                    ),
-                    SizedBox(width: 10,),
-                    IconButton(
-                        onPressed: () async{
-                          await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
-                              .doc(docItem).delete();
-
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                                content: Text('${doctorInfo['Name: ']} is deleted',
-                                  style: TextStyle(
-                                    color: Colors.red[100],
-                                  ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                IconButton(
+                                    onPressed: () {
+                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                          EditThisDoctor(thisDoctor: doctorInfo, DocItem:docItem, ItemId: itemID)));
+                                    },
+                                    icon: Icon(
+                                        Icons.edit
+                                    )
                                 ),
-                              action: SnackBarAction(
-                                label: 'Undo',
-                                onPressed: () async {
-                                  try{
-                                    await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
-                                        .doc(docItem).set(doctorInfo);
-                                  } catch (e){
-                                    print(e);
-                                  }
-                                },
-                              ),
-                            )
-                          );
-                        },
-                        icon: Icon(
-                          Icons.delete
-                        ))
-                  ],
+                                SizedBox(width: 10,),
+                                IconButton(
+                                    onPressed: () async{
+                                      await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
+                                          .doc(docItem).delete();
+
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(
+                                            content: Text('${doctorInfo['Name: ']} is deleted',
+                                              style: TextStyle(
+                                                color: Colors.red[100],
+                                              ),
+                                            ),
+                                            action: SnackBarAction(
+                                              label: 'Undo',
+                                              onPressed: () async {
+                                                try{
+                                                  await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
+                                                      .doc(docItem).set(doctorInfo);
+                                                } catch (e){
+                                                  print(e);
+                                                }
+                                              },
+                                            ),
+                                          )
+                                      );
+                                    },
+                                    icon: Icon(
+                                        Icons.delete
+                                    )),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    }
                 );
-              }
-          );
-        },
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

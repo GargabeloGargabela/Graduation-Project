@@ -151,124 +151,139 @@ class _RelativeEditState extends State<RelativeEdit> {
               ],
             ),
           ),
+          SizedBox(width: 0.05*width,),
           SizedBox(
-            width: width*.6,
-            child: Expanded(
-              child: StreamBuilder<QuerySnapshot>(
-                stream: FirebaseFirestore.instance.collection('Guests').doc(widget.docID).collection('Relatives').snapshots(),
-                builder: (context, snapshots){
-                  return (snapshots.connectionState == ConnectionState.waiting)
-                      ? Center(
-                    child: CircularProgressIndicator(),
-                  ) : GridView.builder(
-                      shrinkWrap: true,
-                      primary: false,
-                      itemCount: snapshots.data!.docs.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount( // The grid delegate
-                        crossAxisCount: 2, // The number of items per row
-                        crossAxisSpacing: width*.1, // The spacing between items along the cross axis
-                        mainAxisSpacing: 10, // The spacing between items along the main axis
-                      ),
-                      itemBuilder: (context, val) {
-                        var relativeInfo = snapshots.data!.docs[val].data() as Map<String, dynamic>;
-                        String docItem = snapshots.data!.docs[val].id;
-                        String itemID = widget.docID;
-                        return Container(
-                          width: width*.2,
-                          height:height*.2,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
-                            border: Border.all(width: 1,color: Colors.grey.shade400,),
-                            borderRadius: BorderRadius.all(Radius.circular(20)),
-                          ),
-                          child: Column(
-                            // mainAxisAlignment: MainAxisAlignment.center,
-                            // crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SizedBox(height: 15,),
-                              Text(
-                                relativeInfo['Name: '],
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    color: Colors.brown.shade900,
-                                    fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                    ),
+            width: width*.7,
+            child: StreamBuilder<QuerySnapshot>(
+              stream: FirebaseFirestore.instance.collection('Guests').doc(widget.docID).collection('Relatives').snapshots(),
+              builder: (context, snapshots){
+                return (snapshots.connectionState == ConnectionState.waiting)
+                    ? Center(
+                  child: CircularProgressIndicator(),
+                ) : GridView.builder(
+                    shrinkWrap: true,
+                    primary: false,
+                    itemCount: snapshots.data!.docs.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount( // The grid delegate
+                      mainAxisExtent: height*.6,
+                      crossAxisCount: 3, // The number of items per row
+                      crossAxisSpacing: width*.03, // The spacing between items along the cross axis
+                      mainAxisSpacing: 10, // The spacing between items along the main axis
+                    ),
+                    itemBuilder: (context, val) {
+                      var relativeInfo = snapshots.data!.docs[val].data() as Map<String, dynamic>;
+                      String docItem = snapshots.data!.docs[val].id;
+                      String itemID = widget.docID;
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          border: Border.all(width: 1,color: Colors.grey.shade400,),
+                          borderRadius: BorderRadius.all(Radius.circular(20)),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width:width*.2,
+                              child: CircleAvatar(
+                                child: Image.asset('images/male.jpg'),
+                                minRadius: 50,
+                                maxRadius: 70,
                               ),
-                              SizedBox(height: 15,),
-                              Text(
-                                relativeInfo['Relation: '],
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    color: Colors.brown.shade900,
-                                    fontSize: 16,
-                                    ),
-                              ),
-                              SizedBox(height: 15,),
-                              Text(
-                                relativeInfo['Contacts: '],
-                                style: TextStyle(
-                                    color: Colors.brown.shade900,
-                                    fontSize: 16,
-                                    ),
-                              ),
-                              Row(
-                                children: [
-                                  IconButton(
-                                      onPressed: () {
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                            EditThisRelative(theirRelative: relativeInfo, DocItem:docItem, ItemId: itemID)));
-                                      },
-                                      icon: Icon(
-                                          Icons.edit
-                                      )
+                            ),
+                            SizedBox(height: 15,),
+                            Text(
+                              relativeInfo['Name: '],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: Colors.brown.shade900,
+                                  fontSize: 16,
+                                fontWeight: FontWeight.bold,
                                   ),
-                                  SizedBox(width: 10,),
-                                  IconButton(
-                                      onPressed: () async{
-                                        await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).collection('Relatives')
-                                            .doc(docItem).delete();
-
-                                        //Undo the deletion
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(
-                                              content: Text('${relativeInfo['Name: ']} is deleted',
-                                                style: TextStyle(
-                                                  color: Colors.red[100],
-                                                ),),
-                                              action: SnackBarAction(
-                                                label: 'Undo',
-                                                onPressed: () async {
-                                                  try{
-                                                    await FirebaseFirestore.instance.collection('Guests').doc(widget.docID)
-                                                        .collection('Relatives').doc(docItem).set(relativeInfo);
-                                                  } catch (e){
-                                                    print(e);
-                                                  }
-
-                                                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                                },
-                                              ),
-                                            )
-                                        );
-                                      },
-                                      icon: Icon(
-                                          Icons.delete
-                                      )
+                            ),
+                            SizedBox(height: 15,),
+                            Text(
+                              relativeInfo['Relation: '],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: Colors.brown.shade900,
+                                  fontSize: 16,
                                   ),
-                                ],
-                              )
-                            ],
-                          ),
-                        );
-                      }
-                  );
-                },
-              ),
+                            ),
+                            SizedBox(height: 15,),
+                            Text(
+                              relativeInfo['Contacts: '],
+                              style: TextStyle(
+                                  color: Colors.brown.shade900,
+                                  fontSize: 16,
+                                  ),
+                            ),
+                            SizedBox(height: 15,),
+                            Text(
+                              'National Number',
+                              style: TextStyle(
+                                color: Colors.brown.shade900,
+                                fontSize: 16,
+                              ),
+                            ),
+                            Row(
+                              mainAxisAlignment:MainAxisAlignment.center,
+                              children: [
+                                IconButton(
+                                    onPressed: () {
+                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                          EditThisRelative(theirRelative: relativeInfo, DocItem:docItem, ItemId: itemID)));
+                                    },
+                                    icon: Icon(
+                                        Icons.edit
+                                    )
+                                ),
+                                SizedBox(width: 10,),
+                                IconButton(
+                                    onPressed: () async{
+                                      await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).collection('Relatives')
+                                          .doc(docItem).delete();
+
+                                      //Undo the deletion
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(
+                                            content: Text('${relativeInfo['Name: ']} is deleted',
+                                              style: TextStyle(
+                                                color: Colors.red[100],
+                                              ),),
+                                            action: SnackBarAction(
+                                              label: 'Undo',
+                                              onPressed: () async {
+                                                try{
+                                                  await FirebaseFirestore.instance.collection('Guests').doc(widget.docID)
+                                                      .collection('Relatives').doc(docItem).set(relativeInfo);
+                                                } catch (e){
+                                                  print(e);
+                                                }
+
+                                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                              },
+                                            ),
+                                          )
+                                      );
+                                    },
+                                    icon: Icon(
+                                        Icons.delete
+                                    )
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      );
+                    }
+                );
+              },
             ),
           ),
+          // SizedBox(width: 0.05*width,),
         ],
       ),
     );

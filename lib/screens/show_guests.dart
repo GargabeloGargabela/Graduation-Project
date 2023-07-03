@@ -402,11 +402,19 @@ class _ShowGuestsState extends State<ShowGuests> {
                                                 minFontSize: 10,
                                                 // maxFontSize: 20,
                                               ),
-                                              IconButton(
-                                                onPressed: (){Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                                    GuestDetails(guestDetails: data, docId: docItem,),),);},
-                                                icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),
-                                              )
+                                              Column(
+                                                children: [
+                                                  IconButton(
+                                                    onPressed: (){Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                                        GuestDetails(guestDetails: data, docId: docItem,),),);},
+                                                    icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),
+                                                  ),
+                                                  IconButton(
+                                                    onPressed: (){},
+                                                    icon: Icon(Icons.delete,color: Colors.green.shade800,),
+                                                  )
+                                                ],
+                                              ),
                                             ],
                                           ),
                                         ),
