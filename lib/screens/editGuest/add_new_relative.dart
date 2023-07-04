@@ -1,5 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 class NewRelative extends StatefulWidget {
 
@@ -52,7 +56,31 @@ class _NewRelativeState extends State<NewRelative> {
                       height: .3*(height-225),
                       width: .2*width,
                       child: InkWell(
-                        onTap: () async {},
+                        onTap: () async {
+                          final picker = ImagePicker();
+                          final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
+                          String name = 'Drug -${DateTime.now()}';
+                          Uint8List? bytes = await image?.readAsBytes();
+                          Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
+                          UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
+
+                          TaskSnapshot taskSnapshot = await uploadTask
+                              .whenComplete(() {
+                            print('done');
+                          })
+                              .catchError((error) => print('something went wrong'));
+                          String url = await taskSnapshot.ref.getDownloadURL();
+                          if(url.isEmpty){
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
+                          }
+                          if(url!=null){
+                            setState(() {
+                              person = url;
+                            });
+                          }else{
+
+                          }
+                        },
                       ),
                     ),
                     Column(
@@ -161,6 +189,8 @@ class _NewRelativeState extends State<NewRelative> {
                               'Name: ' : controllerRelativeName.text,
                               'Relation: ' : controllerRelativeRelationship.text,
                               'Contacts: ' : controllerRelativeContacts.text,
+                              'National ID: ': controllerRelativeNN.text,
+                              'Image: ': person
                               //National Number
                             }
                         );

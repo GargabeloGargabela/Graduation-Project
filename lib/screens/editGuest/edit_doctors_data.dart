@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
 import 'package:my_web_app/screens/editGuest/add_new_doctor.dart';
+import 'package:my_web_app/screens/guest_details.dart';
+import 'package:my_web_app/screens/editGuest/edit_relative_data.dart';
+import 'package:my_web_app/screens/editGuest/edit_drugs_data.dart';
 
 class DoctorsData extends StatefulWidget {
 
@@ -15,6 +18,7 @@ class DoctorsData extends StatefulWidget {
   State<DoctorsData> createState() => _DoctorsDataState();
 }
 
+
 class _DoctorsDataState extends State<DoctorsData> {
   @override
   Widget build(BuildContext context) {
@@ -26,6 +30,8 @@ class _DoctorsDataState extends State<DoctorsData> {
         .of(context)
         .size
         .width;
+
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Row(
@@ -42,7 +48,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                     children: [
                       IconButton(
                         onPressed: (){
-                          // Navigator.pushNamed(context, ShowGuests.id);
+                          Navigator.pop(context);
                         },
                         icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
                       ),
@@ -73,9 +79,12 @@ class _DoctorsDataState extends State<DoctorsData> {
                     width: .2*width,
                     height:40,
                     child: TextButton(
-                      onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     RelativeEdit(docID: docId)));
+                      onPressed: () async {
+                        final snapshot = await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).get();
+                        final myMap = snapshot.data() as Map<String, dynamic>;
+
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context)=> GuestDetails(guestDetails: myMap, docId: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -89,8 +98,8 @@ class _DoctorsDataState extends State<DoctorsData> {
                     height:40,
                     child: TextButton(
                       onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     RelativeEdit(docID: docId)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            RelativeEdit(docID: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -120,7 +129,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                     child: TextButton(
                       onPressed: (){
                         // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     DoctorsData(docId: docId)));
+                        //     DoctorsData(docId: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -134,8 +143,8 @@ class _DoctorsDataState extends State<DoctorsData> {
                     height:40,
                     child: TextButton(
                       onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     DrugsData(docId: docId)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            DrugsData(docId: widget.docId)));
                       },
                       child: Row(
                         children: [

@@ -410,7 +410,32 @@ class _ShowGuestsState extends State<ShowGuests> {
                                                     icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),
                                                   ),
                                                   IconButton(
-                                                    onPressed: (){},
+                                                    onPressed: () async {
+                                                      await FirebaseFirestore.instance.collection('Guests').doc(docItem).delete();
+
+                                                      ScaffoldMessenger.of(context).showSnackBar(
+                                                        SnackBar(
+                                                            content: Text(
+                                                              '${data['Name']} is deleted',
+                                                              style: TextStyle(
+                                                                color: Colors.red[100],
+                                                              ),
+                                                            ),
+                                                          action: SnackBarAction(
+                                                            label: 'Undo',
+                                                            onPressed: () async {
+                                                              try{
+                                                                await FirebaseFirestore.instance.collection('Guests').doc(docItem).set(data);
+                                                              } catch(e){
+                                                                print(e);
+                                                              }
+
+                                                              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                                            },
+                                                          ),
+                                                        )
+                                                      );
+                                                    },
                                                     icon: Icon(Icons.delete,color: Colors.green.shade800,),
                                                   )
                                                 ],

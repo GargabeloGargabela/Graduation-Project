@@ -49,11 +49,11 @@ final controllerDrugImage = TextEditingController();
 final controllerRelativeName = TextEditingController();
 final controllerRelativeRelationship = TextEditingController();
 final controllerRelativeContacts = TextEditingController();
-final controllerRelativeNNN = TextEditingController();
 final controllerDoctorName = TextEditingController();
 final controllerDoctorSpecialist = TextEditingController();
 final controllerDoctorAddress = TextEditingController();
 final controllerDoctorContacts = TextEditingController();
+final controllerRelativeNN = TextEditingController();
 //final controllerDrugDose = TextEditingController();
 
 class _AddGuestState extends State<AddGuest> {
@@ -80,6 +80,7 @@ class _AddGuestState extends State<AddGuest> {
   String imageMessage = 'Please upload the drug image';
   String initialImage = ('https://eitrawmaterials.eu/wp-content/uploads/2016/09/person-icon.png').toString();
   String imageUrl = '';
+  String relativeImage =('https://eitrawmaterials.eu/wp-content/uploads/2016/09/person-icon.png').toString();
   List drugNameList = [];
   List drugSerialNumberList = [];
   List drugImageList = [];
@@ -87,6 +88,8 @@ class _AddGuestState extends State<AddGuest> {
   List relativeNameList = [];
   List relativeRelationList = [];
   List relativeContacts = [];
+  List relativeNN = [];
+  List relativeImageList = [];
   List doctorNameList = [];
   List doctorAddressList = [];
   List doctorSpecialistList = [];
@@ -525,7 +528,7 @@ class _AddGuestState extends State<AddGuest> {
                               Column(
                                 children: [
                                   CircleAvatar(
-                                    backgroundImage: NetworkImage(initialImage),
+                                    backgroundImage: NetworkImage(relativeImage),
                                     minRadius: 40,
                                     maxRadius: 50,
                                   ),
@@ -537,7 +540,28 @@ class _AddGuestState extends State<AddGuest> {
                                         onPrimary: Colors.white,
                                         onSurface: Colors.grey,
                                       ),
-                                      onPressed: () async {},
+                                      onPressed: () async {
+                                        final picker = ImagePicker();
+                                        final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
+                                        String name = 'Image-${DateTime.now()}';
+                                        Uint8List? bytes = await image?.readAsBytes();
+                                        Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
+                                        UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
+
+                                        TaskSnapshot taskSnapshot = await uploadTask
+                                            .whenComplete(() {
+                                          print('done');
+                                        })
+                                            .catchError((error) => print('something went wrong'));
+                                        String url = await taskSnapshot.ref.getDownloadURL();
+                                        if(url.isEmpty){
+                                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Please upload an image')));
+                                        }
+                                        //drugImageList.add(url);
+                                        setState(() {
+                                          relativeImage = url;
+                                        });
+                                      },
                                       icon: Icon(Icons.cloud_upload_rounded),
                                       label: Text('upload image',
                                         style: TextStyle(
@@ -626,7 +650,7 @@ class _AddGuestState extends State<AddGuest> {
                             width: (width-110)*.5,
                             height: 50,
                             child: TextField(
-                              // controller: controllerRelativeNN,
+                              controller: controllerRelativeNN,
                               decoration: InputDecoration(
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.only(
@@ -708,10 +732,16 @@ class _AddGuestState extends State<AddGuest> {
                                     relativeNameList.add(controllerRelativeName.text);
                                     relativeRelationList.add(controllerRelativeRelationship.text);
                                     relativeContacts.add(controllerRelativeContacts.text);
+                                    relativeNN.add(controllerRelativeNN.text);
+                                    relativeImageList.add(relativeImage);
 
                                     controllerRelativeName.clear();
                                     controllerRelativeRelationship.clear();
                                     controllerRelativeContacts.clear();
+                                    controllerRelativeNN.clear();
+                                    setState(() {
+                                      relativeImage =('https://eitrawmaterials.eu/wp-content/uploads/2016/09/person-icon.png').toString();
+                                    });
                                   },
                                   child: Text(
                                     'add',
@@ -883,7 +913,7 @@ class _AddGuestState extends State<AddGuest> {
                                   onPressed: () async {
                                     final picker = ImagePicker();
                                     final PickedFile? image = await picker.getImage(source: ImageSource.gallery);
-                                    String name = Uuid().v1();
+                                    String name = 'Image-${DateTime.now()}';
                                     Uint8List? bytes = await image?.readAsBytes();
                                     Reference ref = FirebaseStorage.instance.ref().child('${name}.png');
                                     UploadTask uploadTask = ref.putData(bytes!, SettableMetadata(contentType: 'image/png'));
@@ -1186,6 +1216,8 @@ class _AddGuestState extends State<AddGuest> {
                                     'Name: ' : relativeNameList[no],
                                     'Relation: ' : relativeRelationList[no],
                                     'Contacts: ' : relativeContacts[no],
+                                    'National ID: ': relativeNN[no],
+                                    'Image: ': relativeImageList[no]
                                   }
                               );
                             }
@@ -1301,6 +1333,8 @@ class _AddGuestState extends State<AddGuest> {
                             relativeNameList = [];
                             relativeContacts = [];
                             relativeRelationList = [];
+                            relativeNN =[];
+                            relativeImageList = [];
                             doctorContactList = [];
                             doctorAddressList = [];
                             doctorSpecialistList = [];

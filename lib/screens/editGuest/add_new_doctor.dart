@@ -156,10 +156,18 @@ class _NewDoctorState extends State<NewDoctor> {
                             if(doctorExist.docs.isNotEmpty){
                               final docID = doctorExist.docs.first.id;
                               print('This doctor exists in $docID');
+
+                              DocumentSnapshot  guestName = await FirebaseFirestore.instance.collection('Guests').doc(widget.ItemId)
+                                  .get();
                               try{
                                 await FirebaseFirestore.instance.collection('Doctors').doc(docID).set({
                                   'No. of doctor users': FieldValue.increment(1)
-                                }, SetOptions(merge: true));
+                                }, SetOptions(merge: true)
+                                );
+                                await FirebaseFirestore.instance.collection('Doctors').doc(docID)
+                                    .collection('Followers').add({
+                                  'Guest Name': guestName.get('Name'),
+                                });
                               }catch(e){
                                 print(e);
                               }
@@ -167,6 +175,8 @@ class _NewDoctorState extends State<NewDoctor> {
 
                             } else {
                               print('this doctor is new');
+                              DocumentSnapshot  guestName = await FirebaseFirestore.instance.collection('Guests').doc(widget.ItemId)
+                                  .get();
                               await FirebaseFirestore.instance.collection('Doctors').add(
                                   {
                                     'Name: ': controllerDoctorName.text,
@@ -175,7 +185,11 @@ class _NewDoctorState extends State<NewDoctor> {
                                     'Contacts: ': controllerDoctorContacts.text,
                                     'No. of doctor users': 1
                                   }
-                              );
+                              ).then((value) async {
+                                await FirebaseFirestore.instance.collection('Doctors').doc(value.id).collection('Followers').add({
+                                  'Guest Name': guestName.get('Name'),
+                                });
+                              });
                             }
                             Navigator.pop(context);
                           }catch(e){

@@ -3,6 +3,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_relative.dart';
 import 'package:my_web_app/screens/editGuest/add_new_relative.dart';
+import 'package:my_web_app/screens/guest_details.dart';
+import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
+import 'package:my_web_app/screens/editGuest/edit_drugs_data.dart';
 
 class RelativeEdit extends StatefulWidget {
 
@@ -47,7 +50,7 @@ class _RelativeEditState extends State<RelativeEdit> {
                     children: [
                       IconButton(
                         onPressed: (){
-                          // Navigator.pushNamed(context, ShowGuests.id);
+                          Navigator.pop(context);
                         },
                         icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
                       ),
@@ -78,9 +81,11 @@ class _RelativeEditState extends State<RelativeEdit> {
                     width: .2*width,
                     height:40,
                     child: TextButton(
-                      onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     RelativeEdit(docID: docId)));
+                      onPressed: () async {
+                        final snapshot = await FirebaseFirestore.instance.collection('Guests').doc(widget.docID).get();
+                        final myMap = snapshot.data() as Map<String, dynamic>;
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context)=> GuestDetails(guestDetails: myMap, docId: widget.docID)));
                       },
                       child: Row(
                         children: [
@@ -124,8 +129,8 @@ class _RelativeEditState extends State<RelativeEdit> {
                     height:40,
                     child: TextButton(
                       onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     DoctorsData(docId: docId)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            DoctorsData(docId: widget.docID)));
                       },
                       child: Row(
                         children: [
@@ -139,8 +144,8 @@ class _RelativeEditState extends State<RelativeEdit> {
                     height:40,
                     child: TextButton(
                       onPressed: (){
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                        //     DrugsData(docId: docId)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                            DrugsData(docId: widget.docID)));
                       },
                       child: Row(
                         children: [
@@ -186,7 +191,7 @@ class _RelativeEditState extends State<RelativeEdit> {
                             SizedBox(
                               width:width*.2,
                               child: CircleAvatar(
-                                child: Image.asset('images/male.jpg'),
+                                child: Image.network(relativeInfo['Image: ']),
                                 minRadius: 50,
                                 maxRadius: 70,
                               ),
@@ -222,7 +227,7 @@ class _RelativeEditState extends State<RelativeEdit> {
                             ),
                             SizedBox(height: 15,),
                             Text(
-                              'National Number',
+                              relativeInfo['National ID: '],
                               style: TextStyle(
                                 color: Colors.brown.shade900,
                                 fontSize: 16,

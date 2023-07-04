@@ -370,7 +370,39 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                                     },
                                                     icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,),alignment: Alignment.bottomLeft,),
                                                   IconButton(
-                                                      onPressed: (){},
+                                                      onPressed: () async{
+                                                        if(users == 1){
+                                                          await FirebaseFirestore.instance.collection('Drugs').doc(docItem).delete();
+                                                        } else{
+                                                          await FirebaseFirestore.instance.collection('Drugs').doc(docItem).set({
+                                                            'No. of drug users': FieldValue.increment(-1)
+                                                          }, SetOptions(merge: true));
+                                                        }
+
+                                                        ScaffoldMessenger.of(context).showSnackBar(
+                                                          SnackBar(
+                                                              content: Text(
+                                                                '${data['Drug Name']} is deleted',
+                                                                style: TextStyle(
+                                                                  color: Colors.red[100],
+                                                                ),
+                                                              ),
+                                                            action: SnackBarAction(
+                                                              label: 'Undo',
+                                                              onPressed: () async {
+                                                                if(users > 1){
+                                                                  await FirebaseFirestore.instance.collection('Drugs').doc(docItem).set({
+                                                                    'No. of drug users': FieldValue.increment(1)
+                                                                  }, SetOptions(merge: true));
+                                                                } else {
+                                                                  await FirebaseFirestore.instance.collection('Drugs').doc(docItem).set(data);
+                                                                }
+                                                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                                              },
+                                                            ),
+                                                          )
+                                                        );
+                                                      },
                                                       icon: Icon(Icons.delete,color: Colors.green.shade800,)),
                                                 ],
                                               ),

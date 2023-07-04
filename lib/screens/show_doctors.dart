@@ -421,7 +421,38 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                             EditThisDoctor(thisDoctor: data, DocItem: docItem)));
                                                       }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
                                                   IconButton(
-                                                      onPressed: (){},
+                                                      onPressed: () async{
+                                                        if(users == 1){
+                                                          await FirebaseFirestore.instance.collection('Doctors').doc(docItem).delete();
+                                                        } else{
+                                                          await FirebaseFirestore.instance.collection('Doctors').doc(docItem).set({
+                                                            'No. of doctor users': FieldValue.increment(-1)
+                                                          }, SetOptions(merge: true));
+                                                        }
+
+                                                        ScaffoldMessenger.of(context).showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              '${data['Name: ']} is deleted',
+                                                              style: TextStyle(
+                                                                color: Colors.red[100],
+                                                              ),
+                                                            ),
+                                                            action: SnackBarAction(
+                                                              label: 'Undo',
+                                                              onPressed: () async {
+                                                                if(users > 1){
+                                                                  await FirebaseFirestore.instance.collection('Doctors').doc(docItem).set({
+                                                                    'No. of doctor users': FieldValue.increment(1)
+                                                                  }, SetOptions(merge: true));
+                                                                } else{
+                                                                  await FirebaseFirestore.instance.collection('Doctors').doc(docItem).set(data);
+                                                                }
+                                                              },
+                                                            ),
+                                                          )
+                                                        );
+                                                      },
                                                       icon: Icon(Icons.delete,color: Colors.green.shade800,)),
                                                 ],
                                               ),
