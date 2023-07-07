@@ -1,8 +1,12 @@
+import 'dart:html';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:my_web_app/screens/sign_in_screen.dart';
 import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/about_us_screen.dart';
 import 'package:my_web_app/screens/contact_us_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ContactUsPage extends StatefulWidget {
   static String id = 'contact_us_screen';
@@ -13,11 +17,34 @@ class ContactUsPage extends StatefulWidget {
   State<ContactUsPage> createState() => _ContactUsPageState();
 }
 
+final nameController = TextEditingController();
+final phoneController = TextEditingController();
+final emailController = TextEditingController();
+final messageController = TextEditingController();
+
 class _ContactUsPageState extends State<ContactUsPage> {
-  late String name;
-  late String email;
-  late String phone;
-  late String message;
+  final String name = '';
+  final String email = '';
+  final String phone = '';
+  final String message = '';
+  final String time = DateTime.now().toString();
+
+  void sendEmail(String email) async {
+    final Uri params = Uri(
+      scheme: 'mailto',
+      path: 'ggargabela@gmail.com',
+      query: email,
+    );
+
+    final String url = params.toString();
+
+    if (await canLaunch(url)){
+      await launch(url);
+    }else{
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double height = MediaQuery.of(context).size.height;
@@ -219,10 +246,8 @@ class _ContactUsPageState extends State<ContactUsPage> {
                           ),
                           child: TextFormField(
                             textAlign: TextAlign.start,
+                            controller: nameController,
                             keyboardType: TextInputType.text,
-                            onChanged: (value) {
-                              name = value;
-                            },
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               labelText: 'Name',
@@ -267,10 +292,8 @@ class _ContactUsPageState extends State<ContactUsPage> {
                         ),
                         child: TextFormField(
                           textAlign: TextAlign.start,
-                          keyboardType: TextInputType.text,
-                          onChanged: (value) {
-                            email = value;
-                          },
+                          keyboardType: TextInputType.emailAddress,
+                          controller: emailController,
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             labelText: 'Email',
@@ -315,9 +338,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                         child: TextFormField(
                           textAlign: TextAlign.start,
                           keyboardType: TextInputType.text,
-                          onChanged: (value) {
-                            phone = value;
-                          },
+                          controller: phoneController,
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             labelText: 'Phone Number',
@@ -363,9 +384,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                           maxLines: 7,
                           textAlign: TextAlign.start,
                           keyboardType: TextInputType.text,
-                          onChanged: (value) {
-                            message = value;
-                          },
+                          controller: messageController,
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             labelText: 'Message',
@@ -410,8 +429,78 @@ class _ContactUsPageState extends State<ContactUsPage> {
                         onSurface: Colors.grey[600],
                       ),
                       // Within the `FirstRoute` widget
-                      onPressed: () {
-                        Navigator.pushNamed(context, ContactUsPage.id);
+                      onPressed: () async {
+                        if(nameController.text.isEmpty){
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(
+                                    'the name is empty, please enter your name',
+                                    style: TextStyle(
+                                      color: Colors.red
+                                    ),
+                                  ),
+                                );
+                              }
+                          );
+                        } else if(emailController.text.isEmpty){
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(
+                                    'the email is empty, please enter your email',
+                                    style: TextStyle(
+                                        color: Colors.red
+                                    ),
+                                  ),
+                                );
+                              }
+                          );
+                        } else if(phoneController.text.isEmpty){
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(
+                                    'the email is empty, please enter your email',
+                                    style: TextStyle(
+                                        color: Colors.red
+                                    ),
+                                  ),
+                                );
+                              }
+                          );
+                        } else if(messageController.text.isEmpty){
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(
+                                    'the message is empty, please enter your message',
+                                    style: TextStyle(
+                                        color: Colors.red
+                                    ),
+                                  ),
+                                );
+                              }
+                          );
+                        } else {
+                          await FirebaseFirestore.instance.collection('Messages').doc(time).set({
+                            'Name': nameController.text,
+                            'E-mail': emailController.text,
+                            'Phone': phoneController.text,
+                            'Message': messageController.text
+                          }, SetOptions(merge: true));
+                          // Navigator.pushNamed(context, ContactUsPage.id);
+                          sendEmail(messageController.text);
+
+                          nameController.clear();
+                          emailController.clear();
+                          phoneController.clear();
+                          messageController.clear();
+                        }
                       },
                       child: Text(
                         'Submit',
