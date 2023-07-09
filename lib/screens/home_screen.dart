@@ -234,7 +234,7 @@ class _HomePageState extends State<HomePage>
             children: [
               TextButton(
                 onPressed: () {},
-                child: Text(
+                child: const Text(
                   'Home',
                   style: TextStyle(
                     color: Colors.green,
@@ -245,14 +245,14 @@ class _HomePageState extends State<HomePage>
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: 10.0,
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, AboutUsPage.id);
                 },
-                child: Text(
+                child: const Text(
                   'About us',
                   style: TextStyle(
                     color: Colors.green,
@@ -260,14 +260,14 @@ class _HomePageState extends State<HomePage>
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: 10.0,
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, ContactUsPage.id);
                 },
-                child: Text(
+                child: const Text(
                   'Contact Us',
                   style: TextStyle(
                     color: Colors.green,
@@ -275,7 +275,7 @@ class _HomePageState extends State<HomePage>
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: 10.0,
               ),
             ],
@@ -287,7 +287,7 @@ class _HomePageState extends State<HomePage>
                     onPressed: () {
                       Navigator.pushNamed(context, SignUpPage.id);
                     },
-                    child: Text(
+                    child: const Text(
                       'SignUP',
                       style: TextStyle(
                         color: Colors.green,
@@ -316,7 +316,7 @@ class _HomePageState extends State<HomePage>
                     height: .6*height,
                     child: Column(
                       children: [
-                        SizedBox(height: 100,),
+                        const SizedBox(height: 100,),
                         Text('WHY CURA',
                           style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
                         const Divider(
@@ -332,7 +332,7 @@ class _HomePageState extends State<HomePage>
                               style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
                           ),
                         ),
-                        SizedBox(height: 15,),
+                        const SizedBox(height: 15,),
                         Padding(
                           padding: const EdgeInsets.only(left:40.0),
                           child: Text(
@@ -421,7 +421,7 @@ class _HomePageState extends State<HomePage>
                       height: .8*height,
                       child: Column(
                         children: [
-                          SizedBox(height: 50,),
+                          const SizedBox(height: 50,),
                           Text('Our Monitoring Vest',
                             style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
                           const Divider(
@@ -444,6 +444,107 @@ class _HomePageState extends State<HomePage>
                   ],
                 ),
                 SizedBox(height:height*.1,),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'The Benefits',
+                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
+                    ),
+                    SizedBox(
+                      width: width*.3,
+                      child: const Divider(
+                        height: 40,
+                        thickness: 5,
+                        indent: 10,
+                        endIndent: 0,
+                        color: Colors.green,
+                      ),
+                    ),
+                    SizedBox(
+                      width: width*.7,
+                      child: Text('Vital signs monitoring is crucial for living a long and healthy life. Vital signs give us a glimpse into our overall well-being and signal early signs of any health issues',
+                          style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                      ),
+                    ),
+                    SizedBox(height:height*.1),
+                    SizedBox(
+                      width:width*.9,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width:width*.2,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Convenience',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                ),
+                                const SizedBox(height:10,),
+                                Text(
+                                  'You can monitor your vital signs anytime and anywhere using a vest or smart watch. No need to visit a clinic or use bulky equipment.',
+                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width:width*.2,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Accuracy',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                ),
+                                const SizedBox(height:10,),
+                                Text(
+                                  'Our products use smart sensors that measure your vital signs with precision and reliability. You can trust our data and insights to reflect your true health condition.',
+                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width:width*.2,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Prevention',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                ),
+                                const SizedBox(height:10,),
+                                Text(
+                                  'Our service can help you detect symptom-less medical problems, such as high blood pressure, low oxygen saturation, or irregular heart rhythm. You can also prevent a misdiagnosis by having accurate and consistent data to share with your doctor.',
+                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            width:width*.2,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Improvement',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                ),
+                                const SizedBox(height:10,),
+                                Text(
+                                  'Our service can help you improve your performance, manage your stress, and track your sleep. You can also set alerts and goals, and view historical reports and trends to see your progress over time.',
+                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                          ),
+                          
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height:height*.1,),
                 Container(
                   width: width,
                   height: height*.2,
@@ -455,17 +556,17 @@ class _HomePageState extends State<HomePage>
                         width:40,
                         child: Image.asset('images/facebook.png'),
                       ),
-                      SizedBox(width: 50,),
+                      const SizedBox(width: 50,),
                       SizedBox(
                         width:40,
                         child: Image.asset('images/whatsapp.png'),
                       ),
-                      SizedBox(width: 50,),
+                      const SizedBox(width: 50,),
                       SizedBox(
                         width:40,
                         child: Image.asset('images/gmail.png'),
                       ),
-                      SizedBox(width: 50,),
+                      const SizedBox(width: 50,),
                       SizedBox(
                           width:40,
                         child: Image.asset('images/telephone.png'),
@@ -750,7 +851,7 @@ class _HomePageState extends State<HomePage>
   buildIndicator() => AnimatedSmoothIndicator(
     activeIndex: activeIndex,
     count: items.length,
-    effect: JumpingDotEffect(
+    effect: const JumpingDotEffect(
         dotColor: Colors.black,
         dotHeight: 15,
         dotWidth: 15,

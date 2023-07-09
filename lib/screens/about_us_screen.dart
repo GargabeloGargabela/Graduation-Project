@@ -234,6 +234,141 @@ class _AboutUsPageState extends State<AboutUsPage> {
                   ],
                 ),
                 SizedBox(height:height*.1),
+                Column(
+                  children: [
+                    Text('Our Values',
+                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
+                    SizedBox(
+                      width:width*.3,
+                      child: const Divider(
+                        height: 40,
+                        thickness: 5,
+                        indent: 10,
+                        endIndent: 0,
+                        color: Colors.green,
+                      ),
+                    ),
+                    SizedBox(
+                      width: width*.8,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left:40.0),
+                        child: Text('At CURA, we are guided by our core values that shape our culture and our service. Our values are:',
+                            style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                        ),
+                      ),
+                    ),
+                    SizedBox(height:20,),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: width*.2,
+                          child: Column(
+                            children: [
+                              Text(
+                                  'Empathy',
+                                style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                              ),
+                              const SizedBox(height:10,),
+                              Text(
+                                'We care about our customers and their well-being. We listen to their feedback and provide them with data and insights that can help them improve their health and happiness.',
+                                style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width:width*.03),
+                        SizedBox(
+                          width: width*.2,
+                          child: Column(
+                            children: [
+                              Text(
+                                'Integrity',
+                                style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                              ),
+                              const SizedBox(height:10,),
+                              Text(
+                          'We are honest, transparent, and ethical in everything we do. We respect our customers\' privacy and security and follow the best practices in data protection and management.',
+                                style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width:width*.03),
+                        SizedBox(
+                          width: width*.2,
+                          child: Column(
+                            children: [
+                              Text(
+                                'Impact',
+                                style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                              ),
+                              const SizedBox(height:10,),
+                              Text(
+                                'We aim to create a positive impact on the world by promoting health awareness and innovation. We also contribute to the advancement of health research and science by providing rich and reliable data.',
+                                style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height:20,),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: width*.2,
+                          child: Column(
+                            children: [
+                              Text(
+                                'Innovation',
+                                style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                              ),
+                              const SizedBox(height:10,),
+                              Text(
+                                'We are always looking for new and better ways to create wearable technology that can monitor vital signs with ease and accuracy.',
+                                style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width:width*.03),
+                        SizedBox(
+                          width: width*.2,
+                          child: Column(
+                            children: [
+                              Text(
+                                'Quality',
+                                style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                              ),
+                              const SizedBox(height:10,),
+                              Text(
+                                'We are committed to delivering high-quality products, features, and services that meet or exceed our customers\' needs and expectations.',
+                                style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height:20,),
+                    SizedBox(
+                      width: width*.8,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left:40.0),
+                        child: Text(
+                          'These values are not just words on a page. They are the principles that drive our actions and decisions every day. They are what make us CURA.',
+                            style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                        ),
+                      ),
+                    )
+
+                  ],
+                ),
+                SizedBox(height:height*.1),
                 Container(
                   width: width,
                   height: height*.2,
