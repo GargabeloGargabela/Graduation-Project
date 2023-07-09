@@ -10,6 +10,43 @@ import 'package:my_web_app/screens/drug_screen.dart';
 import 'package:my_web_app/screens/show_doctors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:my_web_app/screens/home_screen.dart';
+
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+String name = ""; //user's response will be assigned to this variable
+int steps = 0 ;
+int heart = 0 ;//will be displayed on the screen once we get the data from the server
+int saturation = 0 ;
+double saturation1 = 100.0;
+double temp = 0 ;
+double steps1 = 0.0;
+double steps0 = 52000.0;
+double heart1 = 0.0;
+double heart0 = 100.0;
+double temp0 = 40.0;
+double temp1 = 37.5;
+List<double> data = [10.0,20.0,30.0,40];
+Future<dynamic> function () async {
+  final url = Uri.parse("http://127.0.0.1:5000/name");
+  //getting data from the python server script and assigning it to response
+  final response = await http.get(url);
+  steps= json.decode(response.body)['response']['StepsAPI'];
+  steps1 = steps.toDouble();
+  heart = json.decode(response.body)['response']['HRHW'];
+  heart1 = heart.toDouble();
+  saturation = json.decode(response.body)['response']['SPO2HW'];
+  saturation1 = saturation.toDouble();
+  temp = json.decode(response.body)['response']['TempHW'];
+  temp1 = temp.toDouble();
+  // double newData = temp1;
+  // data.add(temp1);
+  // FirstPage myChart = FirstPage.of(context); // Get the instance of MyChart
+  // myChart.updateData(newData);
+  print('here');
+  return [temp1,heart1,steps1,saturation1];
+}
+
+
 class ShowGuests extends StatefulWidget {
 
   static String id = 'show_guests_screen';
@@ -42,6 +79,14 @@ class _ShowGuestsState extends State<ShowGuests> {
   signOut() async {
     await _auth.signOut();
     Navigator.pushNamed(context, HomePage.id);
+  }
+  initState(){
+    super.initState();
+    setState(() {
+      print('hh');
+      function();
+      // updateData(temp1);
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -178,6 +223,21 @@ class _ShowGuestsState extends State<ShowGuests> {
             color: Colors.white,
             child: Column(
               children: [
+                // TextButton(
+                //   onPressed: () async {
+                //     function();
+                //     setState(() {
+                //       print(temp);
+                //       print(saturation);
+                //       print(steps);
+                //       print(heart);
+                //     });
+                //
+                //   },
+                //   child: Text('GET'),
+                //   // style: ButtonStyle(backgroundColor: Color(0xFFE3F2FD)),
+                // ),
+                // displays the data on the screen
                 Container(
                   alignment: Alignment.centerLeft,
                   height:60,
@@ -366,7 +426,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                                         SizedBox(
                                           width: .18*width*.7,
                                           child: AutoSizeText(
-                                            sensors['Temp'],
+                                            temp.toString(),
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
@@ -381,7 +441,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                                         SizedBox(
                                           width: .18*width*.7,
                                           child: AutoSizeText(
-                                            sensors['heart rate'],
+                                            heart.toString(),
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
@@ -506,7 +566,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                                     SizedBox(
                                       width: .18*width*.7,
                                       child: AutoSizeText(
-                                        sensors['Temp'],
+                                        steps.toString(),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -521,7 +581,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                                     SizedBox(
                                       width: .18*width*.7,
                                       child: AutoSizeText(
-                                        sensors['heart rate'],
+                                        heart.toString(),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
