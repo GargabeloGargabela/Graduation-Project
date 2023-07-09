@@ -81,7 +81,7 @@ class WebApp extends StatelessWidget {
         NewDrug.id: (context) => NewDrug(ItemId: ''),
         DrugsData.id: (context) => DrugsData(docId: ''),
         UserPage.id: (context) => UserPage(theDocID: '', theGuestData: { },),
-        FirstPage.id:(context)=> FirstPage(),
+        FirstPage.id:(context)=> FirstPage(docID: '',),
         NewDoctor.id:(context)=>NewDoctor(ItemId: ''),
         EditThisDoctor.id:(context)=>EditThisDoctor(thisDoctor: { }, DocItem: '', ItemId: ''),
         DoctorsData.id:(context) =>DoctorsData(docId: '')
