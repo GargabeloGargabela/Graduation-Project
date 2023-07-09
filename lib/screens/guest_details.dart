@@ -7,20 +7,21 @@ import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
 import 'package:my_web_app/screens/show_guests.dart';
 import 'package:intl/intl.dart';
 
-class GuestDetails extends StatelessWidget {
-
+class GuestDetails extends StatefulWidget {
   static String id = 'guests_details';
 
   const GuestDetails({Key? key, required this.guestDetails, required this.docId}) : super(key: key);
 
   final Map<String, dynamic> guestDetails;
   final String docId;
-  //final Map drugs;
-
 
   @override
-  Widget build(BuildContext context) {
+  State<GuestDetails> createState() => _GuestDetailsState();
+}
 
+class _GuestDetailsState extends State<GuestDetails> {
+  @override
+  Widget build(BuildContext context) {
     double height = MediaQuery
         .of(context)
         .size
@@ -31,7 +32,7 @@ class GuestDetails extends StatelessWidget {
         .width;
 
     DateTime today = DateTime.now();
-    String guestBirthDate = guestDetails['Age'];
+    String guestBirthDate = widget.guestDetails['Age'];
     DateTime birthDate = DateFormat('yyyy-MM-dd').parse(guestBirthDate);
     int guestAge = today.year - birthDate.year;
 
@@ -55,8 +56,8 @@ class GuestDetails extends StatelessWidget {
                         icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
                       ),
                       SizedBox(
-                        width: width * .05,
-                        child: Image.asset('images/OIG.png')
+                          width: width * .05,
+                          child: Image.asset('images/OIG.png')
                       ),
                       Text(
                         'CURA',
@@ -75,7 +76,7 @@ class GuestDetails extends StatelessWidget {
                   width: .2*width,
                   height: height*.3,
                   color:Colors.green.shade200,
-                  child: Text('${guestDetails['Name']}\'s Information',style: TextStyle(color: Colors.white,fontSize: 25,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic),),
+                  child: Text('${widget.guestDetails['Name']}\'s Information',style: TextStyle(color: Colors.white,fontSize: 25,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic),),
                 ),
                 SizedBox(
                     width: .2*width,
@@ -83,7 +84,7 @@ class GuestDetails extends StatelessWidget {
                     child: TextButton(
                       onPressed: (){
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                            RelativeEdit(docID: docId)));
+                            RelativeEdit(docID: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -98,7 +99,7 @@ class GuestDetails extends StatelessWidget {
                     child: TextButton(
                       onPressed: (){
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                            DoctorsData(docId: docId)));
+                            DoctorsData(docId: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -113,7 +114,7 @@ class GuestDetails extends StatelessWidget {
                     child: TextButton(
                       onPressed: (){
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                            DrugsData(docId: docId)));
+                            DrugsData(docId: widget.docId)));
                       },
                       child: Row(
                         children: [
@@ -140,7 +141,7 @@ class GuestDetails extends StatelessWidget {
                             Container(
                               height: height*.4,
                               child: CircleAvatar(
-                                backgroundImage: NetworkImage(guestDetails['Image']),
+                                backgroundImage: NetworkImage(widget.guestDetails['Image']),
                                 minRadius: 80,
                                 maxRadius: 100,),
                             ),
@@ -161,7 +162,7 @@ class GuestDetails extends StatelessWidget {
                                   ),
                                   SizedBox(height:5,),
                                   Text(
-                                    guestDetails['Name'],
+                                    widget.guestDetails['Name'],
                                     style: TextStyle(
                                       color: Colors.brown.shade900,
                                       fontSize: 23,
@@ -172,7 +173,7 @@ class GuestDetails extends StatelessWidget {
                                   ElevatedButton(
                                     onPressed: () {
                                       Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                          PersonalEdit(personalData: guestDetails, docID: docId)));
+                                          PersonalEdit(personalData: widget.guestDetails, docID: widget.docId)));
                                     },
                                     child: Text('Edit',style: TextStyle(color: Colors.brown.shade50),),
                                     style: ElevatedButton.styleFrom(
@@ -205,7 +206,7 @@ class GuestDetails extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  guestDetails['Gender'],
+                                  widget.guestDetails['Gender'],
                                   style: TextStyle(
                                       color: Colors.green.shade700,
                                       fontSize: 14,
@@ -244,7 +245,7 @@ class GuestDetails extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  guestDetails['Room number'],
+                                  widget.guestDetails['Room number'],
                                   style: TextStyle(
                                       color: Colors.green.shade700,
                                       fontSize: 14,
@@ -289,3 +290,287 @@ class GuestDetails extends StatelessWidget {
     );
   }
 }
+
+
+// class GuestDetails extends StatelessWidget {
+//
+//   static String id = 'guests_details';
+//
+//   const GuestDetails({Key? key, required this.guestDetails, required this.docId}) : super(key: key);
+//
+//   final Map<String, dynamic> guestDetails;
+//   final String docId;
+//   //final Map drugs;
+//
+//
+//   @override
+//   Widget build(BuildContext context) {
+//
+//     double height = MediaQuery
+//         .of(context)
+//         .size
+//         .height;
+//     double width = MediaQuery
+//         .of(context)
+//         .size
+//         .width;
+//
+//     DateTime today = DateTime.now();
+//     String guestBirthDate = guestDetails['Age'];
+//     DateTime birthDate = DateFormat('yyyy-MM-dd').parse(guestBirthDate);
+//     int guestAge = today.year - birthDate.year;
+//
+//     return Scaffold(
+//       body: Row(
+//         children: [
+//           Container(
+//             width: .2*width,
+//             color: Colors.white,
+//             child: Column(
+//               children: [
+//                 Container(
+//                   color: Colors.white,
+//                   width: width*.2,
+//                   child: Row(
+//                     children: [
+//                       IconButton(
+//                         onPressed: (){
+//                           Navigator.pushNamed(context, ShowGuests.id);
+//                         },
+//                         icon: Icon(Icons.arrow_back,color: Colors.green.shade900,),
+//                       ),
+//                       SizedBox(
+//                         width: width * .05,
+//                         child: Image.asset('images/OIG.png')
+//                       ),
+//                       Text(
+//                         'CURA',
+//                         style: TextStyle(
+//                           color: Colors.green.shade900,
+//                           fontSize: 18,
+//                           fontWeight: FontWeight.bold,
+//                           fontStyle: FontStyle.italic,
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//                 Container(
+//                   alignment: Alignment.bottomCenter,
+//                   width: .2*width,
+//                   height: height*.3,
+//                   color:Colors.green.shade200,
+//                   child: Text('${guestDetails['Name']}\'s Information',style: TextStyle(color: Colors.white,fontSize: 25,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic),),
+//                 ),
+//                 SizedBox(
+//                     width: .2*width,
+//                     height:40,
+//                     child: TextButton(
+//                       onPressed: (){
+//                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+//                             RelativeEdit(docID: docId)));
+//                       },
+//                       child: Row(
+//                         children: [
+//                           Icon(Icons.person_pin,color: Colors.green.shade800,),
+//                           Text('Relative',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+//                         ],
+//                       ),)),
+//                 SizedBox(height:10.0,),
+//                 SizedBox(
+//                     width: .2*width,
+//                     height:40,
+//                     child: TextButton(
+//                       onPressed: (){
+//                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+//                             DoctorsData(docId: docId)));
+//                       },
+//                       child: Row(
+//                         children: [
+//                           Icon(Icons.medical_information_outlined,color: Colors.green.shade800,),
+//                           Text('Doctors',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+//                         ],
+//                       ),)),
+//                 SizedBox(height:10.0,),
+//                 SizedBox(
+//                     width: .2*width,
+//                     height:40,
+//                     child: TextButton(
+//                       onPressed: (){
+//                         Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+//                             DrugsData(docId: docId)));
+//                       },
+//                       child: Row(
+//                         children: [
+//                           Icon(Icons.medication_outlined,color: Colors.green.shade800,),
+//                           Text('Drugs',style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold,fontSize: 20,),),
+//                         ],
+//                       ),)),
+//               ],
+//             ),
+//           ),
+//           Container(
+//             width:width*.8,
+//             child: ListView(
+//                 children : [
+//                   Row(
+//                     mainAxisAlignment: MainAxisAlignment.start,
+//                     children: [
+//                       Container(
+//                         width: width*.4,
+//                         height:height*.4,
+//                         child: Row(
+//                           mainAxisAlignment: MainAxisAlignment.center,
+//                           children: [
+//                             Container(
+//                               height: height*.4,
+//                               child: CircleAvatar(
+//                                 backgroundImage: NetworkImage(guestDetails['Image']),
+//                                 minRadius: 80,
+//                                 maxRadius: 100,),
+//                             ),
+//                             SizedBox(width: 20.0,),
+//                             Container(
+//                               width:.15*width,
+//                               child: Column(
+//                                 mainAxisAlignment: MainAxisAlignment.center,
+//                                 crossAxisAlignment: CrossAxisAlignment.start,
+//                                 children: [
+//                                   Text(
+//                                     'Patient',
+//                                     style: TextStyle(
+//                                         color: Colors.brown.shade900,
+//                                         fontSize: 25,
+//                                         fontWeight: FontWeight.bold
+//                                     ),
+//                                   ),
+//                                   SizedBox(height:5,),
+//                                   Text(
+//                                     guestDetails['Name'],
+//                                     style: TextStyle(
+//                                       color: Colors.brown.shade900,
+//                                       fontSize: 23,
+//                                       // fontWeight: FontWeight.bold
+//                                     ),
+//                                   ),
+//                                   SizedBox(height:10,),
+//                                   ElevatedButton(
+//                                     onPressed: () {
+//                                       Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+//                                           PersonalEdit(personalData: guestDetails, docID: docId)));
+//                                     },
+//                                     child: Text('Edit',style: TextStyle(color: Colors.brown.shade50),),
+//                                     style: ElevatedButton.styleFrom(
+//                                       shape: StadiumBorder(),
+//                                       primary: Colors.grey,
+//                                       onPrimary: Colors.white,
+//                                       onSurface: Colors.grey.shade300,
+//                                     ),
+//                                   ),
+//                                 ],
+//                               ),
+//                             ),
+//                           ],
+//                         ),
+//                       ),
+//                       Container(
+//                         width: width*.3,
+//                         height:height*.4,
+//                         child: Column(
+//                           mainAxisAlignment: MainAxisAlignment.center,
+//                           crossAxisAlignment: CrossAxisAlignment.center,
+//                           children: [
+//                             Row(
+//                               children: [
+//                                 Text('Gender: ',
+//                                   style: TextStyle(
+//                                     fontWeight: FontWeight.bold,
+//                                     fontSize: 14.0,
+//                                     color: Colors.grey.shade600,
+//                                   ),
+//                                 ),
+//                                 Text(
+//                                   guestDetails['Gender'],
+//                                   style: TextStyle(
+//                                       color: Colors.green.shade700,
+//                                       fontSize: 14,
+//                                       fontWeight: FontWeight.bold),
+//                                 ),
+//                               ],
+//                             ),
+//                             SizedBox(height: 10),
+//                             Row(
+//                               children: [
+//                                 Text('Age: ',
+//                                   style: TextStyle(
+//                                     fontWeight: FontWeight.bold,
+//                                     fontSize: 14.0,
+//                                     color: Colors.grey.shade600,
+//                                   ),
+//                                 ),
+//                                 Text(
+//                                   '$guestAge',
+//                                   style: TextStyle(
+//                                     fontWeight: FontWeight.bold,
+//                                     fontSize: 14,
+//                                     color: Colors.green.shade700,
+//                                   ),
+//                                 ),
+//                               ],
+//                             ),
+//                             SizedBox(height: 10),
+//                             Row(
+//                               children: [
+//                                 Text('Room Number: ',
+//                                   style: TextStyle(
+//                                     color: Colors.grey.shade600,
+//                                     fontWeight: FontWeight.bold,
+//                                     fontSize: 14.0,
+//                                   ),
+//                                 ),
+//                                 Text(
+//                                   guestDetails['Room number'],
+//                                   style: TextStyle(
+//                                       color: Colors.green.shade700,
+//                                       fontSize: 14,
+//                                       fontWeight: FontWeight.bold),
+//                                 ),
+//                               ],
+//                             ),
+//                           ],
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                   Row(
+//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                     children: [
+//                       Container(
+//                         width: width*.25,
+//                         height: height*.4,
+//                         color: Colors.yellow,
+//                         child: Text('temp'),
+//                       ),
+//                       Container(
+//                         width: width*.25,
+//                         height: height*.4,
+//                         color: Colors.yellow.shade800,
+//                         child: Text('temp'),
+//                       ),
+//                       Container(
+//                         width: width*.25,
+//                         height: height*.4,
+//                         color: Colors.yellow.shade50,
+//                         child: Text('temp'),
+//                       ),
+//                     ],
+//                   ),
+//                   SizedBox(height: 24,),
+//                 ]
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
