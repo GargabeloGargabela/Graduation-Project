@@ -66,6 +66,7 @@ dependencies:
   flutter_local_notifications: ^14.1.1
   fl_chart: ^0.55.2
   http: ^0.13.3
+  syncfusion_flutter_charts: ^20.4.54
 
 
 dev_dependencies:

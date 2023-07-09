@@ -1,3 +1,8 @@
+import 'dart:async';
+import 'dart:math';
+
+
+import 'package:editable/commons/math_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_web_app/screens/show_doctors.dart';
@@ -12,379 +17,322 @@ import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/about_us_screen.dart';
 import 'package:my_web_app/screens/sign_in_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:syncfusion_flutter_charts/sparkcharts.dart';
+//
+//
+// class UserName {
+//   String name1 = '';
+//   UserName(String name) {
+//     this.name1 = name;
+//   }
+// }
+//
+// class PrincipalPage extends StatefulWidget {
+//   // final String user;
+//   static String id = 'principal_screen';
+//   const PrincipalPage({Key? key}) : super(key: key);
+//
+//   @override
+//   State<PrincipalPage> createState() => _PrincipalPageState();
+// }
+// class _PrincipalPageState extends State<PrincipalPage> {
+//   late List<LiveData> chartData;
+//   late ChartSeriesController _chartSeriesController;
+//   int time = 60;
+//   void updateDataSource(Timer timer) {
+//     chartData.add(LiveData(time+1, temp1));
+//     chartData.removeAt(0);
+//     _chartSeriesController.updateDataSource(
+//         addedDataIndex: chartData.length - 1, removedDataIndex: 0);
+//   }
+//   List<LiveData> getChartData() {
+//     return <LiveData>[
+//       LiveData(0, 37),
+//       LiveData(15, 38),
+//       LiveData(30, 37.5),
+//       LiveData(45, 37.6),
+//       LiveData(60, 37.4),
+//       // LiveData(5, temp1),
+//       // LiveData(6, temp1),
+//       // LiveData(7, 51),
+//       // LiveData(8, 98),
+//       // LiveData(9, 41),
+//       // LiveData(10, 53),
+//       // LiveData(11, 72),
+//       // LiveData(12, 86),
+//       // LiveData(13, 52),
+//       // LiveData(14, 94),
+//       // LiveData(15, temp1),
+//       // LiveData(16, 86),
+//       // LiveData(30, temp1),
+//       // LiveData(45, temp1),
+//       // LiveData(60, temp1),
+//     ];
+//   }
+//   @override
+//   void initState(){
+//     chartData = getChartData();
+//     Timer.periodic(const Duration(minutes: 1),updateDataSource);
+//     super.initState();
+//   }
+//   Widget build(BuildContext context) {
+//     double height = MediaQuery
+//         .of(context)
+//         .size
+//         .height;
+//     double width = MediaQuery
+//         .of(context)
+//         .size
+//         .width;
+//     return Scaffold(
+//         appBar: AppBar(
+//           title: const Text('Syncfusion Flutter chart'),
+//         ),
+//         body: ListView(
+//           children: [
+//             SfCartesianChart(
+//                 series: <LineSeries<LiveData, int>>[
+//                   LineSeries<LiveData, int>(
+//                     onRendererCreated: (ChartSeriesController controller) {
+//                       _chartSeriesController = controller;
+//                     },
+//                     dataSource: chartData,
+//                     color: const Color.fromRGBO(192, 108, 132, 1),
+//                       xValueMapper: (LiveData sales, _) => sales.time,
+//                     yValueMapper: (LiveData sales, _) => sales.speed,
+//                   )
+//                 ],
+//                 primaryXAxis: NumericAxis(
+//                     majorGridLines: const MajorGridLines(width: 1),
+//                     edgeLabelPlacement: EdgeLabelPlacement.shift,
+//                     interval: 1,
+//                     desiredIntervals: 5,
+//                     title: AxisTitle(text: 'Time (minutes)')),
+//                 primaryYAxis: NumericAxis(
+//                     axisLine: const AxisLine(width: 0),
+//                     majorTickLines: const MajorTickLines(size: 0),
+//                     title: AxisTitle(text: 'Internet speed (Mbps)'))),
+//           ],
+//         ),
+//     );
+//   }
+// }
+// class LiveData {
+//   LiveData(this.time, this.speed);
+//   final int time;
+//   final num speed;
+// }
 
+// import 'package:fl_chart_app/presentation/resources/app_resources.dart';
+// import 'package:fl_chart_app/util/extensions/color_extensions.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
 
+class _BarChart extends StatelessWidget {
+  const _BarChart();
 
-class UserName {
-  String name1 = '';
-  UserName(String name) {
-    this.name1 = name;
+  @override
+  Widget build(BuildContext context) {
+    return BarChart(
+      BarChartData(
+        barTouchData: barTouchData,
+        titlesData: titlesData,
+        borderData: borderData,
+        barGroups: barGroups,
+        gridData: FlGridData(show: false),
+        alignment: BarChartAlignment.spaceAround,
+        maxY: 20,
+      ),
+    );
   }
+
+  BarTouchData get barTouchData => BarTouchData(
+    enabled: false,
+    touchTooltipData: BarTouchTooltipData(
+      tooltipBgColor: Colors.transparent,
+      tooltipPadding: EdgeInsets.zero,
+      tooltipMargin: 8,
+      getTooltipItem: (
+          BarChartGroupData group,
+          int groupIndex,
+          BarChartRodData rod,
+          int rodIndex,
+          ) {
+        return BarTooltipItem(
+          rod.toY.round().toString(),
+          const TextStyle(
+            color: Colors.cyan,
+            fontWeight: FontWeight.bold,
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget getTitles(double value, TitleMeta meta) {
+    final style = TextStyle(
+      color: Colors.blue,
+      fontWeight: FontWeight.bold,
+      fontSize: 14,
+    );
+    String text;
+    switch (value.toInt()) {
+      case 0:
+        text = 'Mn';
+        break;
+      case 1:
+        text = 'Te';
+        break;
+      case 2:
+        text = 'Wd';
+        break;
+      case 3:
+        text = 'Tu';
+        break;
+      case 4:
+        text = 'Fr';
+        break;
+      case 5:
+        text = 'St';
+        break;
+      case 6:
+        text = 'Sn';
+        break;
+      default:
+        text = '';
+        break;
+    }
+    return SideTitleWidget(
+      axisSide: meta.axisSide,
+      space: 4,
+      child: Text(text, style: style),
+    );
+  }
+
+  FlTitlesData get titlesData => FlTitlesData(
+    show: true,
+    bottomTitles: AxisTitles(
+      sideTitles: SideTitles(
+        showTitles: true,
+        reservedSize: 30,
+        getTitlesWidget: getTitles,
+      ),
+    ),
+    leftTitles: AxisTitles(
+      sideTitles: SideTitles(showTitles: true),
+    ),
+    topTitles: AxisTitles(
+      sideTitles: SideTitles(showTitles: false),
+    ),
+    rightTitles: AxisTitles(
+      sideTitles: SideTitles(showTitles: false),
+    ),
+  );
+
+  FlBorderData get borderData => FlBorderData(
+    show: true,
+  );
+
+  LinearGradient get _barsGradient => LinearGradient(
+    colors: [
+      Colors.blue,
+      Colors.cyan,
+    ],
+    begin: Alignment.bottomCenter,
+    end: Alignment.topCenter,
+  );
+
+  List<BarChartGroupData> get barGroups => [
+    BarChartGroupData(
+      x: 0,
+      barRods: [
+        BarChartRodData(
+          toY: temp1,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 1,
+      barRods: [
+        BarChartRodData(
+          toY: 10,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 2,
+      barRods: [
+        BarChartRodData(
+          toY: 14,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 3,
+      barRods: [
+        BarChartRodData(
+          toY: 15,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 4,
+      barRods: [
+        BarChartRodData(
+          toY: 13,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 5,
+      barRods: [
+        BarChartRodData(
+          toY: 10,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+    BarChartGroupData(
+      x: 6,
+      barRods: [
+        BarChartRodData(
+          toY: 16,
+          gradient: _barsGradient,
+        )
+      ],
+      showingTooltipIndicators: [0],
+    ),
+  ];
 }
 
 class PrincipalPage extends StatefulWidget {
-  // final String user;
   static String id = 'principal_screen';
   const PrincipalPage({Key? key}) : super(key: key);
+  // const PrincipalPage({super.key});
 
   @override
-  State<PrincipalPage> createState() => _PrincipalPageState();
+  State<StatefulWidget> createState() => PrincipalPageState();
 }
 
-class _PrincipalPageState extends State<PrincipalPage> {
-
-  final _auth = FirebaseAuth.instance;
-
-  signOut() async {
-    await _auth.signOut();
-    Navigator.pushNamed(context, HomePage.id);
-  }
-  late String name;
-  late String email;
-  late String phone;
-  late String message;
-  int index = 4;
-  double leftWidth = 75.0;
-  int leftTextColor = 1;
-  int leftBackgroundColor = 0;
-  final List<Color> colorPallete = <Color>[
-    Colors.brown.shade50,
-    Colors.cyan.shade900,
-  ];
-  List<DrawerItem> _drawerItems = <DrawerItem>[
-    DrawerItem(icon: Icon(Icons.people_alt_outlined), label: "guests"),
-    DrawerItem(icon: Icon(Icons.add_comment_outlined),label: "add guest"),
-    DrawerItem(icon: Icon(Icons.medical_information_outlined), label: "doctors"),
-    DrawerItem(icon: Icon(Icons.vaccines),label:"drugs"),
-    DrawerItem(icon: Icon(Icons.assignment_ind_outlined),label:"help"),
-  ];
+class PrincipalPageState extends State<PrincipalPage> {
   @override
   Widget build(BuildContext context) {
-    double height = MediaQuery
-        .of(context)
-        .size
-        .height;
-    double width = MediaQuery
-        .of(context)
-        .size
-        .width;
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.blueGrey,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            TextButton(
-              onPressed: () {
-                Navigator.pushNamed(context, HomePage.id);
-              },
-              child: Text(
-                'Home',
-                style: TextStyle(color: Colors.amber.shade100),
-              ),
-            ),
-            SizedBox(
-              width: 10.0,
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.pushNamed(context, AboutUsPage.id);
-              },
-              child: Text(
-                'About us',
-                style: TextStyle(color: Colors.amber.shade100),
-              ),
-            ),
-            SizedBox(
-              width: 10.0,
-            ),
-            TextButton(
-              onPressed: () {},
-              child: Text(
-                'Contact Us',
-                style: TextStyle(color: Colors.amber.shade100),
-              ),
-            ),
-            SizedBox(
-              width: 10.0,
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.pushNamed(context, SignUpPage.id);
-              },
-              child: Text(
-                'sign in',
-                style: TextStyle(color: Colors.amber.shade100),
-              ),
-            ),
-          ],
-        ),
-      ),
-      drawer: CurvedDrawer(
-        index: index,
-        width: leftWidth,
-        color: colorPallete[leftBackgroundColor],
-        buttonBackgroundColor: colorPallete[leftBackgroundColor],
-        labelColor: colorPallete[leftTextColor],
-        items: _drawerItems,
-        onTap: (newIndex) {
-          setState(() {
-            index = newIndex ;
-            if(index == 2){
-              Navigator.pushNamed(context, ShowDoctors.id);
-            }
-            else if(index==4){
-              Navigator.pushNamed(context, PrincipalPage.id);
-            }
-            else if(index==3){
-              Navigator.pushNamed(context, DrugsSheet.id);
-            }
-            else if(index==0){
-              Navigator.pushNamed(context, ShowGuests.id);
-            }
-            else if(index==1){
-              Navigator.pushNamed(context, AddGuest.id);
-            }
-          });
-
-
-        },
-      ),
-      body: ListView(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                    height: height * .8,
-                    width: width * .9,
-                    child: Image.asset('images/try1.jpg'),
-                  ),
-
-              Container(
-                height: height * .7,
-                width: width * .8,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      padding:
-                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.amber[100],
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(20),
-                        ),
-                      ),
-                      child: TextFormField(
-                        textAlign: TextAlign.start,
-                        keyboardType: TextInputType.text,
-                        onChanged: (value) {
-                          name = value;
-                        },
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          labelText: 'Name',
-                          floatingLabelStyle:
-                          MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                          labelStyle: MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Container(
-                      padding:
-                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.amber[100],
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(20),
-                        ),
-                      ),
-                      child: TextFormField(
-                        textAlign: TextAlign.start,
-                        keyboardType: TextInputType.text,
-                        onChanged: (value) {
-                          email = value;
-                        },
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          labelText: 'Email',
-                          floatingLabelStyle:
-                          MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                          labelStyle: MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Container(
-                      padding:
-                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.amber[100],
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(20),
-                        ),
-                      ),
-                      child: TextFormField(
-                        textAlign: TextAlign.start,
-                        keyboardType: TextInputType.text,
-                        onChanged: (value) {
-                          phone = value;
-                        },
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          labelText: 'Phone Number',
-                          floatingLabelStyle:
-                          MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                          labelStyle: MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Container(
-                      padding:
-                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.amber[100],
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(20),
-                        ),
-                      ),
-                      child: TextFormField(
-                        maxLines: 7,
-                        textAlign: TextAlign.start,
-                        keyboardType: TextInputType.text,
-                        onChanged: (value) {
-                          message = value;
-                        },
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          labelText: 'Message',
-                          floatingLabelStyle:
-                          MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                          labelStyle: MaterialStateTextStyle.resolveWith(
-                                  (Set<MaterialState> states) {
-                                final Color color =
-                                states.contains(MaterialState.error)
-                                    ? Theme.of(context).colorScheme.error
-                                    : Colors.blueGrey.shade700;
-                                return TextStyle(
-                                  color: color,
-                                  letterSpacing: 1.3,
-                                );
-                              }),
-                        ),
-                      ),
-                    ),
-                    // SizedBox(height:100),
-                  ],
-                ),
-              ),
-              SizedBox(width:30.0,),
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(top:10.0,bottom:10.0),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape:
-                      StadiumBorder(),
-                      primary: Colors.blueGrey[700],
-                      onPrimary: Colors.white,
-                      onSurface: Colors.amber[100],
-                    ),
-                    // Within the `FirstRoute` widget
-                    onPressed: () {
-                      Navigator.pushNamed(context, PrincipalPage.id);
-                    },
-                    child: Text(
-                      'Send',
-                      style: TextStyle(color: Colors.amber.shade100),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+    return const AspectRatio(
+      aspectRatio: 1.6,
+      child: _BarChart(),
     );
   }
 }

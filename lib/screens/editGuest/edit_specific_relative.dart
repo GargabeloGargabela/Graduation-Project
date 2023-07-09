@@ -105,7 +105,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('Name',style: TextStyle(color: Colors.brown.shade900),),
                         ),
@@ -129,7 +129,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('RelationShip',style: TextStyle(color: Colors.brown.shade900),),
                         ),
@@ -153,7 +153,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('Contacts (Separate them by "-")',style: TextStyle(color: Colors.brown.shade900),),
                         ),
@@ -177,7 +177,7 @@ class _EditThisRelativeState extends State<EditThisRelative> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('National Number',style: TextStyle(color: Colors.brown.shade900),),
                         ),

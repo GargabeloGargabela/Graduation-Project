@@ -110,7 +110,7 @@ class _EditThisDrugState extends State<EditThisDrug> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('Drug Name',style: TextStyle(color: Colors.brown.shade900),),
                         ),
@@ -142,7 +142,7 @@ class _EditThisDrugState extends State<EditThisDrug> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('Serial Number',style: TextStyle(color: Colors.brown.shade900),),
                         ),
@@ -174,7 +174,7 @@ class _EditThisDrugState extends State<EditThisDrug> {
                     Column(
                       children: [
                         SizedBox(
-                          width: width*.42,
+                          width: width*.4,
                           height:25,
                           child: Text('Dose',style: TextStyle(color: Colors.brown.shade900),),
                         ),

@@ -270,17 +270,17 @@ class _SignUpPageState extends State<SignUpPage> {
                           buttonChild: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(
-                                'images/google.png',
-                                height: 20,
-                                width: 20,
-                              ),
                               Text(
-                                "Sign Up With Google",
+                                "Sign Up With",
                                 style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.green.shade100,
                                     fontWeight: FontWeight.w700),
+                              ),
+                              Image.asset(
+                                'images/google.png',
+                                height: 20,
+                                width: 20,
                               ),
                             ],
                           ),

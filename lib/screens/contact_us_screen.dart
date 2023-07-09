@@ -388,6 +388,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             labelText: 'Message',
+                            floatingLabelBehavior: FloatingLabelBehavior.always,
                             floatingLabelStyle:
                             MaterialStateTextStyle.resolveWith(
                                     (Set<MaterialState> states) {
@@ -417,97 +418,96 @@ class _ContactUsPageState extends State<ContactUsPage> {
                       SizedBox(
                         height: 10.0,
                       ),
-                      Padding(
-                    padding: const EdgeInsets.only(bottom: 10.0),
-                    child:
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        shape:
-                        StadiumBorder(),
-                        primary: Colors.grey[800],
-                        onPrimary: Colors.grey[400],
-                        onSurface: Colors.grey[600],
-                      ),
-                      // Within the `FirstRoute` widget
-                      onPressed: () async {
-                        if(nameController.text.isEmpty){
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  content: Text(
-                                    'the name is empty, please enter your name',
-                                    style: TextStyle(
-                                      color: Colors.red
-                                    ),
-                                  ),
-                                );
-                              }
-                          );
-                        } else if(emailController.text.isEmpty){
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  content: Text(
-                                    'the email is empty, please enter your email',
-                                    style: TextStyle(
-                                        color: Colors.red
-                                    ),
-                                  ),
-                                );
-                              }
-                          );
-                        } else if(phoneController.text.isEmpty){
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  content: Text(
-                                    'the email is empty, please enter your email',
-                                    style: TextStyle(
-                                        color: Colors.red
-                                    ),
-                                  ),
-                                );
-                              }
-                          );
-                        } else if(messageController.text.isEmpty){
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  content: Text(
-                                    'the message is empty, please enter your message',
-                                    style: TextStyle(
-                                        color: Colors.red
-                                    ),
-                                  ),
-                                );
-                              }
-                          );
-                        } else {
-                          await FirebaseFirestore.instance.collection('Messages').doc(time).set({
-                            'Name': nameController.text,
-                            'E-mail': emailController.text,
-                            'Phone': phoneController.text,
-                            'Message': messageController.text
-                          }, SetOptions(merge: true));
-                          // Navigator.pushNamed(context, ContactUsPage.id);
-                          sendEmail(messageController.text);
+                      SizedBox(
+                        width:width*.2,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape:
+                            StadiumBorder(),
+                            primary: Colors.grey[800],
+                            onPrimary: Colors.grey[400],
+                            onSurface: Colors.grey[600],
+                          ),
+                          // Within the `FirstRoute` widget
+                          onPressed: () async {
+                            if(nameController.text.isEmpty){
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'the name is empty, please enter your name',
+                                        style: TextStyle(
+                                          color: Colors.red
+                                        ),
+                                      ),
+                                    );
+                                  }
+                              );
+                            } else if(emailController.text.isEmpty){
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'the email is empty, please enter your email',
+                                        style: TextStyle(
+                                            color: Colors.red
+                                        ),
+                                      ),
+                                    );
+                                  }
+                              );
+                            } else if(phoneController.text.isEmpty){
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'the email is empty, please enter your email',
+                                        style: TextStyle(
+                                            color: Colors.red
+                                        ),
+                                      ),
+                                    );
+                                  }
+                              );
+                            } else if(messageController.text.isEmpty){
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      content: Text(
+                                        'the message is empty, please enter your message',
+                                        style: TextStyle(
+                                            color: Colors.red
+                                        ),
+                                      ),
+                                    );
+                                  }
+                              );
+                            } else {
+                              await FirebaseFirestore.instance.collection('Messages').doc(time).set({
+                                'Name': nameController.text,
+                                'E-mail': emailController.text,
+                                'Phone': phoneController.text,
+                                'Message': messageController.text
+                              }, SetOptions(merge: true));
+                              // Navigator.pushNamed(context, ContactUsPage.id);
+                              sendEmail(messageController.text);
 
-                          nameController.clear();
-                          emailController.clear();
-                          phoneController.clear();
-                          messageController.clear();
-                        }
-                      },
-                      child: Text(
-                        'Submit',
-                        style: TextStyle(color: Colors.green.shade50),
+                              nameController.clear();
+                              emailController.clear();
+                              phoneController.clear();
+                              messageController.clear();
+                            }
+                          },
+                          child: Text(
+                            'Submit',
+                            style: TextStyle(color: Colors.green.shade50),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
                     ],
                   ),
                 ),

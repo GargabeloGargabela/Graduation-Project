@@ -190,11 +190,8 @@ class _RelativeEditState extends State<RelativeEdit> {
                           children: [
                             SizedBox(
                               width:width*.2,
-                              child: CircleAvatar(
-                                child: Image.network(relativeInfo['Image: ']),
-                                minRadius: 50,
-                                maxRadius: 70,
-                              ),
+                              height:height*.2,
+                              child: Image.network(relativeInfo['Image: ']),
                             ),
                             SizedBox(height: 15,),
                             Text(

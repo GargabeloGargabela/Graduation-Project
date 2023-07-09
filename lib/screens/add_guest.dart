@@ -1353,7 +1353,7 @@ class _AddGuestState extends State<AddGuest> {
                           controllerAge.clear();
                           controllerRoomNumber.clear();
                         },
-                        child: Center(child: SizedBox(width:100,child: const Text('Create'))),
+                        child: SizedBox(width:100,child: Center(child: const Text('Create'))),
                       ),
                     ),
                   ),

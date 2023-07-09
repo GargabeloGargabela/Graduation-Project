@@ -22,8 +22,8 @@ double heart1 = 0.0;
 double heart0 = 100.0;
 double temp0 = 40.0;
 double temp1 = 37.5;
-List<double> data = [10.0,20.0,30.0,40];
-Future<dynamic> function () async {
+List<double> data1 = [10.0,20.0,30.0,40];
+Future<dynamic> fun () async {
   final url = Uri.parse("http://127.0.0.1:5000/name");
   //getting data from the python server script and assigning it to response
   final response = await http.get(url);
@@ -46,7 +46,7 @@ Future<dynamic> function () async {
 
 
 class FirstPage extends StatefulWidget {
-  // Function(double) updateData{};
+  // fun(double) updateData{};
   static String id = 'API_page';
 
   const FirstPage({Key? key,required this.docID}) : super(key: key);
@@ -58,7 +58,7 @@ class FirstPage extends StatefulWidget {
   @override
   State<FirstPage> createState() => _FirstPageState();
 
-  // final Function(double) updateData;
+  // final fun(double) updateData;
 
 }
 
@@ -68,7 +68,7 @@ class _FirstPageState extends State<FirstPage> {
   final _formkey = GlobalKey<FormState>(); //key created to interact with the form
 
 
-  //function to validate and save user form
+  //fun to validate and save user form
   Future<void> _savingData() async{
     final validation = _formkey.currentState?.validate();
     if (!validation!){
@@ -77,7 +77,7 @@ class _FirstPageState extends State<FirstPage> {
     _formkey.currentState?.save();
   }
 
-  //function to add border and rounded edges to our form
+  //fun to add border and rounded edges to our form
   OutlineInputBorder _inputformdeco(){
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(20.0),
@@ -557,7 +557,7 @@ class _FirstPageState extends State<FirstPage> {
           //   FlSpot(11, 40),
           //   FlSpot(12, (temp)),
           // ],
-          spots: data.map((e)=>FlSpot(data.indexOf(e).toDouble(), e)).toList(),
+          spots: data1.map((e)=>FlSpot(data1.indexOf(e).toDouble(), e)).toList(),
           isCurved: true,
           gradient: LinearGradient(
             colors: gradientColors,
@@ -677,9 +677,9 @@ class _FirstPageState extends State<FirstPage> {
       ],
     );
   }
-  void updateData(double newData){
+  void updateData(double newData1){
     setState(() {
-      data.add(newData);
+      data1.add(newData1);
       print('zzz');
     });
   }

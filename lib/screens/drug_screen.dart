@@ -183,10 +183,17 @@ class _DrugsSheetState extends State<DrugsSheet> {
                   height:60,
                   width: width*.7,
                   child: Text('Drugs List',style: TextStyle(
-                    color: Colors.green.shade900,
+                    color: Colors.grey.shade600,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
+                      shadows: [
+                        Shadow(
+                          color: Colors.black.withOpacity(0.5),
+                          offset: Offset(4, 4),
+                          blurRadius: 7,
+                        )
+                      ]
+                    // fontStyle: FontStyle.italic,
                   ),),
                 ),
                 Container(
@@ -254,7 +261,7 @@ class _DrugsSheetState extends State<DrugsSheet> {
                       SizedBox(
                         width: .25*width*.7,
                         child: Text(
-                          'SN',
+                          'Serial Number',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -307,8 +314,6 @@ class _DrugsSheetState extends State<DrugsSheet> {
                             if(name.isEmpty){
                               return Column(
                                 children: [
-                                  ListTile(
-                                    title:
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       children: [
@@ -344,14 +349,15 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                           ),
                                         ),
                                         Container(
-                                          child: Image.network('${data['DrugImage']}',fit: BoxFit.fitHeight),
+                                          child: Image.network('${data['DrugImage']}',fit: BoxFit.fitWidth),
                                           height: .25*height,
-                                          width: .3*width*.7,
+                                          width: .25*width*.7,
                                         ),
+                                        SizedBox(width:width*.7*.05),
                                         SizedBox(
                                           width: .2*width*.7,
                                           child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                             children: [
                                               AutoSizeText(
                                                 '$users',
@@ -365,6 +371,7 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                                 minFontSize: 10,
                                                 // maxFontSize: 20,
                                               ),
+                                              SizedBox(width:width*.02),
                                               Column(
                                                 children: [
                                                   IconButton(
@@ -419,7 +426,6 @@ class _DrugsSheetState extends State<DrugsSheet> {
                                         ),
                                       ],
                                     ),
-                                  ),
                                   SizedBox(width: width*.7,height: 1,child: ColoredBox(color: Colors.green.shade800),),
                                 ],
                               );

@@ -29,14 +29,21 @@ import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-
-
+import 'dart:async';
+import 'package:http/http.dart' as http;
+int sval = 1;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  
+  var period =  Duration(minutes: 1, );
+  Timer.periodic(period,(arg) async{
+    print(sval);
+    await function();
+    // print(data);
+  }
+  );
   runApp(const WebApp());
 }
 
@@ -57,7 +64,7 @@ class WebApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: ContactUsPage.id,
+      initialRoute: ShowGuests.id,
 
       routes: {
         HomePage.id: (context) => HomePage(),

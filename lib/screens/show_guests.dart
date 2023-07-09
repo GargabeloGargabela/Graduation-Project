@@ -13,6 +13,9 @@ import 'package:my_web_app/screens/home_screen.dart';
 
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+final double lastPoint = data.last;
+final double secondLastPoint = data[data.length - 2];
+
 String name = ""; //user's response will be assigned to this variable
 int steps = 0 ;
 int heart = 0 ;//will be displayed on the screen once we get the data from the server
@@ -25,7 +28,8 @@ double heart1 = 0.0;
 double heart0 = 100.0;
 double temp0 = 40.0;
 double temp1 = 37.5;
-List<double> data = [10.0,20.0,30.0,40];
+late double newData;
+List<double> data = [20, 37.5, 37.8, 38, 38.01, 38.01];
 Future<dynamic> function () async {
   final url = Uri.parse("http://127.0.0.1:5000/name");
   //getting data from the python server script and assigning it to response
@@ -38,14 +42,31 @@ Future<dynamic> function () async {
   saturation1 = saturation.toDouble();
   temp = json.decode(response.body)['response']['TempHW'];
   temp1 = temp.toDouble();
+  if((temp1 == data.last) || (temp1==data[data.length-1])){
+    newData=0;
+  }else{
+    newData=temp1;
+  };
   // double newData = temp1;
-  // data.add(temp1);
+  updateData(newData);
+  print(data);
+  // newData = temp1 + 1;
+  // updateData(newData);
+  // print(data);
+  // newData = temp1 + 4;
+  // updateData(newData);
+  // print(data);
   // FirstPage myChart = FirstPage.of(context); // Get the instance of MyChart
   // myChart.updateData(newData);
   print('here');
   return [temp1,heart1,steps1,saturation1];
 }
+void updateData(double newData1){
 
+    data.add(newData);
+    print('zzz');
+
+}
 
 class ShowGuests extends StatefulWidget {
 
@@ -83,7 +104,7 @@ class _ShowGuestsState extends State<ShowGuests> {
   initState(){
     super.initState();
     setState(() {
-      print('hh');
+      // print(data);
       function();
       // updateData(temp1);
     });
@@ -243,10 +264,17 @@ class _ShowGuestsState extends State<ShowGuests> {
                   height:60,
                   width: width*.7,
                   child: Text('Patients List',style: TextStyle(
-                    color: Colors.green.shade900,
+                    color: Colors.grey.shade600,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
+                    shadows: [
+                      Shadow(
+                        color: Colors.black.withOpacity(0.5),
+                        offset: Offset(4, 4),
+                        blurRadius: 7,
+                      )
+                    ]
+                    // fontStyle: FontStyle.italic,
                   ),),
                 ),
                 Container(
@@ -300,7 +328,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: .28*width*.7,
+                        width: .27*width*.7,
                         child: Text(
                           'Name',
                           maxLines: 1,
@@ -325,8 +353,25 @@ class _ShowGuestsState extends State<ShowGuests> {
                       ),
                       SizedBox(
                         width: .18*width*.7,
+                        child: Row(
+                          children: [
+                            Text(
+                              'Temp (°C)',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: Colors.green.shade800,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            // Icon(Icons.ce)
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width: .18*width*.7,
                         child: Text(
-                          'Temp',
+                          'Heart Rate (bpm)',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -338,19 +383,7 @@ class _ShowGuestsState extends State<ShowGuests> {
                       SizedBox(
                         width: .18*width*.7,
                         child: Text(
-                          'HR',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: Colors.green.shade800,
-                              fontSize: 19,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                      SizedBox(
-                        width: .18*width*.7,
-                        child: Text(
-                          'Spo2',
+                          'SPO2 (%)',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

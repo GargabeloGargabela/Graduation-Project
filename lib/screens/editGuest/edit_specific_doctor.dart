@@ -104,7 +104,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                           Column(
                             children: [
                               SizedBox(
-                                width: width * .42,
+                                width: width * .4,
                                 height: 25,
                                 child: Text(
                                   'Name',
@@ -138,7 +138,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                           Column(
                             children: [
                               SizedBox(
-                                width: width * .42,
+                                width: width * .4,
                                 height: 25,
                                 child: Text(
                                   'Speciality',
@@ -172,7 +172,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                           Column(
                             children: [
                               SizedBox(
-                                width: width * .42,
+                                width: width * .4,
                                 height: 25,
                                 child: Text(
                                   'Address',
@@ -206,7 +206,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                           Column(
                             children: [
                               SizedBox(
-                                width: width * .42,
+                                width: width * .4,
                                 height: 25,
                                 child: Text(
                                   'Contacts',

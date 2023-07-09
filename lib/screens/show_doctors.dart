@@ -196,10 +196,17 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                   height:60,
                   width: width*.7,
                   child: Text('Doctors List',style: TextStyle(
-                    color: Colors.green.shade900,
+                    color: Colors.grey.shade600,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
+                      shadows: [
+                        Shadow(
+                          color: Colors.black.withOpacity(0.5),
+                          offset: Offset(4, 4),
+                          blurRadius: 7,
+                        )
+                      ]
+                    // fontStyle: FontStyle.italic,
                   ),),
                 ),
                 Container(
@@ -307,7 +314,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                       SizedBox(
                         width: .15*width*.7,
                         child: Text(
-                          'patients',
+                          'Patients',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
