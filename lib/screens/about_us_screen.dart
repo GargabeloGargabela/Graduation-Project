@@ -27,18 +27,25 @@ class _AboutUsPageState extends State<AboutUsPage> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leadingWidth: 100,
+          leadingWidth: 200,
           leading: Center(
               child: Padding(
                 padding: const EdgeInsets.only(left: 18.0),
-                child: Text(
-                  'CURA',
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
-                  ),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      child: Image.asset('images/OIG.png'),
+                    ),
+                    Text(
+                      'CURA',
+                      style: TextStyle(
+                        color: Colors.grey[600],
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
                 ),
               )),
           title: Row(
@@ -112,40 +119,151 @@ class _AboutUsPageState extends State<AboutUsPage> {
         body:CustomPaint(
           painter: BluePainter(),
           child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: ListView(
               children: [
+                Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
 
-                Container(
-                  width: .6 * (width),
-                  height: .8 * height,
-                  child: Image.asset('images/Dementia-pana.png'),
-                ),
-                Container(
-                  width: .3*(width),
-                  height: .8*height,
-                  child: Column(
-                    children: [
-                      SizedBox(height: 100,),
-                      Text('About Us',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25,color: Colors.grey[600]),),
-                      const Divider(
-                        height: 40,
-                        thickness: 5,
-                        indent: 10,
-                        endIndent: 0,
-                        color: Colors.green,
+                  Container(
+                    width: .5 * (width),
+                    height: .6 * height,
+                    child: Image.asset('images/Dementia-pana.png'),
+                  ),
+                  Container(
+                    width: .4*(width),
+                    height: .6*height,
+                    child: Column(
+                      children: [
+                        SizedBox(height: 50,),
+                        Text('Who We Are',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 28,color: Colors.grey[600]),),
+                        const Divider(
+                          height: 40,
+                          thickness: 5,
+                          indent: 10,
+                          endIndent: 0,
+                          color: Colors.green,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left:20.0),
+                          child: Text('We are a team of Systems and Biomedical Engineering Student who are passionate about creating wearable technology that can help you monitor your health.',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600])),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left:20.0),
+                          child: Text('We started CURA because we wanted to provide a convenient, comfortable, and accurate way to measure your needed data anytime and anywhere',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600]),),
+                        ),
+
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: width*.1,
+                  ),
+
+                ],
+              ),
+                SizedBox(height:height*.1),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // SizedBox(width: width*.1,),
+                    SizedBox(
+                      width: width*.6,
+                      child: Column(
+                        children: [
+                          //mission circle
+                          Text('Our Mission',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 28,color: Colors.grey[600]),),
+                          const Divider(
+                            height: 40,
+                            thickness: 5,
+                            indent: 10,
+                            endIndent: 0,
+                            color: Colors.green,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left:20.0),
+                            child: Text('Providing a convenient, comfortable, and accurate way to monitor your vital signs using a vest or smart watch. We believe that data and insights can help you improve your well-being and achieve your goals.',
+                                style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600])),
+                          ),
+                          Padding(
+                              padding: const EdgeInsets.only(left:20),
+                            child: Text('We are committed to delivering high-quality products, features, and services that meet your needs and expectations. We are also dedicated to creating a positive impact on the world by promoting health awareness and innovation.',
+                                style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600])),
+                          ),
+                        ],
                       ),
-                      Text('Description',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 20,color: Colors.grey[600])),
-
+                    ),
+                    SizedBox(
+                      width: width*.2,
+                    child: Image.asset('images/mission.png'),),
+                  ],
+                ),
+                SizedBox(height:height*.1),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    SizedBox(
+                      width: width*.2,
+                      child: Image.asset('images/vision.png'),),
+                    SizedBox(
+                      width: width*.6,
+                      child: Column(
+                        children: [
+                          //mission circle
+                          Text('Our vision',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 28,color: Colors.grey[600]),),
+                          const Divider(
+                            height: 40,
+                            thickness: 5,
+                            indent: 10,
+                            endIndent: 0,
+                            color: Colors.green,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left:20.0),
+                            child: Text('Becoming the leading provider of wearable technology for vital signs monitoring. We aspire to empower people with data and insights that can help them live healthier, happier, and longer lives.',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600])),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left:20.0),
+                            child: Text('We also aim to contribute to the advancement of health research and science by providing rich and reliable data. We envision a future where everyone can access and benefit from our products and services.',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 22,color: Colors.grey[600])),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // SizedBox(width: width*.1,),
+                  ],
+                ),
+                SizedBox(height:height*.1),
+                Container(
+                  width: width,
+                  height: height*.2,
+                  color: Colors.green.shade100,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/facebook.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/whatsapp.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/gmail.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/telephone.png'),
+                      ),
                     ],
                   ),
                 ),
-                SizedBox(
-                  width: width*.1,
-                ),
-
-              ],
+              ]
             ),
           ),
         )

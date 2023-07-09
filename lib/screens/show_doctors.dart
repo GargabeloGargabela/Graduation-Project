@@ -70,14 +70,22 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                   height: 60,
                   alignment: AlignmentDirectional.center,
                   color: Colors.green.shade50,
-                  child: Text(
-                    'CURA',
-                    style: TextStyle(
-                      color: Colors.green.shade900,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      fontStyle: FontStyle.italic,
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        child: Image.asset('images/OIG.png'),
+                      ),
+                      Text(
+                        'CURA',
+                        style: TextStyle(
+                          color: Colors.grey[600],
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(

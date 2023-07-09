@@ -57,26 +57,26 @@ class _ResetPasswordState extends State<ResetPassword> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leadingWidth: 100,
+        leadingWidth: 200,
         leading: Center(
-            child: Row(
-              children: [
-                BackButton(
-                  color: Colors.green.shade600,
-                  onPressed: () {
-                    Navigator.pushNamed(context, LogInPage.id);
-                  },
-                ),
-                Text(
-                  'CURA',
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 18.0),
+              child: Row(
+                children: [
+                  SizedBox(
+                    child: Image.asset('images/OIG.png'),
                   ),
-                ),
-              ],
+                  Text(
+                    'CURA',
+                    style: TextStyle(
+                      color: Colors.grey[600],
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ),
             )),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.end,

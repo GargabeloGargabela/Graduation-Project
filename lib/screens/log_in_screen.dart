@@ -46,7 +46,7 @@ class _LogInPageState extends State<LogInPage> {
           await _auth.signInWithCredential(GoogleAuthProvider.credential(
               idToken: googleAuth.idToken,
               accessToken: googleAuth.accessToken));
-          Navigator.pushNamed(context, PrincipalPage.id);
+          Navigator.pushNamed(context, ShowGuests.id);
         } on FirebaseException catch (e) {
           showDialog(
               context: context,
@@ -74,20 +74,27 @@ class _LogInPageState extends State<LogInPage> {
         // backgroundColor: Colors.blueGrey,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leadingWidth: 100,
+        leadingWidth: 200,
         leading: Center(
             child: Padding(
-          padding: const EdgeInsets.only(left: 18.0),
-          child: Text(
-            'CURA',
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        )),
+              padding: const EdgeInsets.only(left: 18.0),
+              child: Row(
+                children: [
+                  SizedBox(
+                    child: Image.asset('images/OIG.png'),
+                  ),
+                  Text(
+                    'CURA',
+                    style: TextStyle(
+                      color: Colors.grey[600],
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ),
+            )),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -211,7 +218,7 @@ class _LogInPageState extends State<LogInPage> {
                               Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
                                   UserPage(theDocID: password, theGuestData: finalData,)));
                             } else {
-                              Navigator.pushNamed(context, PrincipalPage.id);
+                              Navigator.pushNamed(context, ShowGuests.id);
                             }
                           }
                         } on FirebaseAuthException catch (e) {

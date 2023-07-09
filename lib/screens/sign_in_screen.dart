@@ -49,20 +49,27 @@ class _SignUpPageState extends State<SignUpPage> {
         // backgroundColor: Colors.blueGrey,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leadingWidth: 100,
+        leadingWidth: 200,
         leading: Center(
             child: Padding(
-          padding: const EdgeInsets.only(left: 18.0),
-          child: Text(
-            'CURA',
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        )),
+              padding: const EdgeInsets.only(left: 18.0),
+              child: Row(
+                children: [
+                  SizedBox(
+                    child: Image.asset('images/OIG.png'),
+                  ),
+                  Text(
+                    'CURA',
+                    style: TextStyle(
+                      color: Colors.grey[600],
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ),
+            )),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [

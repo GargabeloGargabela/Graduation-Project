@@ -10,37 +10,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:my_web_app/used_components/main_Button.dart';
 
-// class HomePage extends StatefulWidget {
-//
-//   static String id = 'home_screen';
-//
-//   const HomePage({Key? key}) : super(key: key);
-//
-//   @override
-//   State<HomePage> createState() => _HomePageState();
-// }
-//
-// class _HomePageState extends State<HomePage> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: Colors.lightBlue[50],
-//       body:Stack(
-//         children: [
-//           Column(
-//             children: [
-//               Text('hi',
-//               style: TextStyle(
-//                 color: Colors.
-//               ),)
-//             ],
-//           )
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 class MyItem {
   String itemName;
   String path;
@@ -239,18 +208,25 @@ class _HomePageState extends State<HomePage>
           // backgroundColor: Colors.blueGrey,
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leadingWidth: 100,
+          leadingWidth: 200,
           leading: Center(
               child: Padding(
                 padding: const EdgeInsets.only(left: 18.0),
-                child: Text(
-                  'CURA',
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    fontStyle: FontStyle.italic,
-                  ),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      child: Image.asset('images/OIG.png'),
+                    ),
+                    Text(
+                      'CURA',
+                      style: TextStyle(
+                        color: Colors.grey[600],
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
                 ),
               )),
           title: Row(
@@ -326,40 +302,178 @@ class _HomePageState extends State<HomePage>
         body:CustomPaint(
           painter: BluePainter(),
           child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: ListView(
               children: [
-                SizedBox(
-                  width: width*.1,
-                ),
-                Container(
-                  width: .3*(width),
-                  height: .8*height,
-                  child: Column(
-                    children: [
-                      SizedBox(height: 100,),
-                      Text('Upgrading Your Daily Life',style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25,color: Colors.grey[600]),),
-                      const Divider(
+                Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: width*.1,
+                  ),
+                  SizedBox(
+                    width: .4*(width),
+                    height: .6*height,
+                    child: Column(
+                      children: [
+                        SizedBox(height: 100,),
+                        Text('WHY CURA',
+                          style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
+                        const Divider(
+                          height: 40,
+                          thickness: 5,
+                          indent: 10,
+                          endIndent: 0,
+                          color: Colors.green,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left:40.0),
+                          child: Text('The smart way to monitor your vital signs With CURA, you can track any data you need using a vest or smart watch.',
+                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                          ),
+                        ),
+                        SizedBox(height: 15,),
+                        Padding(
+                          padding: const EdgeInsets.only(left:40.0),
+                          child: Text(
+                            'CURA uses wearable smart sensors that are comfortable, convenient and accurate.',
+                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                          ),
+                        ),
+
+                      ],
+                    ),
+                  ),
+                  Center(
+                    child: SizedBox(
+                      width: .5 * (width),
+                      height: .6 * height,
+                      child: Image.asset('images/home-bro.png'),
+                    ),
+                  )
+                ],
+              ),
+                SizedBox(height:height*.2,),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                        'The wearable technology that tracks your vital signs anytime and anywhere',
+                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
+                    ),
+                    SizedBox(
+                      width: width*.8,
+                      child: const Divider(
                         height: 40,
                         thickness: 5,
                         indent: 10,
                         endIndent: 0,
                         color: Colors.green,
                       ),
-                      Text('Description',style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 20,color: Colors.grey[600])),
-
+                    ),
+                    SizedBox(
+                      width: width*.7,
+                      child: Text('In CURA, We propose a real-time remote health monitoring system for vital signs and activity level by accessing different systems that monitor signs like smart watch, Google Fit or our monitoring vest',
+                          style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                      ),
+                    ),
+                    SizedBox(height:height*.1),
+                    SizedBox(
+                      width:width*.7,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Temperature',
+                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                          ),
+                          Text(
+                            'Heart Rate',
+                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                          ),
+                          Text(
+                            'Non-Invasive Blood Pressure',
+                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                          ),
+                          Text(
+                            'Steps',
+                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height:height*.1,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: SizedBox(
+                        width: .6 * (width),
+                        height: .6 * height,
+                        child: Image.asset('images/home-bro.png'),
+                      ),
+                    ),
+                    SizedBox(
+                      width: .3*(width),
+                      height: .8*height,
+                      child: Column(
+                        children: [
+                          SizedBox(height: 50,),
+                          Text('Our Monitoring Vest',
+                            style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
+                          const Divider(
+                            height: 40,
+                            thickness: 5,
+                            indent: 10,
+                            endIndent: 0,
+                            color: Colors.green,
+                          ),
+                          Text(
+                              'The vest syncs your data with the VitalTrack website, where you can view, manage, and analyze your vital signs in real-time. You can also access historical reports and trends, set alerts, and share your data with your doctor. It helps you track your health with ease and accuracy.',
+                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: width*.1,
+                    ),
+                  ],
+                ),
+                SizedBox(height:height*.1,),
+                Container(
+                  width: width,
+                  height: height*.2,
+                  color: Colors.green.shade100,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/facebook.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/whatsapp.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                        width:40,
+                        child: Image.asset('images/gmail.png'),
+                      ),
+                      SizedBox(width: 50,),
+                      SizedBox(
+                          width:40,
+                        child: Image.asset('images/telephone.png'),
+                      ),
                     ],
                   ),
                 ),
-                Center(
-                  child: Container(
-                    width: .6 * (width),
-                    height: .8 * height,
-                    child: Image.asset('images/home-bro.png'),
-                  ),
-                )
-              ],
+              ]
             ),
           ),
         )
