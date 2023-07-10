@@ -1,2 +1,7 @@
-2023/05/16-21:55:12.199 1388 Creating DB C:\Users\Mariam\AppData\Local\Temp\flutter_tools.5c14e6a\flutter_tools_chrome_device.767ab693\Default\Site Characteristics Database since it was missing.
-2023/05/16-21:55:12.365 1388 Reusing MANIFEST C:\Users\Mariam\AppData\Local\Temp\flutter_tools.5c14e6a\flutter_tools_chrome_device.767ab693\Default\Site Characteristics Database/MANIFEST-000001
+2023/07/10-08:30:05.021 4584 Reusing MANIFEST C:\Users\Asus\AppData\Local\Temp\flutter_tools.77ceab2e\flutter_tools_chrome_device.e868fa3c\Default\Site Characteristics Database/MANIFEST-000001
+2023/07/10-08:30:05.024 4584 Recovering log #3
+2023/07/10-08:30:05.025 4584 Level-0 table #6: started
+2023/07/10-08:30:05.219 4584 Level-0 table #6: 130 bytes OK
+2023/07/10-08:30:05.220 4584 Recovering log #6
+2023/07/10-08:30:05.220 4584 Reusing old log C:\Users\Asus\AppData\Local\Temp\flutter_tools.77ceab2e\flutter_tools_chrome_device.e868fa3c\Default\Site Characteristics Database/000006.log 
+2023/07/10-08:30:05.367 4584 Delete type=0 #3
