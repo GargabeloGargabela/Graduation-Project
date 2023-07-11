@@ -176,8 +176,8 @@ class _DoctorsDataState extends State<DoctorsData> {
                     ),
                     itemBuilder: (context, val) {
                       var doctorInfo = snapshots.data!.docs[val].data() as Map<String, dynamic>;
-                      String docItem = snapshots.data!.docs[val].id;
-                      String itemID = widget.docId;
+                      String guestDoctorID = snapshots.data!.docs[val].id;
+                      String guestID = widget.docId;
                       return Container(
                         decoration: BoxDecoration(
                           color: Colors.grey.shade300,
@@ -229,7 +229,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 IconButton(
                                     onPressed: () {
                                       Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                          EditThisDoctor(thisDoctor: doctorInfo, DocItem:docItem, ItemId: itemID)));
+                                          EditThisDoctor(thisDoctor: doctorInfo, GuestDoctorID:guestDoctorID, GuestID: guestID)));
                                     },
                                     icon: Icon(
                                         Icons.edit
@@ -239,7 +239,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                 IconButton(
                                     onPressed: () async{
                                       await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
-                                          .doc(docItem).delete();
+                                          .doc(guestDoctorID).delete();
 
                                       ScaffoldMessenger.of(context).showSnackBar(
                                           SnackBar(
@@ -253,7 +253,7 @@ class _DoctorsDataState extends State<DoctorsData> {
                                               onPressed: () async {
                                                 try{
                                                   await FirebaseFirestore.instance.collection('Guests').doc(widget.docId).collection('Doctors')
-                                                      .doc(docItem).set(doctorInfo);
+                                                      .doc(guestDoctorID).set(doctorInfo);
                                                 } catch (e){
                                                   print(e);
                                                 }

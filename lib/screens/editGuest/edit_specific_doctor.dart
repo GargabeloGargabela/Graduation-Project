@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -5,12 +6,13 @@ class EditThisDoctor extends StatefulWidget {
   static String id = 'edit_this_doctor';
 
   const EditThisDoctor(
-      {Key? key, required this.thisDoctor, required this.DocItem, this.ItemId})
+      {Key? key, required this.thisDoctor, this.GuestDoctorID, this.GuestID, this.DoctorID})
       : super(key: key);
 
   final Map<String, dynamic> thisDoctor;
-  final String DocItem;
-  final String? ItemId;
+  final String? GuestDoctorID;
+  final String? GuestID;
+  final String? DoctorID;
 
   @override
   State<EditThisDoctor> createState() => _EditThisDoctorState();
@@ -60,6 +62,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  if(widget.DoctorID != null)
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shape: const StadiumBorder(),
@@ -83,6 +86,7 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                       onSurface: Colors.grey[500],
                     ),
                     onPressed: () {
+
                       setState(() {
                         _showContainer = false;
                       });
@@ -250,30 +254,45 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                             onSurface: Colors.grey[500],
                           ),
                           onPressed: () async {
-                            if (widget.ItemId != null) {
+                            if (widget.GuestID != null) {
                               try {
                                 await FirebaseFirestore.instance
                                     .collection('Guests')
-                                    .doc(widget.ItemId)
+                                    .doc(widget.GuestID)
                                     .collection('Doctors')
-                                    .doc(widget.DocItem)
+                                    .doc(widget.GuestDoctorID)
                                     .update({
                                   'Name: ': controllerDoctorName.text,
-                                  'Speciality: ':
-                                      controllerDoctorSpecialist.text,
+                                  'Speciality: ': controllerDoctorSpecialist.text,
                                   'Address: ': controllerDoctorAddress.text,
                                   'Contacts: ': controllerDoctorContacts.text,
                                 });
+                                
+                                final doctorExsist = await FirebaseFirestore.instance.collection('Doctors')
+                                    .where('Name: ', isEqualTo: controllerDoctorName.text).get();
+                                if(doctorExsist.docs.isNotEmpty){
+                                  final docID = doctorExsist.docs.first.id;
+                                  try{
+                                    await FirebaseFirestore.instance.collection('Doctors').doc(docID).update({
+                                      'Name: ': controllerDoctorName.text,
+                                      'Speciality: ': controllerDoctorSpecialist.text,
+                                      'Address: ': controllerDoctorAddress.text,
+                                      'Contacts: ': controllerDoctorContacts.text,
+                                    });
+                                  }catch(e){
+                                    print(e);
+                                  }
+                                }
                                 print('Done');
                                 Navigator.pop(context);
                               } catch (e) {
                                 print(e);
                               }
-                            } else {
+                            } else if (widget.DoctorID != null){
                               try {
                                 await FirebaseFirestore.instance
                                     .collection('Doctors')
-                                    .doc(widget.DocItem)
+                                    .doc(widget.DoctorID)
                                     .update({
                                   'Name: ': controllerDoctorName.text,
                                   'Speciality: ':
@@ -281,6 +300,25 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                                   'Address: ': controllerDoctorAddress.text,
                                   'Contacts: ': controllerDoctorContacts.text,
                                 });
+
+                                final doctorInGuest = await FirebaseFirestore.instance.collection('Guests')
+                                    .doc().collection('Doctors')
+                                    .where('Name: ',  isEqualTo: controllerDoctorName.text).get();
+                                if(doctorInGuest.docs.isNotEmpty){
+                                  final guestDoctorid = doctorInGuest.docs.first.id;
+                                  doctorInGuest.docs.forEach(
+                                      (DocumentSnapshot doc) async {
+                                        final guestID = doc.reference.parent.parent?.id;
+                                        await FirebaseFirestore.instance.collection('Guests').doc(guestID)
+                                            .collection('Doctors').doc(guestDoctorid).update(
+                                            {
+                                              'Name: ': controllerDoctorName.text,
+                                              'Speciality: ': controllerDoctorSpecialist.text,
+                                              'Address: ': controllerDoctorAddress.text,
+                                              'Contacts: ': controllerDoctorContacts.text,
+                                            });
+                                      });
+                                }
                                 print('Done');
                                 Navigator.pop(context);
                               } catch (e) {
@@ -303,13 +341,65 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                   child: Container(
                     color: Colors.blueAccent,
                     width: width*.45,
-                    child: Column(
-                      children: [
-                        Text('Patinets\' Number:',style: TextStyle(fontWeight: FontWeight.bold),),
-                        Text('Patinet:',style: TextStyle(fontWeight: FontWeight.bold),),
-                        Text('Patinet:',style: TextStyle(fontWeight: FontWeight.bold),),
-                      ],
-                    ),
+                    child: Container(
+                      child: Expanded(
+                        child: StreamBuilder<QuerySnapshot>(
+                          stream: FirebaseFirestore.instance.collection('Doctors').doc(widget.DoctorID).collection('Followers').snapshots(),
+                          builder: (context, snapshots){
+                            return (snapshots.connectionState == ConnectionState.waiting)
+                                ? Center(
+                              child: CircularProgressIndicator(),
+                            )
+                            : ListView.builder(
+                              itemCount: snapshots.data!.docs.length,
+                              itemBuilder: (context, index) {
+                                var data = snapshots.data!.docs[index].data() as Map<String,dynamic>;
+                                return Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        SizedBox(width:width*.8*.06),
+                                        SizedBox(
+                                          width: .2*width*.7,
+                                          child: AutoSizeText(
+                                            'Guest name:',
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: Colors.brown.shade800,
+                                              fontSize: 16,
+                                              // fontWeight: FontWeight.bold
+                                            ),
+                                            minFontSize: 10,
+                                          ),
+                                        ),
+                                        SizedBox(width:width*.01),
+                                        SizedBox(
+                                          width: .2*width*.7,
+                                          child: AutoSizeText(
+                                            data['Guest Name'],
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: Colors.brown.shade800,
+                                              fontSize: 16,
+                                              // fontWeight: FontWeight.bold
+                                            ),
+                                            minFontSize: 10,
+                                            // maxFontSize: 20,
+                                          ),
+                                        )
+                                      ],
+                                    )
+                                  ],
+                                );
+                              }
+                            );
+                          },
+                        ),
+                      )
+                    )
                   )),
             ],
           ),

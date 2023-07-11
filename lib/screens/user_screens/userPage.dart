@@ -6,6 +6,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_web_app/screens/user_screens/user_doctor.dart';
 import 'package:my_web_app/screens/user_screens/add_new_report.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
+import 'package:my_web_app/screens/user_screens/user_reports.dart';
 import 'package:intl/intl.dart';
 
 class UserPage extends StatefulWidget {
@@ -123,7 +124,7 @@ class _UserPageState extends State<UserPage> {
                   UserDoctors(userID: widget.theDocID, userData: widget.theGuestData)));
             } else if (menu == 3) {
               Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                      NewReport(docID: widget.theDocID, userData: widget.theGuestData)));
+                      userReports(userData: widget.theGuestData, userId: widget.theDocID)));
             }
           },
         ),

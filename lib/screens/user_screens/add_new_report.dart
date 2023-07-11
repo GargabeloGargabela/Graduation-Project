@@ -12,10 +12,10 @@ import 'package:path/path.dart';
 import 'dart:io' as io;
 
 class NewReport extends StatefulWidget {
-  const NewReport({Key? key, required this.docID, required this.userData}) : super(key: key);
+  const NewReport({Key? key, required this.docID, this.userData}) : super(key: key);
 
   final String docID;
-  final Map<String, dynamic> userData;
+  final Map<String, dynamic>? userData;
 
   @override
   State<NewReport> createState() => _NewReportState();

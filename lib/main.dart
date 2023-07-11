@@ -64,7 +64,7 @@ class WebApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: ShowGuests.id,
+      initialRoute: ShowDoctors.id,
 
       routes: {
         HomePage.id: (context) => HomePage(),
@@ -90,7 +90,7 @@ class WebApp extends StatelessWidget {
         UserPage.id: (context) => UserPage(theDocID: '', theGuestData: { },),
         FirstPage.id:(context)=> FirstPage(docID: '',),
         NewDoctor.id:(context)=>NewDoctor(ItemId: ''),
-        EditThisDoctor.id:(context)=>EditThisDoctor(thisDoctor: { }, DocItem: '', ItemId: ''),
+        EditThisDoctor.id:(context)=>EditThisDoctor(thisDoctor: { }, GuestDoctorID: '', GuestID: ''),
         DoctorsData.id:(context) =>DoctorsData(docId: '')
       },
     );

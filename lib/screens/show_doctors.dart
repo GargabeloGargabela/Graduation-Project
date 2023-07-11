@@ -433,7 +433,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                   IconButton(
                                                       onPressed: (){
                                                         Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
-                                                            EditThisDoctor(thisDoctor: data, DocItem: docItem)));
+                                                            EditThisDoctor(thisDoctor: data, DoctorID: docItem, )));
                                                       }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
                                                   IconButton(
                                                       onPressed: () async{
@@ -576,7 +576,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                 IconButton(
                                                     onPressed: (){
                                                       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
-                                                          EditThisDoctor(thisDoctor: data, DocItem: docItem)));
+                                                          EditThisDoctor(thisDoctor: data, DoctorID: docItem)));
                                                     }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
                                                 IconButton(
                                                     onPressed: (){},
