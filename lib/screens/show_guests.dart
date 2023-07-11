@@ -28,12 +28,19 @@ double heart1 = 0.0;
 double heart0 = 100.0;
 double temp0 = 40.0;
 double temp1 = 37.5;
+var startTimeMillis_heart=1689049620000;
+var endTimeMillis_heart= 1689074820000;
 late double newData;
 List<double> data = [20, 37.5, 37.8, 38, 38.01, 38.01];
 Future<dynamic> function () async {
+
+
   final url = Uri.parse("http://127.0.0.1:5000/name");
   //getting data from the python server script and assigning it to response
   final response = await http.get(url);
+  //sending a post request to the url
+  final response1 = await http.post(url, body: json.encode({'name' : startTimeMillis_heart}));
+  startTimeMillis_heart = 3*60000 + startTimeMillis_heart;
   steps= json.decode(response.body)['response']['StepsAPI'];
   steps1 = steps.toDouble();
   heart = json.decode(response.body)['response']['HRHW'];
@@ -42,11 +49,11 @@ Future<dynamic> function () async {
   saturation1 = saturation.toDouble();
   temp = json.decode(response.body)['response']['TempHW'];
   temp1 = temp.toDouble();
-  if((temp1 == data.last) || (temp1==data[data.length-1])){
-    newData=0;
-  }else{
-    newData=temp1;
-  };
+  // if((temp1 == data.last) || (temp1==data[data.length-1])){
+  //   newData=0;
+  // }else{
+  //   newData=temp1;
+  // };
   // double newData = temp1;
   updateData(newData);
   print(data);

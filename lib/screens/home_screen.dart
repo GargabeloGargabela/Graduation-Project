@@ -303,278 +303,298 @@ class _HomePageState extends State<HomePage>
           painter: BluePainter(),
           child: Center(
             child: ListView(
-              children: [
-                Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: width*.1,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: width*.1,
+                      ),
+                      SizedBox(
+                        width: .4*(width),
+                        height: .6*height,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 100,),
+                            Text('WHY CURA',
+                              style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
+                            const Divider(
+                              height: 40,
+                              thickness: 5,
+                              indent: 10,
+                              endIndent: 0,
+                              color: Colors.green,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left:40.0),
+                              child: Text('The smart way to monitor your vital signs With CURA, you can track any data you need using a vest or smart watch.',
+                                  style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                              ),
+                            ),
+                            const SizedBox(height: 15,),
+                            Padding(
+                              padding: const EdgeInsets.only(left:40.0),
+                              child: Text(
+                                  'CURA uses wearable smart sensors that are comfortable, convenient and accurate.',
+                                  style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                      Center(
+                        child: SizedBox(
+                          width: .5 * (width),
+                          height: .6 * height,
+                          child: Image.asset('images/home-bro.png'),
+                        ),
+                      )
+                    ],
                   ),
-                  SizedBox(
-                    width: .4*(width),
-                    height: .6*height,
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 100,),
-                        Text('WHY CURA',
-                          style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
-                        const Divider(
+                  SizedBox(height:height*.2,),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'The wearable technology that tracks your vital signs anytime and anywhere',
+                        style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
+                      ),
+                      SizedBox(
+                        width: width*.8,
+                        child: const Divider(
                           height: 40,
                           thickness: 5,
                           indent: 10,
                           endIndent: 0,
                           color: Colors.green,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(left:40.0),
-                          child: Text('The smart way to monitor your vital signs With CURA, you can track any data you need using a vest or smart watch.',
-                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
-                          ),
+                      ),
+                      SizedBox(
+                        width: width*.7,
+                        child: Text('In CURA, We propose a real-time remote health monitoring system for vital signs and activity level by accessing different systems that monitor signs like smart watch, Google Fit or our monitoring vest',
+                            style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
                         ),
-                        const SizedBox(height: 15,),
-                        Padding(
-                          padding: const EdgeInsets.only(left:40.0),
-                          child: Text(
-                            'CURA uses wearable smart sensors that are comfortable, convenient and accurate.',
-                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
-                          ),
+                      ),
+                      SizedBox(height:height*.1),
+                      SizedBox(
+                        width:width*.7,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                SizedBox(width:width*.7*.1,child: Image.asset('images/3.gif')),
+                                Text(
+                                  'Temperature',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(width:width*.7*.1,child: Image.asset('images/2.gif')),
+                                Text(
+                                  'Heart Rate',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(width:width*.7*.1,child: Image.asset('images/4.gif')),
+                                Text(
+                                  'Non-Invasive Blood Pressure',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(width:width*.7*.1,child: Image.asset('images/steps.gif')),
+                                Text(
+                                  'Steps',
+                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-
-                      ],
-                    ),
-                  ),
-                  Center(
-                    child: SizedBox(
-                      width: .5 * (width),
-                      height: .6 * height,
-                      child: Image.asset('images/home-bro.png'),
-                    ),
-                  )
-                ],
-              ),
-                SizedBox(height:height*.2,),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                        'The wearable technology that tracks your vital signs anytime and anywhere',
-                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
-                    ),
-                    SizedBox(
-                      width: width*.8,
-                      child: const Divider(
-                        height: 40,
-                        thickness: 5,
-                        indent: 10,
-                        endIndent: 0,
-                        color: Colors.green,
-                      ),
-                    ),
-                    SizedBox(
-                      width: width*.7,
-                      child: Text('In CURA, We propose a real-time remote health monitoring system for vital signs and activity level by accessing different systems that monitor signs like smart watch, Google Fit or our monitoring vest',
-                          style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
-                      ),
-                    ),
-                    SizedBox(height:height*.1),
-                    SizedBox(
-                      width:width*.7,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Temperature',
-                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
-                          ),
-                          Text(
-                            'Heart Rate',
-                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
-                          ),
-                          Text(
-                            'Non-Invasive Blood Pressure',
-                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
-                          ),
-                          Text(
-                            'Steps',
-                            style: TextStyle(fontSize: 20,color: Colors.grey.shade600,),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height:height*.1,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: SizedBox(
-                        width: .6 * (width),
-                        height: .6 * height,
-                        child: Image.asset('images/home-bro.png'),
-                      ),
-                    ),
-                    SizedBox(
-                      width: .3*(width),
-                      height: .8*height,
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 50,),
-                          Text('Our Monitoring Vest',
-                            style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
-                          const Divider(
-                            height: 40,
-                            thickness: 5,
-                            indent: 10,
-                            endIndent: 0,
-                            color: Colors.green,
-                          ),
-                          Text(
-                              'The vest syncs your data with the VitalTrack website, where you can view, manage, and analyze your vital signs in real-time. You can also access historical reports and trends, set alerts, and share your data with your doctor. It helps you track your health with ease and accuracy.',
-                              style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      width: width*.1,
-                    ),
-                  ],
-                ),
-                SizedBox(height:height*.1,),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'The Benefits',
-                      style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
-                    ),
-                    SizedBox(
-                      width: width*.3,
-                      child: const Divider(
-                        height: 40,
-                        thickness: 5,
-                        indent: 10,
-                        endIndent: 0,
-                        color: Colors.green,
-                      ),
-                    ),
-                    SizedBox(
-                      width: width*.7,
-                      child: Text('Vital signs monitoring is crucial for living a long and healthy life. Vital signs give us a glimpse into our overall well-being and signal early signs of any health issues',
-                          style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
-                      ),
-                    ),
-                    SizedBox(height:height*.1),
-                    SizedBox(
-                      width:width*.9,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width:width*.2,
-                            child: Column(
-                              children: [
-                                Text(
-                                  'Convenience',
-                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
-                                ),
-                                const SizedBox(height:10,),
-                                Text(
-                                  'You can monitor your vital signs anytime and anywhere using a vest or smart watch. No need to visit a clinic or use bulky equipment.',
-                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width:width*.2,
-                            child: Column(
-                              children: [
-                                Text(
-                                  'Accuracy',
-                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
-                                ),
-                                const SizedBox(height:10,),
-                                Text(
-                                  'Our products use smart sensors that measure your vital signs with precision and reliability. You can trust our data and insights to reflect your true health condition.',
-                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width:width*.2,
-                            child: Column(
-                              children: [
-                                Text(
-                                  'Prevention',
-                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
-                                ),
-                                const SizedBox(height:10,),
-                                Text(
-                                  'Our service can help you detect symptom-less medical problems, such as high blood pressure, low oxygen saturation, or irregular heart rhythm. You can also prevent a misdiagnosis by having accurate and consistent data to share with your doctor.',
-                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(
-                            width:width*.2,
-                            child: Column(
-                              children: [
-                                Text(
-                                  'Improvement',
-                                  style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
-                                ),
-                                const SizedBox(height:10,),
-                                Text(
-                                  'Our service can help you improve your performance, manage your stress, and track your sleep. You can also set alerts and goals, and view historical reports and trends to see your progress over time.',
-                                  style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
-                                ),
-                              ],
-                            ),
-                          ),
-                          
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height:height*.1,),
-                Container(
-                  width: width,
-                  height: height*.2,
-                  color: Colors.green.shade100,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width:40,
-                        child: Image.asset('images/facebook.png'),
-                      ),
-                      const SizedBox(width: 50,),
-                      SizedBox(
-                        width:40,
-                        child: Image.asset('images/whatsapp.png'),
-                      ),
-                      const SizedBox(width: 50,),
-                      SizedBox(
-                        width:40,
-                        child: Image.asset('images/gmail.png'),
-                      ),
-                      const SizedBox(width: 50,),
-                      SizedBox(
-                          width:40,
-                        child: Image.asset('images/telephone.png'),
                       ),
                     ],
                   ),
-                ),
-              ]
+                  SizedBox(height:height*.1,),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: SizedBox(
+                          width: .6 * (width),
+                          height: .6 * height,
+                          child: Image.asset('images/home-bro.png'),
+                        ),
+                      ),
+                      SizedBox(
+                        width: .3*(width),
+                        height: .8*height,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 50,),
+                            Text('Our Monitoring Vest',
+                              style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),),
+                            const Divider(
+                              height: 40,
+                              thickness: 5,
+                              indent: 10,
+                              endIndent: 0,
+                              color: Colors.green,
+                            ),
+                            Text(
+                                'The vest syncs your data with the VitalTrack website, where you can view, manage, and analyze your vital signs in real-time. You can also access historical reports and trends, set alerts, and share your data with your doctor. It helps you track your health with ease and accuracy.',
+                                style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width: width*.1,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height:height*.1,),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'The Benefits',
+                        style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: Colors.grey[600]),
+                      ),
+                      SizedBox(
+                        width: width*.3,
+                        child: const Divider(
+                          height: 40,
+                          thickness: 5,
+                          indent: 10,
+                          endIndent: 0,
+                          color: Colors.green,
+                        ),
+                      ),
+                      SizedBox(
+                        width: width*.7,
+                        child: Text('Vital signs monitoring is crucial for living a long and healthy life. Vital signs give us a glimpse into our overall well-being and signal early signs of any health issues',
+                            style: TextStyle(fontWeight: FontWeight.normal,fontStyle: FontStyle.italic,fontSize: 25,color: Colors.grey[600])
+                        ),
+                      ),
+                      SizedBox(height:height*.1),
+                      SizedBox(
+                        width:width*.9,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width:width*.2,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    'Convenience',
+                                    style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                  ),
+                                  const SizedBox(height:10,),
+                                  Text(
+                                    'You can monitor your vital signs anytime and anywhere using a vest or smart watch. No need to visit a clinic or use bulky equipment.',
+                                    style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width:width*.2,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    'Accuracy',
+                                    style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                  ),
+                                  const SizedBox(height:10,),
+                                  Text(
+                                    'Our products use smart sensors that measure your vital signs with precision and reliability. You can trust our data and insights to reflect your true health condition.',
+                                    style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width:width*.2,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    'Prevention',
+                                    style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                  ),
+                                  const SizedBox(height:10,),
+                                  Text(
+                                    'Our service can help you detect symptom-less medical problems, such as high blood pressure, low oxygen saturation, or irregular heart rhythm. You can also prevent a misdiagnosis by having accurate and consistent data to share with your doctor.',
+                                    style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width:width*.2,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    'Improvement',
+                                    style: TextStyle(fontSize: 20,color: Colors.grey.shade600,fontWeight: FontWeight.bold,),
+                                  ),
+                                  const SizedBox(height:10,),
+                                  Text(
+                                    'Our service can help you improve your performance, manage your stress, and track your sleep. You can also set alerts and goals, and view historical reports and trends to see your progress over time.',
+                                    style: TextStyle(fontSize: 18,color: Colors.grey.shade600,),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height:height*.1,),
+                  Container(
+                    width: width,
+                    height: height*.2,
+                    color: Colors.green.shade100,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width:40,
+                          child: Image.asset('images/facebook.png'),
+                        ),
+                        const SizedBox(width: 50,),
+                        SizedBox(
+                          width:40,
+                          child: Image.asset('images/whatsapp.png'),
+                        ),
+                        const SizedBox(width: 50,),
+                        SizedBox(
+                          width:40,
+                          child: Image.asset('images/gmail.png'),
+                        ),
+                        const SizedBox(width: 50,),
+                        SizedBox(
+                          width:40,
+                          child: Image.asset('images/telephone.png'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ]
             ),
           ),
         )

@@ -12,12 +12,14 @@ from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-
+startTimeMillis_heart=1689049620000
+endTimeMillis_heart= 1689074820000
+the_th_d5ol=0
 rob3_sa3a=900000000000
 #declared an empty variable for reassignment
 # response = ''
 # global response
-SCOPES = ['https://www.googleapis.com/auth/fitness.activity.read']
+SCOPES = ['https://www.googleapis.com/auth/fitness.activity.read','https://www.googleapis.com/auth/fitness.heart_rate.read']
 def real_timeHW():
     cred = credentials.Certificate('key2.json')
     firebase_admin.initialize_app(cred, {
@@ -73,23 +75,31 @@ def Fit_API():
         #     datasetId='0-1684617040860000000',
         #     userId='me').execute()
         body_of={"aggregateBy": [{
-            "dataTypeName": "com.google.step_count.delta",
-            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:estimated_steps"
+            "dataTypeName": "com.google.heart_rate.bpm",
+            "dataSourceId": "raw:com.google.heart_rate.bpm:com.huami.watch.hmwatchmanager:heartbeat_data_source"
         }],
-        "bucketByTime": { "durationMillis": 86400000 },
-        "startTimeMillis": 1684357199000,
-        "endTimeMillis": 1684789199000
+        "bucketByTime": { "durationMillis": 180000 },
+        "startTimeMillis": startTimeMillis_heart,
+        "endTimeMillis": endTimeMillis_heart
+
 }
         estek = service2.users().dataset().aggregate(userId='me',body=body_of).execute()
         # print(type(body_of))
         # print(dir(estek))
         # members = [attr for attr in dir(estek) if not callable(getattr(estek, attr)) and not attr.startswith("__")]
-        # print (estek)
-        for bucket in estek['bucket']:
+        # print ('el72ny',estek['bucket'][4]['dataset'][0]['point'][0]['value'][0]['fpVal'])
+        # print ('el72ny2',estek['bucket'][4]['dataset'][0]['point'][0]['value'][1]['fpVal'])
+        # print ('el72ny3',estek['bucket'][4]['dataset'][0]['point'][0]['value'][2]['fpVal'])
+        print ('el72ny',len(estek['bucket'])
+        # print(estek[0]['bucket'][0]['dataset'][0]['point'])
+
+        # for bucket in estek['bucket']:
             # print(bucket['dataset'])
-            print(bucket['dataset'][0]['point'][0]['value'][0]['intVal'])
-            sum_of_data+=bucket['dataset'][0]['point'][0]['value'][0]['intVal']
-        print(sum_of_data)
+            # print(bucket['dataset'][0]['point'][0]['value'][0])
+            # sum_of_data+=bucket['dataset'][0]['point'][0]['value'][0]['intVal']
+        #     sum_of_data+=bucket['dataset'][0]['point'][0]['value'][0]['fpVal']
+
+        # print(sum_of_data)
         
         # print('The title of the document is: {}'.format(document.get('title')))
         # print('The response of the request is: {}'.format(respon))
@@ -129,6 +139,7 @@ def nameRoute():
 
     #checking the request type we get from the app
     if(request.method == 'GET'):
+        the_th_d5ol = the_th_d5ol+1
 #         request_data = request.data #getting the response data
 #         request_data = json.loads(request_data.decode('utf-8')) #converting it from json to key value pair
 #         name = request_data['name'] #assigning it to name
