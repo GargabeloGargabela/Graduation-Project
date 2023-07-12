@@ -14,8 +14,9 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 startTimeMillis_heart=1689049620000
 endTimeMillis_heart= 1689074820000
-the_th_d5ol=0
+zz=0
 rob3_sa3a=900000000000
+hr = []
 #declared an empty variable for reassignment
 # response = ''
 # global response
@@ -78,27 +79,36 @@ def Fit_API():
             "dataTypeName": "com.google.heart_rate.bpm",
             "dataSourceId": "raw:com.google.heart_rate.bpm:com.huami.watch.hmwatchmanager:heartbeat_data_source"
         }],
-        "bucketByTime": { "durationMillis": 180000 },
+        "bucketByTime": { "durationMillis": 300000 },
         "startTimeMillis": startTimeMillis_heart,
         "endTimeMillis": endTimeMillis_heart
 
 }
         estek = service2.users().dataset().aggregate(userId='me',body=body_of).execute()
         # print(type(body_of))
-        # print(dir(estek))
+        # print(dir(estek))S
         # members = [attr for attr in dir(estek) if not callable(getattr(estek, attr)) and not attr.startswith("__")]
-        # print ('el72ny',estek['bucket'][4]['dataset'][0]['point'][0]['value'][0]['fpVal'])
-        # print ('el72ny2',estek['bucket'][4]['dataset'][0]['point'][0]['value'][1]['fpVal'])
-        # print ('el72ny3',estek['bucket'][4]['dataset'][0]['point'][0]['value'][2]['fpVal'])
-        print ('el72ny',len(estek['bucket'])
-        # print(estek[0]['bucket'][0]['dataset'][0]['point'])
+        
+        
 
-        # for bucket in estek['bucket']:
-            # print(bucket['dataset'])
+        # print(este k[0]['bucket'][0]['dataset'][0]['point'])
+        # print(estek['bucket'][6])
+        for bucket in estek['bucket']:
+            # print (len(bucket[0]))
+            points = bucket['dataset'][0]['point']
+            if len(points) >> 0:
+                values = bucket['dataset'][0]['point'][0]['value']
+                for value in values:
+                    val = value['fpVal']
+                    hr.append(val)
+            # print (estek['bucket']['dataset'][0]['point'][0]['value'][0]['fpVal'])
+            else :
+                continue
+            
             # print(bucket['dataset'][0]['point'][0]['value'][0])
             # sum_of_data+=bucket['dataset'][0]['point'][0]['value'][0]['intVal']
         #     sum_of_data+=bucket['dataset'][0]['point'][0]['value'][0]['fpVal']
-
+        print(hr, len(hr))
         # print(sum_of_data)
         
         # print('The title of the document is: {}'.format(document.get('title')))
@@ -133,6 +143,8 @@ app = Flask(__name__)
 @app.route('/name', methods = ['GET'])
 @cross_origin()
 def nameRoute():
+    global the_th_d5ol
+    the_th_d5ol = 0
 
     #fetching the global response variable to manipulate inside the function
     
@@ -140,6 +152,11 @@ def nameRoute():
     #checking the request type we get from the app
     if(request.method == 'GET'):
         the_th_d5ol = the_th_d5ol+1
+        zz = 1
+        if the_th_d5ol == len(hr) :
+            print(zz)
+            the_th_d5ol = 0
+        response = hr[the_th_d5ol]
 #         request_data = request.data #getting the response data
 #         request_data = json.loads(request_data.decode('utf-8')) #converting it from json to key value pair
 #         name = request_data['name'] #assigning it to name
