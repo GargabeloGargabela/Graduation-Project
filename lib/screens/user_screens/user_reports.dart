@@ -41,12 +41,11 @@ class _userReportsState extends State<userReports> {
           ),
           onPressed: () async {
             final integers = [1, 2, 3, 4, 5, 6];
-            final url = Uri.parse('http://localhost:8000/recieve_integers');
+            final url = Uri.parse("http://127.0.0.1:5000/recieve_integers");
             final headers = {'Content-Type': 'application/json'};
             final body = jsonEncode({'integers': integers});
             try{
               final response = await http.post(url, headers: headers, body: body);
-
               if (response.statusCode == 200) {
                 print('Integers sent successfully');
               } else {

@@ -67,7 +67,7 @@ class WebApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: LogInPage.id,
+      initialRoute: ShowGuests.id,
 
       routes: {
         HomePage.id: (context) => HomePage(),
