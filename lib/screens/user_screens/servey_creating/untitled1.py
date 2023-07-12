@@ -149,17 +149,17 @@ def generate_pdf(user_name , user_age, N, Temp , HR ,Spo2):
     # save the pdf with name .pdf
     pdf.output("trial_servey.pdf")
 
-SEED =5 ##to get the same points in every run
-random_generator =Random(x=SEED)
-def generator_data(N=144):  ## N defult value for max points should be in space
-    temp_list,HR_list,spo2_list=[],[] , [] ##   X&y coordinates
-    for _ in range(N):
-        temp_list.append(random_generator.uniform(a=37,b=39))
-    for _ in range(N): ## to make sure that will be different
-        HR_list.append(random_generator.uniform(a=55,b=90))
-    for _ in range(N): ## to make sure that will be different
-        spo2_list.append(random_generator.uniform(a=95,b=100))
-    return temp_list,HR_list,spo2_list
+# SEED =5 ##to get the same points in every run
+# random_generator =Random(x=SEED)
+# def generator_data(N=144):  ## N defult value for max points should be in space
+#     temp_list,HR_list,spo2_list=[],[] , [] ##   X&y coordinates
+#     for _ in range(N):
+#         temp_list.append(random_generator.uniform(a=37,b=39))
+#     for _ in range(N): ## to make sure that will be different
+#         HR_list.append(random_generator.uniform(a=55,b=90))
+#     for _ in range(N): ## to make sure that will be different
+#         spo2_list.append(random_generator.uniform(a=95,b=100))
+#     return temp_list,HR_list,spo2_list
 
 app = Flask(__name__)
 
@@ -174,7 +174,7 @@ def recieve_integers():
     print(integer_list)
 
 
-Temp ,HR,Spo2 =generator_data()
+# Temp ,HR,Spo2 =generator_data()
 received_list = recieve_integers()
 Sample_ratio =1/6    ## HOURS
 generate_pdf( "Nada Abd Elrhman " , 22 , Sample_ratio,   received_list , HR, Spo2)

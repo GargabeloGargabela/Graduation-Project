@@ -15,6 +15,7 @@ import 'package:my_web_app/screens/guest_details.dart';
 import 'package:my_web_app/screens/doctor_details.dart';
 import 'package:my_web_app/screens/show_doctors.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:my_web_app/screens/user_screens/user_doctor.dart';
 import 'firebase_options.dart';
 import 'package:my_web_app/screens/reset_screen.dart';
 import 'package:my_web_app/screens/editGuest/edit_personal_data.dart';
@@ -28,7 +29,9 @@ import 'package:my_web_app/screens/editGuest/add_new_doctor.dart';
 import 'package:my_web_app/screens/editGuest/edit_doctors_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:my_web_app/screens/edit_doctor.dart';
+import 'package:my_web_app/screens/user_screens/user_drugs.dart';
+import 'package:my_web_app/screens/user_screens/user_drugs.dart';
 import 'dart:async';
 import 'package:http/http.dart' as http;
 int sval = 1;
@@ -64,7 +67,7 @@ class WebApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: ShowDoctors.id,
+      initialRoute: LogInPage.id,
 
       routes: {
         HomePage.id: (context) => HomePage(),
@@ -91,7 +94,9 @@ class WebApp extends StatelessWidget {
         FirstPage.id:(context)=> FirstPage(docID: '',),
         NewDoctor.id:(context)=>NewDoctor(ItemId: ''),
         EditThisDoctor.id:(context)=>EditThisDoctor(thisDoctor: { }, GuestDoctorID: '', GuestID: ''),
-        DoctorsData.id:(context) =>DoctorsData(docId: '')
+        DoctorsData.id:(context) =>DoctorsData(docId: ''),
+        UserDrugs.id: (context) => UserDrugs(userID: '', userData: {}),
+        UserDoctors.id: (context) => UserDoctors(userID: '', userData: {})
       },
     );
   }

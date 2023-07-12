@@ -7,6 +7,7 @@ import 'package:my_web_app/screens/user_screens/user_doctor.dart';
 import 'package:my_web_app/screens/user_screens/add_new_report.dart';
 import 'package:my_web_app/screens/api_Screens/first_page.dart';
 import 'package:my_web_app/screens/user_screens/user_reports.dart';
+import 'package:my_web_app/screens/user_screens/user_drugs.dart';
 import 'package:intl/intl.dart';
 
 class UserPage extends StatefulWidget {
@@ -122,6 +123,9 @@ class _UserPageState extends State<UserPage> {
             if(menu == 1) {
               Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
                   UserDoctors(userID: widget.theDocID, userData: widget.theGuestData)));
+            } if(menu == 2) {
+              Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                  UserDrugs(userID: widget.theDocID, userData: widget.theGuestData)));
             } else if (menu == 3) {
               Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
                       userReports(userData: widget.theGuestData, userId: widget.theDocID)));

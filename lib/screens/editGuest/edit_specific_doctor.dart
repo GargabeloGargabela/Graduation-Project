@@ -6,13 +6,12 @@ class EditThisDoctor extends StatefulWidget {
   static String id = 'edit_this_doctor';
 
   const EditThisDoctor(
-      {Key? key, required this.thisDoctor, this.GuestDoctorID, this.GuestID, this.DoctorID})
+      {Key? key, required this.thisDoctor, this.GuestDoctorID, this.GuestID})
       : super(key: key);
 
   final Map<String, dynamic> thisDoctor;
   final String? GuestDoctorID;
   final String? GuestID;
-  final String? DoctorID;
 
   @override
   State<EditThisDoctor> createState() => _EditThisDoctorState();
@@ -59,42 +58,41 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
           Column(
             children: [
               SizedBox(height:height*.05),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if(widget.DoctorID != null)
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: const StadiumBorder(),
-                      primary: Colors.grey[800],
-                      onPrimary: Colors.white,
-                      onSurface: Colors.grey[500],
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        _showContainer = true;
-                      });
-                    },
-                    child: Text('Edit',style: TextStyle(color: Colors.white),),
-                  ),
-                  SizedBox(width: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: const StadiumBorder(),
-                      primary: Colors.grey[800],
-                      onPrimary: Colors.white,
-                      onSurface: Colors.grey[500],
-                    ),
-                    onPressed: () {
-
-                      setState(() {
-                        _showContainer = false;
-                      });
-                    },
-                    child: Text('Patients',style: TextStyle(color: Colors.white),),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.center,
+              //   children: [
+              //     ElevatedButton(
+              //       style: ElevatedButton.styleFrom(
+              //         shape: const StadiumBorder(),
+              //         primary: Colors.grey[800],
+              //         onPrimary: Colors.white,
+              //         onSurface: Colors.grey[500],
+              //       ),
+              //       onPressed: () {
+              //         setState(() {
+              //           _showContainer = true;
+              //         });
+              //       },
+              //       child: Text('Edit',style: TextStyle(color: Colors.white),),
+              //     ),
+              //     SizedBox(width: 10),
+              //     ElevatedButton(
+              //       style: ElevatedButton.styleFrom(
+              //         shape: const StadiumBorder(),
+              //         primary: Colors.grey[800],
+              //         onPrimary: Colors.white,
+              //         onSurface: Colors.grey[500],
+              //       ),
+              //       onPressed: () {
+              //
+              //         setState(() {
+              //           _showContainer = false;
+              //         });
+              //       },
+              //       child: Text('Patients',style: TextStyle(color: Colors.white),),
+              //     ),
+              //   ],
+              // ),
               SizedBox(height:height*.05),
               Visibility(
                 visible: _showContainer,
@@ -288,42 +286,6 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                               } catch (e) {
                                 print(e);
                               }
-                            } else if (widget.DoctorID != null){
-                              try {
-                                await FirebaseFirestore.instance
-                                    .collection('Doctors')
-                                    .doc(widget.DoctorID)
-                                    .update({
-                                  'Name: ': controllerDoctorName.text,
-                                  'Speciality: ':
-                                      controllerDoctorSpecialist.text,
-                                  'Address: ': controllerDoctorAddress.text,
-                                  'Contacts: ': controllerDoctorContacts.text,
-                                });
-
-                                final doctorInGuest = await FirebaseFirestore.instance.collection('Guests')
-                                    .doc().collection('Doctors')
-                                    .where('Name: ',  isEqualTo: controllerDoctorName.text).get();
-                                if(doctorInGuest.docs.isNotEmpty){
-                                  final guestDoctorid = doctorInGuest.docs.first.id;
-                                  doctorInGuest.docs.forEach(
-                                      (DocumentSnapshot doc) async {
-                                        final guestID = doc.reference.parent.parent?.id;
-                                        await FirebaseFirestore.instance.collection('Guests').doc(guestID)
-                                            .collection('Doctors').doc(guestDoctorid).update(
-                                            {
-                                              'Name: ': controllerDoctorName.text,
-                                              'Speciality: ': controllerDoctorSpecialist.text,
-                                              'Address: ': controllerDoctorAddress.text,
-                                              'Contacts: ': controllerDoctorContacts.text,
-                                            });
-                                      });
-                                }
-                                print('Done');
-                                Navigator.pop(context);
-                              } catch (e) {
-                                print(e);
-                              }
                             }
                           },
                           child: const Text(
@@ -336,71 +298,6 @@ class _EditThisDoctorState extends State<EditThisDoctor> {
                   ),
                 ),
               ),
-              Visibility(
-                  visible: !_showContainer,
-                  child: Container(
-                    color: Colors.blueAccent,
-                    width: width*.45,
-                    child: Container(
-                      child: Expanded(
-                        child: StreamBuilder<QuerySnapshot>(
-                          stream: FirebaseFirestore.instance.collection('Doctors').doc(widget.DoctorID).collection('Followers').snapshots(),
-                          builder: (context, snapshots){
-                            return (snapshots.connectionState == ConnectionState.waiting)
-                                ? Center(
-                              child: CircularProgressIndicator(),
-                            )
-                            : ListView.builder(
-                              itemCount: snapshots.data!.docs.length,
-                              itemBuilder: (context, index) {
-                                var data = snapshots.data!.docs[index].data() as Map<String,dynamic>;
-                                return Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        SizedBox(width:width*.8*.06),
-                                        SizedBox(
-                                          width: .2*width*.7,
-                                          child: AutoSizeText(
-                                            'Guest name:',
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              color: Colors.brown.shade800,
-                                              fontSize: 16,
-                                              // fontWeight: FontWeight.bold
-                                            ),
-                                            minFontSize: 10,
-                                          ),
-                                        ),
-                                        SizedBox(width:width*.01),
-                                        SizedBox(
-                                          width: .2*width*.7,
-                                          child: AutoSizeText(
-                                            data['Guest Name'],
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              color: Colors.brown.shade800,
-                                              fontSize: 16,
-                                              // fontWeight: FontWeight.bold
-                                            ),
-                                            minFontSize: 10,
-                                            // maxFontSize: 20,
-                                          ),
-                                        )
-                                      ],
-                                    )
-                                  ],
-                                );
-                              }
-                            );
-                          },
-                        ),
-                      )
-                    )
-                  )),
             ],
           ),
         ],

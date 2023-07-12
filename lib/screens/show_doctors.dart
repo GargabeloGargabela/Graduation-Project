@@ -13,6 +13,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:my_web_app/screens/home_screen.dart';
 import 'package:my_web_app/screens/editGuest/edit_drugs_data.dart';
 import 'package:my_web_app/screens/editGuest/edit_specific_doctor.dart';
+import 'package:my_web_app/screens/edit_doctor.dart';
 class ShowDoctors extends StatefulWidget {
   static String id = 'show_doctors';
 
@@ -433,7 +434,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                   IconButton(
                                                       onPressed: (){
                                                         Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
-                                                            EditThisDoctor(thisDoctor: data, DoctorID: docItem, )));
+                                                            EditDoctor(thisDoctor: data, doctorID: docItem)));
                                                       }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
                                                   IconButton(
                                                       onPressed: () async{
@@ -576,7 +577,7 @@ class _ShowDoctorsState extends State<ShowDoctors> {
                                                 IconButton(
                                                     onPressed: (){
                                                       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>
-                                                          EditThisDoctor(thisDoctor: data, DoctorID: docItem)));
+                                                          EditDoctor(thisDoctor: data, doctorID: docItem)));
                                                     }, icon: Icon(Icons.edit_outlined,color: Colors.green.shade800,)),
                                                 IconButton(
                                                     onPressed: (){},

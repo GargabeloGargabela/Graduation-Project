@@ -25,7 +25,6 @@ class _UserDoctorsState extends State<UserDoctors> {
         title: Text(
           'the ${widget.userData['Name']}\'s doctors'
         ),
-
         actions: [
           SizedBox(
             width: 300,
